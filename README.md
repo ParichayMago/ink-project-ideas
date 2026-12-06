@@ -1,6 +1,9 @@
 # Ink project ideas
 
-Ten non-web projects for Fable, each with three milestones on one evolving codebase. Each milestone has an open-ended starter, three possible follow-ups, and a hands-on check after every prompt. The language, libraries, and target platform are open.
+Choose from two collections of non-web software projects. The language, libraries, and target platform are open.
+
+- [50 long-horizon project ideas](large-projects/README.md) — media-player-scale products with three starting milestones each. Every milestone includes an example opening prompt and a concrete check.
+- [10 four-turn project plans](#choose-a-project) — smaller projects with an open-ended starter, three possible follow-ups, and a hands-on check after every prompt.
 
 ## Choose a project
 
