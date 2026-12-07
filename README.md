@@ -2,7 +2,7 @@
 
 Choose from two collections of non-web software projects. The language, libraries, and target platform are open.
 
-- [50 long-horizon project ideas](large-projects/README.md) — media-player-scale products with **10 milestones per project**. Every milestone has five proposed turns, an alternate repair prompt for turn two, and a hands-on check for every option.
+- [50 long-horizon project ideas](large-projects/README.md) — media-player-scale products with **10 milestones per project and 10 proposed turns per milestone**. Each milestone opens with a user need. Every proposed turn includes a hands-on check, and turns two and seven offer repair branches.
 - [10 four-turn project plans](#choose-a-project) — smaller projects with an open-ended starter, three possible follow-ups, and a hands-on check after every prompt.
 
 ## Choose a project

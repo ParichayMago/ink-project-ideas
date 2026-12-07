@@ -1,12 +1,16 @@
 # 50 long-horizon software projects
 
-Each idea describes a mature non-web product of the kind a solo developer could spend months or years building without AI. Each project has **10 milestones on one evolving codebase**. Each milestone is one Fable session with five proposed turns, for 50 turns per project. Open a project below to jump to any of its ten milestones.
+Each idea describes a mature non-web product of the kind a solo developer could spend months or years building without AI. Each project has **10 milestones on one evolving codebase**. Plan one Fable session per milestone, with **10 proposed turns in each session**. That gives you 100 turns per project and 5,000 across the collection. Open a project below to jump to any of its ten milestones.
 
 ## Using a milestone
 
-Start with the open-ended request in turn one and try the check beside it. Turn two has two possible prompts. Choose the extension if the first check passes, or the repair if you observed the failure it describes. Both options have their own check. For turns three through five, read **When to use it** before choosing a prompt. If something else happened, describe what you tried, what you saw, and what you expected. Rerun the smallest check that reproduces it before moving on. A repair takes a turn of its own, and a later idea can wait.
+Start with the open-ended request in turn one. It describes what someone wants to do and leaves the implementation choices open. Try the check beside it on the actual build. Before the next turn, write down the input you tried, what happened and what you want to change.
 
-For example, on the [pinball table](simulation.md#45-pinball-table-construction-kit), a clean mirrored drop opens up an experiment with slope. If the mirrored ball veers to one side, inspect the contact normals first. The recorded playthrough determines which question is worth asking next.
+Read **When to use it** before picking a follow-up. Turns two and seven each offer two alternatives for the same turn. Use the extension when you see its stated result. If your check exposes a problem, take the repair branch and rerun the failed check. If it passes after the repair, try the next variation before assuming its outcome. A different bug, an awkward interaction or a change of taste can supply a better next prompt. Spend the turn on that observation and move a planned extension later.
+
+For example, in [PCB footprints and libraries](design-engineering.md#132-footprints-and-libraries), widen one pad in a library copy and inspect the preview. If only that pad lights up, try updating one of two placed connectors and check that the other keeps its original footprint. If several pads light up, use the next turn to trace that discrepancy. Once the single-instance update works, rotate the updated connector and check its pad-to-net assignments.
+
+Turn ten has a final check as well. Use its result to decide whether the milestone is ready to save or which issue needs attention before the next session.
 
 These are AI-authored planning examples. For human-authored Ink collection, the contractor writes the actual prompts from firsthand observations. Follow the [session and saving instructions](../README.md#run-a-milestone) between milestones.
 
