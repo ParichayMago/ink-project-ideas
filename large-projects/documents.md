@@ -8,7 +8,7 @@ A reader can change type size, follow footnotes, and keep annotations across edi
 
 **Engineering depth.** Pagination, bidirectional shaping, accessibility order, and stable text anchors all depend on the layout engine.
 
-**Milestones** — [Reading layout](#211-reading-layout) · [Library and reading position](#212-library-and-reading-position) · [Navigation and notes](#213-navigation-and-notes) · [Accessible reading controls](#214-accessible-reading-controls) · [Edition changes](#215-edition-changes)
+**Milestones** — [Reading layout](#211-reading-layout) · [Library and reading position](#212-library-and-reading-position) · [Navigation and notes](#213-navigation-and-notes) · [Accessible reading controls](#214-accessible-reading-controls) · [Edition changes](#215-edition-changes) · [Fixed-layout spreads](#216-fixed-layout-spreads) · [Dictionary and lookup](#217-dictionary-and-lookup) · [Read-aloud synchronization](#218-read-aloud-synchronization) · [Side-by-side reading](#219-side-by-side-reading) · [Library synchronization](#2110-library-synchronization)
 
 ### 21.1 Reading layout
 
@@ -65,13 +65,68 @@ A reader can change type size, follow footnotes, and keep annotations across edi
 | 4 | Repeated wording yields more than one candidate | Keep unresolved notes recoverable. | Delete the source sentence and reopen the migration review. |
 | 5 | Unresolved notes remain accessible | Undo a mistaken match without losing the note. | Verify original quote, position and replacement anchor. |
 
+### 21.6 Fixed-layout spreads
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | I want to read an illustrated book without losing its page composition. | Open a labeled two-page spread. The gutter joins the correct edges. |
+| 2 | The gutter joins the correct edges | Show one panel at a time. | Advance through four marked panels. The reading order follows the publication. |
+| 2 | If pages reverse unexpectedly | Explain the publication’s reading progression. | Compare left-bound and right-bound copies. |
+| 3 | The reading order follows the publication | Zoom without crossing the gutter accidentally. | Pan at a page boundary. The selected page stays stable. |
+| 4 | The selected page stays stable | Rotate a device mid-spread. | Compare panel position. The current panel stays selected. |
+| 5 | The current panel stays selected | Restore a fixed-layout bookmark. | Reopen and inspect spread, zoom and focus. |
+
+### 21.7 Dictionary and lookup
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me understand unfamiliar words while staying in the book. | Install a tiny offline glossary. A selected term opens its matching entry. |
+| 2 | A selected term opens its matching entry | Handle a hyphenated line break. | Select its two fragments. The intended word is queried. |
+| 2 | If lookup selects neighboring punctuation | Show the normalized lookup text. | Try a term at a sentence boundary. |
+| 3 | The intended word is queried | Choose dictionaries by passage language. | Mark two language spans. Each uses the correct glossary. |
+| 4 | Each uses the correct glossary | Save a word with its reading context. | Revisit it later. The source phrase opens. |
+| 5 | The source phrase opens | Move the vocabulary list to a fresh profile. | Compare lemmas, notes and source anchors. |
+
+### 21.8 Read-aloud synchronization
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Let me listen to a chapter and follow the words on screen. | Play a chapter with timed narration. Its highlighted sentence follows the recording. |
+| 2 | Its highlighted sentence follows the recording | Jump from text to narration. | Select a later sentence. Audio begins at its mapped interval. |
+| 2 | If highlights start early | Show the active sentence’s audio range. | Step across two sentence boundaries. |
+| 3 | Audio begins at its mapped interval | Change narration speed. | Compare source timestamps. Text stays aligned. |
+| 4 | Text stays aligned | Skip a footnote while listening. | Resume the body. Narration returns to the next sentence. |
+| 5 | Narration returns to the next sentence | Reopen a listening session. | Compare voice, speed and active phrase. |
+
+### 21.9 Side-by-side reading
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me read a translation beside its original. | Pair two short chapters. Linked paragraph selections open their counterparts. |
+| 2 | Linked paragraph selections open their counterparts | Allow one paragraph to match two. | Link split translations. Both ranges are highlighted. |
+| 2 | If repeated paragraphs match incorrectly | Show surrounding passages for each candidate. | Verify a duplicate sentence in two chapters. |
+| 3 | Both ranges are highlighted | Scroll either pane independently. | Relock at a known pair. Both panes return to aligned text. |
+| 4 | Both panes return to aligned text | Mark a missing translation. | Inspect the gap. Later pairs keep their matches. |
+| 5 | Later pairs keep their matches | Export a bilingual reading list. | Follow samples from both sides in a new profile. |
+
+### 21.10 Library synchronization
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | I read on two offline devices and want a sensible place to resume. | Move progress between two local profiles. The confirmed position transfers. |
+| 2 | The confirmed position transfers | Merge independent bookmarks. | Add one on each copy. Both survive. |
+| 2 | If page number changes with font size | Sync the passage anchor instead. | Reflow on the receiving device and locate its surrounding sentence. |
+| 3 | Both survive | Keep deliberate rereading distinct from furthest progress. | Move back a chapter. Both positions remain identifiable. |
+| 4 | Both positions remain identifiable | Resolve simultaneous note edits. | Compare source revisions. Both texts remain recoverable. |
+| 5 | Both texts remain recoverable | Repeat sync after reconnecting. | Check counts, positions and absence of duplicate notes. |
+
 ## 22. Desktop publishing suite
 
 A magazine designer lays out long, illustrated issues across linked pages and prepares print-ready files.
 
 **Engineering depth.** Text flow, typography, anchored objects, bleeds, and print color interact across an entire publication.
 
-**Milestones** — [Linked spreads](#221-linked-spreads) · [Styles and typography](#222-styles-and-typography) · [Master pages and figures](#223-master-pages-and-figures) · [Long-issue navigation](#224-long-issue-navigation) · [Press proof](#225-press-proof)
+**Milestones** — [Linked spreads](#221-linked-spreads) · [Styles and typography](#222-styles-and-typography) · [Master pages and figures](#223-master-pages-and-figures) · [Long-issue navigation](#224-long-issue-navigation) · [Press proof](#225-press-proof) · [Baseline grids](#226-baseline-grids) · [Tables spanning pages](#227-tables-spanning-pages) · [Color separations](#228-color-separations) · [Variable-data printing](#229-variable-data-printing) · [Production packages](#2210-production-packages)
 
 ### 22.1 Linked spreads
 
@@ -128,13 +183,68 @@ A magazine designer lays out long, illustrated issues across linked pages and pr
 | 4 | Bleed extends to the intended edges | Find fonts that would be substituted in the proof. | Use a missing font fixture and inspect the preflight. |
 | 5 | Preflight lists the missing or substituted fonts | Export the corrected issue and repeat preflight. | Check page boxes, expected fonts and image coverage externally. |
 
+### 22.6 Baseline grids
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Give a magazine spread a consistent rhythm across columns. | Align two columns with different styles. Corresponding body baselines share a grid. |
+| 2 | Corresponding body baselines share a grid | Let a heading escape the grid. | Override its style. Following body text realigns. |
+| 2 | If text drifts below the grid | Show line origins and baseline offsets. | Compare the first and last lines across columns. |
+| 3 | Following body text realigns | Compare two grid spacings. | Change the step. Overset text is reported. |
+| 4 | Overset text is reported | Align captions across facing pages. | Inspect page origins. Their baselines share the chosen reference. |
+| 5 | Their baselines share the chosen reference | Print a grid proof. | Measure several baselines independently. |
+
+### 22.7 Tables spanning pages
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me lay out a price list that runs for several pages. | Flow a numbered table across pages. Each row occurs once in order. |
+| 2 | Each row occurs once in order | Repeat column headers. | Inspect later pages. The heading repeats without becoming data. |
+| 2 | If a row repeats at the break | Show the consumed row range per frame. | Compare the last row before the break with the next page. |
+| 3 | The heading repeats without becoming data | Keep one row unbroken. | Enlarge a cell. Its row moves or flags overflow explicitly. |
+| 4 | Its row moves or flags overflow explicitly | Align decimal values. | Compare values of different widths. Decimal marks line up. |
+| 5 | Decimal marks line up | Export the table proof. | Check the first, final and page-boundary rows. |
+
+### 22.8 Color separations
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me review exactly which inks this issue will use. | Create a spot-color patch beside a process patch. They appear on the intended plates. |
+| 2 | They appear on the intended plates | Overprint a black label. | Compare knockout and overprint. The underlying plate coverage differs. |
+| 2 | If the spot color becomes process | Trace its swatch through output. | Inspect the separation list in an independent reader. |
+| 3 | The underlying plate coverage differs | Rename a shared spot swatch. | Check page elements. All use the same updated plate. |
+| 4 | All use the same updated plate | Flag excessive ink coverage. | Test a known solid build. The flagged region matches the threshold. |
+| 5 | The flagged region matches the threshold | Deliver separated proofs. | Compare plate names and registration marks across pages. |
+
+### 22.9 Variable-data printing
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Build personalized invitations from one carefully laid out design. | Merge three distinct recipient records. Three correctly named proofs result. |
+| 2 | Three correctly named proofs result | Handle an unusually long name. | Preview the record. Overflow or fitting is explicit. |
+| 2 | If names cross records | Show which row feeds each frame. | Compare repeated surnames with different addresses. |
+| 3 | Overflow or fitting is explicit | Skip an optional address line. | Use a missing field. No stray blank paragraph remains. |
+| 4 | No stray blank paragraph remains | Include a record-specific image. | Inspect two same-named assets. Each recipient gets the correct picture. |
+| 5 | Each recipient gets the correct picture | Reprint one record independently. | Compare it with its page in the full run. |
+
+### 22.10 Production packages
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me hand a complete issue to another layout artist. | Package a spread and open it in a clean profile. Required assets resolve. |
+| 2 | Required assets resolve | Identify restricted or missing fonts. | Inspect the inventory. Unresolved resources are reported. |
+| 2 | If a placed image disappears | Show which relative path the package expects. | Move the bundle to a different parent folder. |
+| 3 | Unresolved resources are reported | Include only used images. | Add an unused asset. It is distinguishable from required files. |
+| 4 | It is distinguishable from required files | Pin the correct image revision. | Replace a same-named file. A mismatch is visible. |
+| 5 | A mismatch is visible | Produce the handoff proof. | Compare rendered spreads, links and manifest checksums. |
+
 ## 23. Variable typeface editor
 
 A type designer draws compatible masters, builds variable fonts, and inspects real text.
 
 **Engineering depth.** Contour correspondence, interpolation, shaping rules, kerning, and export formats constrain each other.
 
-**Milestones** — [Draw a small alphabet](#231-draw-a-small-alphabet) · [Spacing and kerning](#232-spacing-and-kerning) · [Interpolate masters](#233-interpolate-masters) · [Diacritics and components](#234-diacritics-and-components) · [Shape and deliver](#235-shape-and-deliver)
+**Milestones** — [Draw a small alphabet](#231-draw-a-small-alphabet) · [Spacing and kerning](#232-spacing-and-kerning) · [Interpolate masters](#233-interpolate-masters) · [Diacritics and components](#234-diacritics-and-components) · [Shape and deliver](#235-shape-and-deliver) · [Glyph construction tools](#236-glyph-construction-tools) · [OpenType feature authoring](#237-opentype-feature-authoring) · [Small-size rendering](#238-small-size-rendering) · [Multiscript marks](#239-multiscript-marks) · [Font family QA](#2310-font-family-qa)
 
 ### 23.1 Draw a small alphabet
 
@@ -191,13 +301,68 @@ A type designer draws compatible masters, builds variable fonts, and inspects re
 | 4 | The exported axes have the intended bounds | Make a compact proof for another designer. | Include ligature, kerning exception and accented glyph at three weights. |
 | 5 | The proof includes the difficult cases | Reopen the installed font in a separate shaping engine. | Compare glyph IDs or names, clusters and advances with the proof. |
 
+### 23.6 Glyph construction tools
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help a designer build families of related outlines efficiently. | Derive two glyphs from a common stem. A shared edit updates both. |
+| 2 | A shared edit updates both | Round a corner by a measured amount. | Inspect neighboring edges. The radius remains tangent. |
+| 2 | If a shared edit flattens local details | Show shared and local geometry separately. | Compare the common stem and unique terminals. |
+| 3 | The radius remains tangent | Overlap two shapes deliberately. | Union them. The silhouette stays intact. |
+| 4 | The silhouette stays intact | Keep contour winding consistent. | Inspect nested counters. Holes remain open. |
+| 5 | Holes remain open | Reopen editable construction history. | Change one source shape and compare all dependents. |
+
+### 23.7 OpenType feature authoring
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | I want the typeface to choose contextually appropriate letterforms. | Define a contextual alternate. Only its intended context substitutes. |
+| 2 | Only its intended context substitutes | Add a discretionary ligature. | Toggle the feature. Default spelling is recoverable. |
+| 2 | If ordinary words acquire the alternate | Show the exact matching glyph sequence. | Compare positive and negative text fixtures. |
+| 3 | Default spelling is recoverable | Control rule ordering. | Use overlapping rules. The documented priority is visible. |
+| 4 | The documented priority is visible | Test a mixed-script word. | Compare each script run. Unrelated glyphs remain unchanged. |
+| 5 | Unrelated glyphs remain unchanged | Export and shape externally. | Compare glyph sequences and cluster boundaries. |
+
+### 23.8 Small-size rendering
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Make this type readable at low pixel sizes. | Render a stem ladder at three small sizes. Stroke widths can be compared per size. |
+| 2 | Stroke widths can be compared per size | Tune a horizontal feature separately. | Inspect baseline rows. The adjustment affects the selected height. |
+| 2 | If one stem vanishes | Show its alignment relative to the pixel grid. | Compare hinted and unhinted grayscale renders. |
+| 3 | The adjustment affects the selected height | Compare dark and light backgrounds. | Hold scale fixed. Rendering differences remain attributable. |
+| 4 | Rendering differences remain attributable | Keep large-size outlines intact. | Zoom back in. Original geometry remains unchanged. |
+| 5 | Original geometry remains unchanged | Export a size proof. | Compare reference words at each exact pixel size. |
+
+### 23.9 Multiscript marks
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Let me design a script whose combining marks need careful positioning. | Attach two distinct marks to a base. They sit on the intended anchors. |
+| 2 | They sit on the intended anchors | Handle alternate base forms. | Change the contextual glyph. The mark follows its new base. |
+| 2 | If marks stack at the same point | Show mark-to-base and mark-to-mark anchors. | Compare one-mark and two-mark clusters. |
+| 3 | The mark follows its new base | Inspect right-to-left runs. | Mix punctuation and digits. Cluster order remains readable. |
+| 4 | Cluster order remains readable | Fit line metrics to tall combinations. | Test a tall stack. It avoids unintended clipping. |
+| 5 | It avoids unintended clipping | Proof in another shaper. | Compare positions and advances of named clusters. |
+
+### 23.10 Font family QA
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me spot regressions across a type family before publishing. | Build a gallery across masters and axes. Each labeled cell renders its requested instance. |
+| 2 | Each labeled cell renders its requested instance | Detect incompatible metrics. | Modify one master advance. The affected glyph is listed. |
+| 2 | If cells appear identical | Display applied axis coordinates. | Compare the two endpoint outline signatures. |
+| 3 | The affected glyph is listed | Compare releases visually. | Change one contour. Its proof cell is highlighted. |
+| 4 | Its proof cell is highlighted | Audit character coverage. | Remove a mapping. The missing code point is identified. |
+| 5 | The missing code point is identified | Prepare a release specimen. | Match exported axes, glyph count and selected proofs to the approved build. |
+
 ## 24. Spreadsheet calculation engine
 
 An analyst edits large workbooks and traces the impact of a single formula change.
 
 **Engineering depth.** Incremental dependency graphs, reference rewriting, cycles, sparse storage, and undo are tightly coupled.
 
-**Milestones** — [Calculate a sheet](#241-calculate-a-sheet) · [Functions and ranges](#242-functions-and-ranges) · [Structural edits](#243-structural-edits) · [Import and interchange](#244-import-and-interchange) · [Scale and recover](#245-scale-and-recover)
+**Milestones** — [Calculate a sheet](#241-calculate-a-sheet) · [Functions and ranges](#242-functions-and-ranges) · [Structural edits](#243-structural-edits) · [Import and interchange](#244-import-and-interchange) · [Scale and recover](#245-scale-and-recover) · [Array formulas](#246-array-formulas) · [Pivot summaries](#247-pivot-summaries) · [Chart engine](#248-chart-engine) · [What-if analysis](#249-what-if-analysis) · [Collaborative reconciliation](#2410-collaborative-reconciliation)
 
 ### 24.1 Calculate a sheet
 
@@ -254,13 +419,68 @@ An analyst edits large workbooks and traces the impact of a single formula chang
 | 4 | The cycle path is identifiable | Persist formulas through an interrupted save. | Interrupt a copy and reopen the last complete workbook. |
 | 5 | A failed save leaves a complete workbook | Compare incremental and full recalculation after random edits. | Use a fixed edit sequence and check all affected values. |
 
+### 24.6 Array formulas
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me calculate whole columns with one formula. | Return a three-value array. Values occupy three consecutive cells. |
+| 2 | Values occupy three consecutive cells | Resize a spill dynamically. | Shorten the source. Stale tail cells clear. |
+| 2 | If spill overwrites an input | Show the blocking cell before expanding. | Occupy the middle cell and compare its original contents. |
+| 3 | Stale tail cells clear | Reference the whole spill. | Change its shape. The dependent total follows. |
+| 4 | The dependent total follows | Combine row and column arrays. | Check boundary entries. Broadcasting follows documented rules. |
+| 5 | Broadcasting follows documented rules | Reopen the array workbook. | Compare formulas, spill bounds and calculated values. |
+
+### 24.7 Pivot summaries
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Let me explore sales by region and month without rebuilding formulas. | Summarize a hand-counted table. Group totals add to the grand total. |
+| 2 | Group totals add to the grand total | Switch sum to count. | Add one blank amount. The stated counting rule holds. |
+| 2 | If repeated labels merge unrelated groups | Show each grouping key. | Compare same-named regions under different countries. |
+| 3 | The stated counting rule holds | Filter the source data. | Exclude one month. Subtotals and grand total agree. |
+| 4 | Subtotals and grand total agree | Drill into a cell. | Inspect contributing rows. Each belongs to the selected group. |
+| 5 | Each belongs to the selected group | Refresh after appending data. | Compare results with a newly built summary. |
+
+### 24.8 Chart engine
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | I want a chart that stays trustworthy as the underlying sheet changes. | Plot a marked series. Plotted values match their source cells. |
+| 2 | Plotted values match their source cells | Toggle a series independently. | Hide one line. Other scales follow the chosen policy. |
+| 2 | If the chart shifts a category | Show labels paired with values. | Insert an empty row and compare the first and last points. |
+| 3 | Other scales follow the chosen policy | Handle missing observations. | Compare a blank with zero. Their marks differ as intended. |
+| 4 | Their marks differ as intended | Change a range via row insertion. | Inspect chart references. New data is included correctly. |
+| 5 | New data is included correctly | Export a vector proof. | Measure marker positions and compare category order. |
+
+### 24.9 What-if analysis
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me understand which input changes this budget’s result. | Vary one input across known values. The result table matches manual recalculation. |
+| 2 | The result table matches manual recalculation | Sweep a second input. | Count result cells. Every requested pair appears once. |
+| 2 | If scenarios change the base workbook | Keep trial values isolated. | Close a trial and inspect original inputs. |
+| 3 | Every requested pair appears once | Seek a target value. | Use a simple linear model. The returned input reaches tolerance. |
+| 4 | The returned input reaches tolerance | Explain an unreachable target. | Constrain the allowed range. The report shows the boundary result. |
+| 5 | The report shows the boundary result | Save and rerun the scenarios. | Compare assumptions and outputs after reopening. |
+
+### 24.10 Collaborative reconciliation
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Two colleagues edited copies of a workbook offline. Help me combine them. | Merge edits to separate cells. Both values and their formulas survive. |
+| 2 | Both values and their formulas survive | Resolve a shared-cell conflict. | Inspect both versions. The chosen value propagates. |
+| 2 | If a row insertion misaligns edits | Track original cells through structural changes. | Insert before a referenced row in only one copy. |
+| 3 | The chosen value propagates | Keep format edits separate from values. | Merge different properties. Both intended changes appear. |
+| 4 | Both intended changes appear | Preview recalculated effects. | Compare affected totals. Untouched sheets stay stable. |
+| 5 | Untouched sheets stay stable | Replay the merge from saved decisions. | Compare cell contents, formulas and sheet structure. |
+
 ## 25. Paginated word processor
 
 An editor revises book-length manuscripts with tracked changes, footnotes, and cross-references.
 
 **Engineering depth.** Logical text positions, visual pages, revision histories, and accessibility order change at different times.
 
-**Milestones** — [Long document editing](#251-long-document-editing) · [Styles and outlines](#252-styles-and-outlines) · [Review and reconcile](#253-review-and-reconcile) · [Figures and captions](#254-figures-and-captions) · [Footnotes and export](#255-footnotes-and-export)
+**Milestones** — [Long document editing](#251-long-document-editing) · [Styles and outlines](#252-styles-and-outlines) · [Review and reconcile](#253-review-and-reconcile) · [Figures and captions](#254-figures-and-captions) · [Footnotes and export](#255-footnotes-and-export) · [Bibliographies](#256-bibliographies) · [Indexes and concordance](#257-indexes-and-concordance) · [Master documents](#258-master-documents) · [Document comparison](#259-document-comparison) · [Accessible structure](#2510-accessible-structure)
 
 ### 25.1 Long document editing
 
@@ -317,13 +537,68 @@ An editor revises book-length manuscripts with tracked changes, footnotes, and c
 | 4 | Section numbering is consistent | Let me inspect the destination of each printed link. | Follow and return from two references in the exported document. |
 | 5 | Printed links reach their intended notes | Re-export after changing the page size. | Compare printed cross-references with actual PDF destinations. |
 
+### 25.6 Bibliographies
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me manage citations across a long manuscript. | Cite two works by the same author. Both map to distinct bibliography entries. |
+| 2 | Both map to distinct bibliography entries | Switch citation styles. | Render author-date and numeric styles. Source identity survives. |
+| 2 | If a citation opens the wrong work | Inspect source IDs behind the formatted text. | Compare two same-year papers. |
+| 3 | Source identity survives | Cite several works together. | Reorder the group. Brackets and separators follow the style. |
+| 4 | Brackets and separators follow the style | Remove an unused work. | Regenerate the list. Cited records remain intact. |
+| 5 | Cited records remain intact | Export a final proof. | Match in-text citations with bibliography destinations. |
+
+### 25.7 Indexes and concordance
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | I want a back-of-book index I can maintain while revising. | Mark repeated terms in two chapters. Entries list their current pages. |
+| 2 | Entries list their current pages | Create a subentry. | Inspect nesting. The main entry remains separately identifiable. |
+| 2 | If page numbers go stale | Rebuild entries after changing pagination. | Insert a page before a marked passage. |
+| 3 | The main entry remains separately identifiable | Add a cross-reference. | Regenerate. The referenced entry is reachable. |
+| 4 | The referenced entry is reachable | Mark a range spanning pages. | Reflow the text. Both ends follow their passages. |
+| 5 | Both ends follow their passages | Print the index. | Compare named terms and page ranges with the exported manuscript. |
+
+### 25.8 Master documents
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help several authors work on chapters of the same book. | Assemble three chapter files. The book reads in the selected order. |
+| 2 | The book reads in the selected order | Update one chapter in place. | Refresh the book. Other chapter revisions stay pinned. |
+| 2 | If a chapter pulls the wrong styles | Show how local styles map to book styles. | Open two chapters with conflicting same-named styles. |
+| 3 | Other chapter revisions stay pinned | Follow a cross-chapter link. | Reorder chapters. The destination remains correct. |
+| 4 | The destination remains correct | Work with an unavailable chapter. | Open offline. Missing content is identified. |
+| 5 | Missing content is identified | Produce a complete proof. | Check chapter boundaries, numbering and references. |
+
+### 25.9 Document comparison
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Show me what changed between two manuscripts with no tracking history. | Compare versions with one moved paragraph. The move can be reviewed as a unit. |
+| 2 | The move can be reviewed as a unit | Separate formatting from wording. | Restyle a heading. Its text stays out of word-change counts. |
+| 2 | If a rewrite appears as a delete-all | Show matched paragraph anchors. | Compare identical text with different wrapping. |
+| 3 | Its text stays out of word-change counts | Inspect a footnote edit. | Compare references. The change is attached to the right note. |
+| 4 | The change is attached to the right note | Accept selected changes into a copy. | Review two independent edits. Only the chosen edit transfers. |
+| 5 | Only the chosen edit transfers | Export a revision summary. | Cross-check changed passages against both source versions. |
+
+### 25.10 Accessible structure
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me make this manuscript legible in a screen reader as well as in print. | Navigate an illustrated chapter by headings. Reading order matches the intended narrative. |
+| 2 | Reading order matches the intended narrative | Mark a decorative image. | Inspect the reading sequence. Decoration is skipped. |
+| 2 | If a caption comes before its figure | Expose the semantic order. | Traverse the figure, description and next paragraph. |
+| 3 | Decoration is skipped | Define table header relationships. | Read a data cell. The correct headers accompany it. |
+| 4 | The correct headers accompany it | Find hierarchy gaps. | Skip a heading level. The audit identifies the exact passage. |
+| 5 | The audit identifies the exact passage | Export a tagged document. | Verify navigation, language and alternate text independently. |
+
 ## 26. PDF renderer and annotation editor
 
 A reviewer opens complex drawings, marks them up, and exchanges revisions with other readers.
 
 **Engineering depth.** Page transforms, embedded fonts, transparency, incremental saves, and annotation appearance must line up.
 
-**Milestones** — [Page rendering](#261-page-rendering) · [Document navigation and search](#262-document-navigation-and-search) · [Precise annotations](#263-precise-annotations) · [Forms and review stamps](#264-forms-and-review-stamps) · [Revision handling](#265-revision-handling)
+**Milestones** — [Page rendering](#261-page-rendering) · [Document navigation and search](#262-document-navigation-and-search) · [Precise annotations](#263-precise-annotations) · [Forms and review stamps](#264-forms-and-review-stamps) · [Revision handling](#265-revision-handling) · [Text extraction](#266-text-extraction) · [Color and print separations](#267-color-and-print-separations) · [Page assembly](#268-page-assembly) · [Large-file access](#269-large-file-access) · [Review layers](#2610-review-layers)
 
 ### 26.1 Page rendering
 
@@ -380,13 +655,68 @@ A reviewer opens complex drawings, marks them up, and exchanges revisions with o
 | 4 | Removed sheets’ notes remain recoverable | Compare the versions at the same drawing point. | Inspect a deliberately shifted feature at matched zoom. |
 | 5 | The difference can be inspected at matched scale | Export the reviewed revision separately. | Verify the new page order, carried comments and untouched original. |
 
+### 26.6 Text extraction
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | I need reliable text from PDFs with columns and unusual fonts. | Extract a two-column numbered page. Sentence order follows the chosen reading order. |
+| 2 | Sentence order follows the chosen reading order | Copy text spanning line breaks. | Compare the clipboard. Word boundaries remain correct. |
+| 2 | If letters map to the wrong characters | Show glyph codes and Unicode mappings. | Inspect a known ligature in two fonts. |
+| 3 | Word boundaries remain correct | Handle rotated labels. | Select vertical text. Characters retain the intended order. |
+| 4 | Characters retain the intended order | Surface uncertain mappings. | Remove the mapping table. The fallback is identifiable. |
+| 5 | The fallback is identifiable | Export text with page coordinates. | Match selected strings to their original page regions. |
+
+### 26.7 Color and print separations
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Let a reviewer inspect how a PDF will print on different plates. | Open spot and process patches. Each appears on the intended separation. |
+| 2 | Each appears on the intended separation | Show me the difference when a patch overprints the one below it. | Compare overlapping patches. Knockout and overprint differ visibly. |
+| 2 | If a spot color disappears | Trace its alternate color and separation name. | Toggle the named plate on a reference patch. |
+| 3 | Knockout and overprint differ visibly | Proof a chosen profile. | Sample a neutral strip. The profile is identified. |
+| 4 | The profile is identified | Preview ink coverage. | Inspect a known composite patch. The sum matches its component values. |
+| 5 | The sum matches its component values | Export a separation report. | Compare named inks and page usage with an independent reader. |
+
+### 26.8 Page assembly
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me build a review packet from several drawing sets. | Merge labeled pages from two files. Output order matches the selected list. |
+| 2 | Output order matches the selected list | Remove a sheet with a bookmark. | Inspect navigation. The orphan destination is handled explicitly. |
+| 2 | If page resources collide | Identify resource ownership after copying. | Combine pages with same-named but different fonts. |
+| 3 | The orphan destination is handled explicitly | Rotate one imported page. | Compare bounds. Other sheets retain their orientations. |
+| 4 | Other sheets retain their orientations | Keep links inside an imported section. | Move the section. Internal destinations follow their pages. |
+| 5 | Internal destinations follow their pages | Save the packet separately. | Open it independently and verify both source files retain their hashes. |
+
+### 26.9 Large-file access
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Let me inspect a huge drawing set before every page has loaded. | Open a large local fixture. The first requested page becomes readable with bounded memory. |
+| 2 | The first requested page becomes readable with bounded memory | Jump directly to a distant sheet. | Time the jump. Unrelated page images stay unloaded. |
+| 2 | If opening one page decodes the whole file | Show which objects were loaded. | Compare object counts for one page and ten. |
+| 3 | Unrelated page images stay unloaded | Cancel a slow thumbnail batch. | Inspect active work. Foreground page rendering continues. |
+| 4 | Foreground page rendering continues | Bound the image cache. | Revisit evicted pages. Pixels match fresh renders. |
+| 5 | Pixels match fresh renders | Reopen after closing the large file. | Compare process memory and first-page output across runs. |
+
+### 26.10 Review layers
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help several disciplines mark the same sheets without obscuring each other. | Put two annotations in named review groups. Each group can be isolated. |
+| 2 | Each group can be isolated | Assign printing separately from visibility. | Export a proof. Screen-only notes are excluded. |
+| 2 | If hiding one group hides both | Show annotation-to-group membership. | Toggle groups containing overlapping marks. |
+| 3 | Screen-only notes are excluded | Lock an approved layer. | Try moving its callout. Editable layers still accept changes. |
+| 4 | Editable layers still accept changes | Import another reviewer’s similarly named group. | Inspect origin and IDs. Existing notes keep their ownership. |
+| 5 | Existing notes keep their ownership | Let another reviewer open the finished PDF in a different reader. | Compare visible appearances, group names and print behavior. |
+
 ## 27. Local full-text search engine
 
 A researcher indexes a large offline library and can jump from a hit to its original passage.
 
 **Engineering depth.** Incremental extraction, ranking, index segments, cancellations, and stable document identities require more than a search box.
 
-**Milestones** — [Index and retrieve](#271-index-and-retrieve) · [Filtering and query language](#272-filtering-and-query-language) · [Incremental updates](#273-incremental-updates) · [Document extraction](#274-document-extraction) · [Explain and recover](#275-explain-and-recover)
+**Milestones** — [Index and retrieve](#271-index-and-retrieve) · [Filtering and query language](#272-filtering-and-query-language) · [Incremental updates](#273-incremental-updates) · [Document extraction](#274-document-extraction) · [Explain and recover](#275-explain-and-recover) · [Linguistic analysis](#276-linguistic-analysis) · [Facets and aggregations](#277-facets-and-aggregations) · [Near-duplicate discovery](#278-near-duplicate-discovery) · [Index portability](#279-index-portability) · [Ranking evaluation](#2710-ranking-evaluation)
 
 ### 27.1 Index and retrieve
 
@@ -443,13 +773,68 @@ A researcher indexes a large offline library and can jump from a hit to its orig
 | 4 | Ties have a repeatable order | Keep searching available during an index rebuild. | Query before, during and after an interrupted rebuild. |
 | 5 | A valid index remains available during rebuilding | Reopen after recovery and compare results. | Match hit counts, ordering and passage destinations with a clean index. |
 
+### 27.6 Linguistic analysis
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | I want search to understand the languages in my library. | Search inflected and exact forms in a labeled corpus. Results follow the selected analyzer. |
+| 2 | Results follow the selected analyzer | Respect script-specific word boundaries. | Search a short unspaced phrase. Highlighted spans map to source text. |
+| 2 | If a name loses its accents unexpectedly | Show the tokens used for matching. | Compare exact and folded forms side by side. |
+| 3 | Highlighted spans map to source text | Keep phrase order after stemming. | Reverse two terms. The reversed document is distinguishable. |
+| 4 | The reversed document is distinguishable | Choose a language for an ambiguous document. | Reindex one file. Other documents keep their previous tokens. |
+| 5 | Other documents keep their previous tokens | Export an analyzer regression set. | Compare expected matches and offsets after rebuilding. |
+
+### 27.7 Facets and aggregations
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me understand a large result set before opening individual documents. | Group hits by author and type. Bucket counts match a known corpus. |
+| 2 | Bucket counts match a known corpus | Combine two facets. | Apply both filters. Result IDs match their intersection. |
+| 2 | If facet counts exceed distinct documents | Show how multi-valued fields contribute. | Compare a two-author work with a single-author work. |
+| 3 | Result IDs match their intersection | Handle missing metadata. | Inspect the unknown bucket. Its count is explicit. |
+| 4 | Its count is explicit | Drill down and return. | Remove one filter. Prior ordering and selections recover. |
+| 5 | Prior ordering and selections recover | Save a faceted query. | Add a matching file and compare counts after refresh. |
+
+### 27.8 Near-duplicate discovery
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me distinguish editions and true copies in search results. | Index two byte-identical files and one edited copy. Exact and near matches are distinguishable. |
+| 2 | Exact and near matches are distinguishable | Keep one representative per group. | Expand a result. All paths stay accessible. |
+| 2 | If different editions collapse together | Show why they were grouped. | Compare a changed paragraph with a whitespace-only edit. |
+| 3 | All paths stay accessible | Adjust similarity sensitivity. | Change the threshold. Borderline grouping changes visibly. |
+| 4 | Borderline grouping changes visibly | Handle a document that belongs to two candidate clusters. | Inspect the choice. The overlap is explained. |
+| 5 | The overlap is explained | Rebuild duplicate groups. | Compare stable identities and retained paths. |
+
+### 27.9 Index portability
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | I want to carry a searchable archive onto an offline field laptop. | Copy an index bundle to a fresh profile. Sample queries produce the same document IDs. |
+| 2 | Sample queries produce the same document IDs | Include selected document previews. | Open offline. Bundled previews remain available. |
+| 2 | If results point to old absolute paths | Show the archive root mapping. | Relocate the bundle and open a selected passage. |
+| 3 | Bundled previews remain available | Check archive integrity. | Damage a disposable segment. The bad segment is identified. |
+| 4 | The bad segment is identified | Update one portable snapshot. | Compare segment inventory. Unchanged content is reused. |
+| 5 | Unchanged content is reused | Restore the previous snapshot. | Compare result ordering and hit offsets for saved queries. |
+
+### 27.10 Ranking evaluation
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me tell whether a ranking change helps readers find the right material. | Judge three queries against labeled relevant files. Per-query positions are reproducible. |
+| 2 | Per-query positions are reproducible | Compare two scoring profiles. | Run an identical corpus. Only the scoring rules differ. |
+| 2 | If scores look better while the best hit vanishes | Show per-query rank changes. | Inspect a query with a deliberately demoted relevant hit. |
+| 3 | Only the scoring rules differ | Separate navigational from broad queries. | Inspect grouped metrics. Distinct failure patterns stay visible. |
+| 4 | Distinct failure patterns stay visible | Add a difficult phrase query. | Save its relevance labels. Later runs include it. |
+| 5 | Later runs include it | Export a regression report. | Recompute one metric from ranked IDs and labels. |
+
 ## 28. Translation workbench
 
 A translator revises long manuals while preserving formatting tags, terminology, and approved translations.
 
 **Engineering depth.** Segment alignment, translation memory, placeholder constraints, and source revisions can silently corrupt deliverables.
 
-**Milestones** — [Segment and translate](#281-segment-and-translate) · [Glossary and terminology](#282-glossary-and-terminology) · [Translation memory](#283-translation-memory) · [Quality review](#284-quality-review) · [Revised source](#285-revised-source)
+**Milestones** — [Segment and translate](#281-segment-and-translate) · [Glossary and terminology](#282-glossary-and-terminology) · [Translation memory](#283-translation-memory) · [Quality review](#284-quality-review) · [Revised source](#285-revised-source) · [Bilingual file interchange](#286-bilingual-file-interchange) · [Terminology extraction](#287-terminology-extraction) · [Batch concordance](#288-batch-concordance) · [Offline review reconciliation](#289-offline-review-reconciliation) · [Project planning and leverage](#2810-project-planning-and-leverage)
 
 ### 28.1 Segment and translate
 
@@ -506,13 +891,68 @@ A translator revises long manuals while preserving formatting tags, terminology,
 | 4 | Split segments are flagged for review | Let me resolve ambiguous repeated sentences. | Check the chosen translation stays with its intended section. |
 | 5 | Repeated wording can be aligned explicitly | Rebuild the revised manual. | Compare ordered text, inline tags, updated numbers and outstanding approvals. |
 
+### 28.6 Bilingual file interchange
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help a translator take a job into another desktop editor and bring it back. | Round-trip three tagged segments. Source, target and IDs survive. |
+| 2 | Source, target and IDs survive | Preserve locked segments. | Edit the exchange copy. Protected content is reported or retained. |
+| 2 | If returned translations map to the wrong rows | Match stable segment IDs. | Reorder the intermediate file and reimport. |
+| 3 | Protected content is reported or retained | Carry review states. | Mark one fuzzy and one approved. Both states round-trip. |
+| 4 | Both states round-trip | Flag unsupported inline elements. | Include a nested tag. The limitation points to its segment. |
+| 5 | The limitation points to its segment | Rebuild the source-format document. | Compare paragraph order and placeholders independently. |
+
+### 28.7 Terminology extraction
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me discover recurring terms before beginning a technical translation. | Analyze a manual with planted terms. Repeated candidate phrases can be traced to occurrences. |
+| 2 | Repeated candidate phrases can be traced to occurrences | Merge inflected forms. | Review candidate examples. Their original surfaces stay visible. |
+| 2 | If boilerplate dominates | Show count and distribution across sections. | Compare a footer with a repeated technical term. |
+| 3 | Their original surfaces stay visible | Exclude common phrases. | Add a stop entry. Unrelated candidates retain counts. |
+| 4 | Unrelated candidates retain counts | Promote a candidate into a glossary. | Translate it in context. Its approved term is suggested. |
+| 5 | Its approved term is suggested | Export the term list. | Compare entries, provenance and example sentences. |
+
+### 28.8 Batch concordance
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Let me see how a phrase was translated across several past projects. | Search parallel archives. Each source match opens its paired target. |
+| 2 | Each source match opens its paired target | Filter by client or subject. | Apply a project filter. Only eligible examples remain. |
+| 2 | If a target comes from the next segment | Trace pair IDs through the result list. | Check repeated text with different translations. |
+| 3 | Only eligible examples remain | Compare variants around a phrase. | Inspect adjacent context. Each example stays in its own document. |
+| 4 | Each example stays in its own document | Pin a preferred precedent. | Reopen the current segment. The pinned source is reachable. |
+| 5 | The pinned source is reachable | Share a concordance packet. | Verify quotations and project attribution after import. |
+
+### 28.9 Offline review reconciliation
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Two reviewers edited the same translation package. Help me combine their decisions. | Merge independent segment edits. Both approved revisions survive. |
+| 2 | Both approved revisions survive | Inspect competing translations together. | Choose one target. The other remains in history. |
+| 2 | If a reviewer’s approval masks changed wording | Bind approval to the reviewed text version. | Change one approved target then merge. |
+| 3 | The other remains in history | Merge independent comments. | Reorder the segments. Each comment follows its source ID. |
+| 4 | Each comment follows its source ID | Handle source text revised during review. | Inspect stale approvals. Changed segments return to review. |
+| 5 | Changed segments return to review | Reimport the same review package. | Confirm no duplicate edits or comments. |
+
+### 28.10 Project planning and leverage
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me estimate a translation job from the material already approved. | Analyze a small job against known memory. Exact, fuzzy and new segments have separate counts. |
+| 2 | Exact, fuzzy and new segments have separate counts | Change the fuzzy threshold. | Compare both estimates. Borderline segments move predictably. |
+| 2 | If repeats inflate the workload | Show first occurrences and repetitions. | Count repeated words on a hand-labeled fixture. |
+| 3 | Borderline segments move predictably | Exclude nontranslatable content. | Lock a code block. Its word count is separated. |
+| 4 | Its word count is separated | Update progress as approvals arrive. | Approve two segments. Outstanding work decreases by the expected amount. |
+| 5 | Outstanding work decreases by the expected amount | Export an auditable estimate. | Recompute totals from the segment-level breakdown. |
+
 ## 29. Diagram editor with automatic layout
 
 An engineer maintains large diagrams whose labels and manually positioned regions survive automatic layout.
 
 **Engineering depth.** Port constraints, orthogonal routing, nested groups, incremental layout, and stable identities affect readability.
 
-**Milestones** — [Draw and connect](#291-draw-and-connect) · [Groups and reusable symbols](#292-groups-and-reusable-symbols) · [Automatic layout](#293-automatic-layout) · [Large-diagram navigation](#294-large-diagram-navigation) · [Round-trip and print](#295-round-trip-and-print)
+**Milestones** — [Draw and connect](#291-draw-and-connect) · [Groups and reusable symbols](#292-groups-and-reusable-symbols) · [Automatic layout](#293-automatic-layout) · [Large-diagram navigation](#294-large-diagram-navigation) · [Round-trip and print](#295-round-trip-and-print) · [Swimlane diagrams](#296-swimlane-diagrams) · [Data-bound diagrams](#297-data-bound-diagrams) · [Graph analysis](#298-graph-analysis) · [Versioned diagram review](#299-versioned-diagram-review) · [Orthogonal bus routing](#2910-orthogonal-bus-routing)
 
 ### 29.1 Draw and connect
 
@@ -569,13 +1009,68 @@ An engineer maintains large diagrams whose labels and manually positioned region
 | 4 | Cross-page arrows remain identifiable | Warn about a missing typeface before export. | Open in a clean profile and compare measured labels. |
 | 5 | Font substitutions are visible before export | Reimport the editable source after review. | Match IDs, group hierarchy, port directions and manual bends. |
 
+### 29.6 Swimlane diagrams
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me describe a workflow that moves between teams. | Place nodes in two lanes. Each node has one identifiable owner. |
+| 2 | Each node has one identifiable owner | Resize a lane around its tasks. | Compare neighboring lanes. Their ownership stays intact. |
+| 2 | If moving a lane leaves its tasks behind | Show lane membership separately from coordinates. | Move a lane with one internal and one crossing edge. |
+| 3 | Their ownership stays intact | Move a task to a different team. | Inspect its crossing edges. Endpoint IDs remain stable. |
+| 4 | Endpoint IDs remain stable | Collapse a whole phase. | Expand it again. Ordering and labels return. |
+| 5 | Ordering and labels return | Export a lane diagram. | Inspect titles, crossing arrows and group bounds. |
+
+### 29.7 Data-bound diagrams
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | I want the drawing to reflect a changing local inventory. | Import a three-record table. Each record creates the intended labeled node. |
+| 2 | Each record creates the intended labeled node | Map a numeric status to color. | Change the value. Only matching nodes restyle. |
+| 2 | If updating a label creates a duplicate | Use a stable record key. | Rename one item and compare node IDs. |
+| 3 | Only matching nodes restyle | Handle a removed record. | Preview refresh. Manual notes remain recoverable. |
+| 4 | Manual notes remain recoverable | Keep hand-positioned nodes fixed. | Refresh the data. Selected coordinates remain unchanged. |
+| 5 | Selected coordinates remain unchanged | Reopen without the data source. | Distinguish cached records from a fresh import. |
+
+### 29.8 Graph analysis
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me find bottlenecks and loops in a diagram somebody else drew. | Analyze a graph with one directed cycle. Its members are identified. |
+| 2 | Its members are identified | Show unreachable steps. | Choose a starting node. A disconnected component stays marked. |
+| 2 | If a loop disappears when nodes are grouped | Trace logical edges beneath group boundaries. | Compare results before and after collapsing a group. |
+| 3 | A disconnected component stays marked | Find the shortest connection. | Compare two known paths. The reported path uses the chosen weight. |
+| 4 | The reported path uses the chosen weight | Explain a bottleneck score. | Remove one bridge edge. The ranking change can be traced. |
+| 5 | The ranking change can be traced | Save an analysis overlay. | Reopen and verify the underlying document is still editable. |
+
+### 29.9 Versioned diagram review
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help teammates discuss the exact changes in a complex map. | Compare revisions with a moved node and changed edge. Geometry and topology changes are distinguished. |
+| 2 | Geometry and topology changes are distinguished | Attach feedback to an edge. | Reroute it. Its comment stays on the same logical edge. |
+| 2 | If everything looks changed after layout | Match stable node and port IDs. | Compare identical topology at different coordinates. |
+| 3 | Its comment stays on the same logical edge | Approve a subset of edits. | Merge into a copy. Unapproved changes remain pending. |
+| 4 | Unapproved changes remain pending | Surface two conflicting rewires. | Inspect both endpoint pairs. Neither is silently discarded. |
+| 5 | Neither is silently discarded | Export a review record. | Match issue IDs and revisions to the final drawing. |
+
+### 29.10 Orthogonal bus routing
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me show several related connections without a tangle of parallel arrows. | Bundle three labeled edges. Each can be traced from source to destination. |
+| 2 | Each can be traced from source to destination | Keep a manual trunk waypoint. | Move an endpoint. The trunk respects its pinned point. |
+| 2 | If the bundle hides which edge branches | Highlight one logical route. | Follow a member through the shared trunk. |
+| 3 | The trunk respects its pinned point | Separate two bundles at a crossing. | Inspect the bridge symbol. Connectivity remains unchanged. |
+| 4 | Connectivity remains unchanged | Split a member out of the bundle. | Compare route count. Other members retain their endpoints. |
+| 5 | Other members retain their endpoints | Print at a reduced scale. | Trace all three connections using labels and branching marks. |
+
 ## 30. Genealogy research database
 
 A family historian reconciles conflicting sources while preserving evidence for competing claims.
 
 **Engineering depth.** Identity merges, uncertain dates, multiple parent relationships, citation lineage, and interchange make simple trees inadequate.
 
-**Milestones** — [Evidence-backed people](#301-evidence-backed-people) · [Relationships and timelines](#302-relationships-and-timelines) · [Merge and undo](#303-merge-and-undo) · [Source archive](#304-source-archive) · [Exchange and audit](#305-exchange-and-audit)
+**Milestones** — [Evidence-backed people](#301-evidence-backed-people) · [Relationships and timelines](#302-relationships-and-timelines) · [Merge and undo](#303-merge-and-undo) · [Source archive](#304-source-archive) · [Exchange and audit](#305-exchange-and-audit) · [Historical place authorities](#306-historical-place-authorities) · [Research task planning](#307-research-task-planning) · [Record linkage](#308-record-linkage) · [Kinship queries](#309-kinship-queries) · [Narrative publication](#3010-narrative-publication)
 
 ### 30.1 Evidence-backed people
 
@@ -631,3 +1126,58 @@ A family historian reconciles conflicting sources while preserving evidence for 
 | 3 | The exported branch has the intended members | Preserve unknown dates during interchange. | Compare an empty date, a range and an approximate year. |
 | 4 | Uncertain dates survive the round trip | Tell me which fields the destination cannot represent. | Inspect a deliberately unsupported custom field. |
 | 5 | Interchange losses are identified | Import into a clean database and follow the evidence. | Compare source links, relationship types and the chosen branch boundaries. |
+
+### 30.6 Historical place authorities
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me distinguish places that shared a name or changed jurisdiction. | Enter two identically named towns. Events retain distinct place identities. |
+| 2 | Events retain distinct place identities | Add a former spelling. | Search both names. They resolve to one selected place. |
+| 2 | If a historic event uses the modern county | Show jurisdiction by date. | Query the same place before and after its boundary change. |
+| 3 | They resolve to one selected place | Record an uncertain location. | Attach a bounded area. Precision stays visible. |
+| 4 | Precision stays visible | Merge duplicate place records. | Inspect existing citations. Each keeps its source wording. |
+| 5 | Each keeps its source wording | Export a dated gazetteer. | Check names, dates and identifiers against the fixture. |
+
+### 30.7 Research task planning
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me decide what evidence would resolve a disputed relationship. | Attach a question to two competing claims. Both claims remain visible in the task. |
+| 2 | Both claims remain visible in the task | Record a negative search. | Enter repository and date range. Its limits remain visible. |
+| 2 | If completing a task marks a claim proven | Separate research status from evidence. | Close the task and inspect both confidence assessments. |
+| 3 | Its limits remain visible | Assign a follow-up source. | Reorder tasks. The citation stays attached. |
+| 4 | The citation stays attached | Reopen a question after new evidence. | Compare task history. Earlier findings remain accessible. |
+| 5 | Earlier findings remain accessible | Share a research log. | Trace each action to its people, sources and dates. |
+
+### 30.8 Record linkage
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me find plausible matches across two historical registers. | Match a known pair with a spelling variation. Reasons for the suggestion are visible. |
+| 2 | Reasons for the suggestion are visible | Adjust an uncertain birth-year window. | Review candidate changes. Excluded pairs have an explanation. |
+| 2 | If people with common surnames dominate | Show each field’s contribution. | Compare similar names with incompatible dates or locations. |
+| 3 | Excluded pairs have an explanation | Reject one plausible match. | Rerun linkage. The rejection persists without merging records. |
+| 4 | The rejection persists without merging records | Preserve ambiguous alternatives. | Inspect a two-candidate case. Neither becomes a confirmed identity automatically. |
+| 5 | Neither becomes a confirmed identity automatically | Export reviewed matches. | Compare decisions, source IDs and unreviewed pairs. |
+
+### 30.9 Kinship queries
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me explain how two people in this collection are connected. | Select two cousins in a synthetic family. A traceable path joins them. |
+| 2 | A traceable path joins them | Include or exclude adoptive links. | Compare the two paths. Relationship types are explicit. |
+| 2 | If the path loops through the same person | Show visited people and relationship edges. | Test a pedigree with a shared ancestor on two branches. |
+| 3 | Relationship types are explicit | List multiple valid connections. | Inspect pedigree collapse. Shared ancestors remain distinct from duplicate people. |
+| 4 | Shared ancestors remain distinct from duplicate people | Limit a query by known dates. | Compare uncertain cases. Ambiguity stays visible. |
+| 5 | Ambiguity stays visible | Print a relationship explanation. | Verify every named step against the source records. |
+
+### 30.10 Narrative publication
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me prepare a sourced family booklet from the archive. | Generate a short family narrative. Its factual statements link to their supporting citations. |
+| 2 | Its factual statements link to their supporting citations | Choose the branch to feature. | Limit generations. Unrelated people are omitted. |
+| 2 | If a contested date appears certain | Show the claim and qualifier used for that sentence. | Compare exact, approximate and disputed birth dates. |
+| 3 | Unrelated people are omitted | Keep private notes out of the booklet. | Mark a note private. It is absent from both body and appendix. |
+| 4 | It is absent from both body and appendix | Place images beside their source captions. | Reorder sections. Each caption remains attached. |
+| 5 | Each caption remains attached | Verify a publication proof. | Check citation destinations, page references and living-person settings. |

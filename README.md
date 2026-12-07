@@ -2,7 +2,7 @@
 
 Choose from two collections of non-web software projects. The language, libraries, and target platform are open.
 
-- [50 long-horizon project ideas](large-projects/README.md) — media-player-scale products with five milestones each. Every milestone has five proposed turns, an alternate repair prompt for turn two, and a hands-on check for every option.
+- [50 long-horizon project ideas](large-projects/README.md) — media-player-scale products with **10 milestones per project**. Every milestone has five proposed turns, an alternate repair prompt for turn two, and a hands-on check for every option.
 - [10 four-turn project plans](#choose-a-project) — smaller projects with an open-ended starter, three possible follow-ups, and a hands-on check after every prompt.
 
 ## Choose a project
@@ -22,7 +22,7 @@ Choose from two collections of non-web software projects. The language, librarie
 
 ## Run a milestone
 
-1. Pick one project. Use one fresh Fable session per milestone and carry the same project files forward. Five milestones yield five distinct trajectories.
+1. Pick one project. Use one fresh Fable session per milestone and carry the same project files forward. A long-horizon project has ten milestones and yields ten trajectories.
 2. Try the smallest useful workflow after each response. Use the fixture for repeatability, then try one variation of your own. The examples branch from a plausible result. If the build behaves differently, follow what actually happened.
 3. For client collection, the contractor writes every actual prompt in their own words from firsthand observations. The prompts here are AI-authored planning examples. A practice session that uses them directly is AI-authored.
 4. On the current Ink kit, complete at least four turns per chat. Wait for **saving project...** and then **next:** after each response. At the milestone boundary, verify the outcome, leave with `/exit`, and check `ink-report` for that session’s recorded turn count and delivery status. Keep the project folder in place until delivery is confirmed.

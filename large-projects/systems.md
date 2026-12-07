@@ -8,7 +8,7 @@ A developer rebuilds just the outputs affected by an edit and can explain each r
 
 **Engineering depth.** Discovered dependencies, parallel scheduling, cache keys, and interrupted builds threaten correctness.
 
-**Milestones** — [Build graph](#311-build-graph) · [Generated files](#312-generated-files) · [Precise invalidation](#313-precise-invalidation) · [Parallel scheduling](#314-parallel-scheduling) · [Parallel cached builds](#315-parallel-cached-builds)
+**Milestones** — [Build graph](#311-build-graph) · [Generated files](#312-generated-files) · [Precise invalidation](#313-precise-invalidation) · [Parallel scheduling](#314-parallel-scheduling) · [Parallel cached builds](#315-parallel-cached-builds) · [File watching](#316-file-watching) · [Toolchain profiles](#317-toolchain-profiles) · [Build graph queries](#318-build-graph-queries) · [Test scheduling](#319-test-scheduling) · [Build provenance](#3110-build-provenance)
 
 ### 31.1 Build graph
 
@@ -65,13 +65,68 @@ A developer rebuilds just the outputs affected by an edit and can explain each r
 | 4 | Damaged cache entries are rejected | Avoid publishing partial output after cancellation. | Interrupt a producer while it writes and rerun. |
 | 5 | A cancelled producer leaves no valid cache hit | Compare a parallel cached build to a serial clean build. | Check artifact hashes and a small executable’s observed result. |
 
+### 31.6 File watching
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me stay in a fast edit-build loop. | Save a source file twice quickly. The final artifact reflects the latest bytes. |
+| 2 | The final artifact reflects the latest bytes | Coalesce a burst of changes. | Edit three inputs together. The consumer sees a consistent final set. |
+| 2 | If a save is missed | Compare filesystem events with content snapshots. | Test direct write and editor-style atomic replacement. |
+| 3 | The consumer sees a consistent final set | Queue changes during compilation. | Save while a slow job runs. A follow-up build includes that revision. |
+| 4 | A follow-up build includes that revision | Ignore the build’s own outputs. | Watch a generated directory. The build reaches idle. |
+| 5 | The build reaches idle | Recover after a watcher overflow. | Rescan and compare artifacts with a clean build. |
+
+### 31.7 Toolchain profiles
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me build the same source with two different local toolchains. | Select two labeled compiler profiles. Each output records its chosen compiler. |
+| 2 | Each output records its chosen compiler | Separate host and target tools. | Build a generator and a target artifact. Each uses its designated profile. |
+| 2 | If profiles share stale outputs | Show the toolchain fields in the action key. | Switch only the compiler executable and compare keys. |
+| 3 | Each uses its designated profile | Capture relevant environment changes. | Change a declared SDK path. Only dependent actions invalidate. |
+| 4 | Only dependent actions invalidate | Relocate the project. | Rebuild under a new root. Path-sensitive differences are reported. |
+| 5 | Path-sensitive differences are reported | Export a reproducible profile. | Compare flags, executable identities and output metadata. |
+
+### 31.8 Build graph queries
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | I want to know what I can change without rebuilding the world. | Query reverse dependencies of one header. Both known downstream branches are listed. |
+| 2 | Both known downstream branches are listed | Explain why a target is present. | Query a selected product. A path to the root is visible. |
+| 2 | If transitive consumers are absent | Show every hop from input to final target. | Compare direct and transitive results on a diamond. |
+| 3 | A path to the root is visible | Filter to test binaries only. | Inspect the result set. Non-test consumers remain excluded. |
+| 4 | Non-test consumers remain excluded | Compare graphs across revisions. | Add one include. The new edge and its consequences are visible. |
+| 5 | The new edge and its consequences are visible | Export a query snapshot. | Rerun on the same revision and compare stable target identities. |
+
+### 31.9 Test scheduling
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me run the smallest meaningful set of tests after an edit. | Change a library used by two tests. Both affected tests are scheduled. |
+| 2 | Both affected tests are scheduled | Handle sharded tests. | Split a deterministic suite. Each case runs once. |
+| 2 | If a failing test is reported as cached success | Trace test identity and result provenance. | Change one assertion and inspect the rerun. |
+| 3 | Each case runs once | Distinguish retries from fresh cases. | Seed one transient failure. Attempts and final outcome are separate. |
+| 4 | Attempts and final outcome are separate | Prioritize a short failing test. | Inspect execution order. Every affected test still runs. |
+| 5 | Every affected test still runs | Save a revision’s test evidence. | Match results to target hashes, shards and exit status. |
+
+### 31.10 Build provenance
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me explain exactly how this binary was produced. | Trace one artifact. Its source, tool and declared inputs are identifiable. |
+| 2 | Its source, tool and declared inputs are identifiable | Record generated inputs recursively. | Follow a header backward. Its producing action is visible. |
+| 2 | If two builds claim the same identity but differ | Compare normalized inputs and output hashes. | Change a timestamp-producing step and locate the first divergence. |
+| 3 | Its producing action is visible | Compare reproducibility across workspaces. | Build with distinct roots. Path-dependent outputs are identified. |
+| 4 | Path-dependent outputs are identified | Keep private local paths out of a shared report. | Inspect the report. Inputs retain stable logical names. |
+| 5 | Inputs retain stable logical names | Recreate one recorded build. | Compare action records and final artifact hashes. |
+
 ## 32. Time-travel debugger for a toy runtime
 
 A language developer can move backward through their own programs to find the write that changed a value.
 
 **Engineering depth.** Checkpointing, input capture, state reconstruction, and source mapping become intertwined as executions grow.
 
-**Milestones** — [Step and inspect](#321-step-and-inspect) · [Watches and stop conditions](#322-watches-and-stop-conditions) · [Reverse execution](#323-reverse-execution) · [Branch a debugging experiment](#324-branch-a-debugging-experiment) · [Long recording](#325-long-recording)
+**Milestones** — [Step and inspect](#321-step-and-inspect) · [Watches and stop conditions](#322-watches-and-stop-conditions) · [Reverse execution](#323-reverse-execution) · [Branch a debugging experiment](#324-branch-a-debugging-experiment) · [Long recording](#325-long-recording) · [Conditional breakpoints](#326-conditional-breakpoints) · [Source maps](#327-source-maps) · [Timeline queries](#328-timeline-queries) · [Cooperative task debugging](#329-cooperative-task-debugging) · [Trace minimization](#3210-trace-minimization)
 
 ### 32.1 Step and inspect
 
@@ -128,13 +183,68 @@ A language developer can move backward through their own programs to find the wr
 | 4 | Incompatible traces are identifiable | Recover useful evidence from an incomplete recording. | Truncate a copy at a record boundary and inspect the last reachable stop. |
 | 5 | A partial recording has a clear last valid stop | Repeat a trace query after a clean restart. | Compare the writer, stack and state checksum across processes. |
 
+### 32.6 Conditional breakpoints
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me stop at the interesting iteration in a long-running toy program. | Break when a loop variable equals seven. Execution pauses at that iteration. |
+| 2 | Execution pauses at that iteration | Skip the first few hits. | Set a hit count. The stop index matches the setting. |
+| 2 | If the stop sees another frame’s variable | Show the scope used in the condition. | Repeat the test inside a same-named nested loop. |
+| 3 | The stop index matches the setting | Disable a breakpoint temporarily. | Run past its position. Other breakpoints still fire. |
+| 4 | Other breakpoints still fire | Report an invalid expression without resuming. | Enter an unknown variable. Paused program state stays intact. |
+| 5 | Paused program state stays intact | Save the breakpoint set. | Reopen and compare conditions, locations and hit settings. |
+
+### 32.7 Source maps
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me debug generated bytecode using the source I recognize. | Map two instructions to one source line. Stepping shows their shared source span. |
+| 2 | Stepping shows their shared source span | Step across an inlined expression. | Inspect logical frames. Its origin is visible. |
+| 2 | If stops appear one line late | Display instruction offsets beside source spans. | Check the first and last instruction in a multi-instruction statement. |
+| 3 | Its origin is visible | Handle an unmapped instruction. | Enter a generated prologue. Raw position remains inspectable. |
+| 4 | Raw position remains inspectable | Detect a revised source file. | Open an old trace. Its source mismatch is visible. |
+| 5 | Its source mismatch is visible | Export a portable source bundle. | Reopen elsewhere and compare the same recorded stops. |
+
+### 32.8 Timeline queries
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me find an event by what happened rather than by its instruction number. | Search for writes to a known variable. Matching event positions are returned in order. |
+| 2 | Matching event positions are returned in order | Search only between bookmarks. | Compare results. Outside events are excluded. |
+| 2 | If reused locations mix unrelated variables | Include lifetime and frame identity. | Search two invocations sharing local slots. |
+| 3 | Outside events are excluded | Let me search for a value written at one particular source line. | Filter writes by value and source line. Results satisfy both. |
+| 4 | Results satisfy both | Jump from a hit to the state before it. | Step once. The expected value changes. |
+| 5 | The expected value changes | Save a useful query. | Reopen the trace and compare matched event IDs. |
+
+### 32.9 Cooperative task debugging
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me understand two tasks taking turns in the toy runtime. | Run two labeled yielding tasks. Their scheduled order is visible. |
+| 2 | Their scheduled order is visible | Step only the selected task. | Observe intervening scheduler events. The next selected-task stop is identifiable. |
+| 2 | If task locals are mixed | Show the active task at each yield. | Pause at the same function in both tasks and compare locals. |
+| 3 | The next selected-task stop is identifiable | Inspect a waiting task. | Follow its wait reason. The corresponding wake event is visible. |
+| 4 | The corresponding wake event is visible | Reverse across a task switch. | Compare stacks. The earlier active task is restored. |
+| 5 | The earlier active task is restored | Replay the same schedule. | Compare task order, outputs and final state. |
+
+### 32.10 Trace minimization
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me share the shortest useful recording of a wrong result. | Select a failing interval. Its starting state and dependent inputs can be replayed. |
+| 2 | Its starting state and dependent inputs can be replayed | Trim an irrelevant prefix. | Replay the range. The same wrong value appears. |
+| 2 | If the shortened trace starts incorrectly | Identify state needed before the first kept event. | Compare the first reconstructed instruction with the full trace. |
+| 3 | The same wrong value appears | Preserve a required external input. | Remove an unrelated read. Replay still reaches the target. |
+| 4 | Replay still reaches the target | Verify a teammate can inspect it. | Open in a clean profile. Symbols and source positions resolve. |
+| 5 | Symbols and source positions resolve | Compare original and minimal recordings. | Match the first failing instruction and its prior state. |
+
 ## 33. Audio DSP language and compiler
 
 An instrument developer writes signal-processing programs and hears changes while notes are playing.
 
 **Engineering depth.** Sample-rate semantics, stateful feedback, code generation, real-time allocation, and hot reload constrain the language.
 
-**Milestones** — [Language and evaluator](#331-language-and-evaluator) · [Signal graphs and modules](#332-signal-graphs-and-modules) · [Compiler backend](#333-compiler-backend) · [Control events](#334-control-events) · [Live replacement](#335-live-replacement)
+**Milestones** — [Language and evaluator](#331-language-and-evaluator) · [Signal graphs and modules](#332-signal-graphs-and-modules) · [Compiler backend](#333-compiler-backend) · [Control events](#334-control-events) · [Live replacement](#335-live-replacement) · [Spectral processing](#336-spectral-processing) · [Polyphonic voice allocation](#337-polyphonic-voice-allocation) · [Patch diagnostics](#338-patch-diagnostics) · [Native host integration](#339-native-host-integration) · [Patch library evolution](#3310-patch-library-evolution)
 
 ### 33.1 Language and evaluator
 
@@ -191,13 +301,68 @@ An instrument developer writes signal-processing programs and hears changes whil
 | 4 | State migration is understandable | Make the transition between two valid patches audible on demand. | Compare hard switch and fade on a sustained tone. |
 | 5 | The switch between valid patches sounds intentional | Replay a saved edit sequence offline. | Check continuity, sample count and recovery after the failing edit. |
 
+### 33.6 Spectral processing
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Let me describe a frequency-domain effect in my patch language. | Pass a tone through an identity spectral patch. The reconstructed tone retains frequency and level. |
+| 2 | The reconstructed tone retains frequency and level | Isolate a frequency band. | Mix two known tones. Only the selected band remains. |
+| 2 | If the output pulses at frame boundaries | Show window overlap and normalization. | Compare an impulse near two neighboring block boundaries. |
+| 3 | Only the selected band remains | Change transform size. | Inspect latency and resolution. Both changes are reported. |
+| 4 | Both changes are reported | Process two channels independently. | Use different channel tones. No unintended crossfeed appears. |
+| 5 | No unintended crossfeed appears | Render an identity round-trip. | Measure reconstruction error and delay on a deterministic sweep. |
+
+### 33.7 Polyphonic voice allocation
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Let me play chords through a patch written for one note. | Trigger three distinct notes. Three independent pitch states sound. |
+| 2 | Three independent pitch states sound | Repeat a pitch before releasing it. | Inspect voice assignments. Both note lifetimes follow the declared policy. |
+| 2 | If releasing one note silences the whole chord | Trace note identity to voice ownership. | Release the middle pitch and inspect the remaining outputs. |
+| 3 | Both note lifetimes follow the declared policy | Give this patch a fixed voice budget. | Exceed the limit. The stolen voice is identifiable. |
+| 4 | The stolen voice is identifiable | Keep release tails audible. | Release the chord. Each envelope finishes predictably. |
+| 5 | Each envelope finishes predictably | Replay a MIDI fixture. | Compare allocations and rendered onset positions. |
+
+### 33.8 Patch diagnostics
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me understand a patch that suddenly starts producing unusable output. | Feed a known bad parameter. The first invalid numeric node and time are reported. |
+| 2 | The first invalid numeric node and time are reported | Watch a signal without changing its sound. | Add a probe. Output samples remain unchanged. |
+| 2 | If every downstream node is blamed | Locate the earliest invalid operation. | Compare a clean oscillator with one invalid control expression. |
+| 3 | Output samples remain unchanged | Limit visualization overhead. | Reduce the probe rate. Audio continues with bounded work. |
+| 4 | Audio continues with bounded work | Trace clipped peaks to their inputs. | Sum two signals. The first clipped sample is attributable. |
+| 5 | The first clipped sample is attributable | Export a short diagnostic trace. | Reproduce the numeric fault from its captured controls. |
+
+### 33.9 Native host integration
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help a musician use a compiled patch from a desktop audio host. | Load a minimal patch in a test host. Audio passes with declared channels and rate. |
+| 2 | Audio passes with declared channels and rate | Expose named parameters. | Automate one control. Its unit and range match the patch. |
+| 2 | If the first block is silent unexpectedly | Inspect initialization and latency reporting. | Compare the host’s first impulse with standalone rendering. |
+| 3 | Its unit and range match the patch | Save host session state. | Reopen. The patch and settings are restored. |
+| 4 | The patch and settings are restored | Change the device sample rate. | Replay a reference tone. Pitch remains correct. |
+| 5 | Pitch remains correct | Test two simultaneous instances. | Compare independent states through a saved session. |
+
+### 33.10 Patch library evolution
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me distribute patches and revise them without breaking older music. | Package a patch with a module dependency. A clean installation renders its reference tone. |
+| 2 | A clean installation renders its reference tone | Introduce a compatible control. | Open an older preset. Existing values survive. |
+| 2 | If the wrong module revision loads | Show the resolved module identities. | Install two revisions and inspect the recorded dependency. |
+| 3 | Existing values survive | Deprecate a parameter visibly. | Load its older name. Migration is reported. |
+| 4 | Migration is reported | Compare two library releases. | Render the same fixture. Intentional sound differences are attributable. |
+| 5 | Intentional sound differences are attributable | Restore the older release. | Reload its locked dependency set and compare the output. |
+
 ## 34. Embedded relational database
 
 An app developer embeds a transactional database in a local product and expects writes to survive crashes.
 
 **Engineering depth.** Query planning, indexes, journaling, isolation, and schema evolution must preserve one consistent view.
 
-**Milestones** — [Tables and queries](#341-tables-and-queries) · [Schema evolution](#342-schema-evolution) · [Indexes and plans](#343-indexes-and-plans) · [Concurrent readers and writers](#344-concurrent-readers-and-writers) · [Transactions and recovery](#345-transactions-and-recovery)
+**Milestones** — [Tables and queries](#341-tables-and-queries) · [Schema evolution](#342-schema-evolution) · [Indexes and plans](#343-indexes-and-plans) · [Concurrent readers and writers](#344-concurrent-readers-and-writers) · [Transactions and recovery](#345-transactions-and-recovery) · [Aggregation and grouping](#346-aggregation-and-grouping) · [Page storage and compaction](#347-page-storage-and-compaction) · [Savepoints](#348-savepoints) · [Backup and restore](#349-backup-and-restore) · [Query execution diagnostics](#3410-query-execution-diagnostics)
 
 ### 34.1 Tables and queries
 
@@ -254,13 +419,68 @@ An app developer embeds a transactional database in a local product and expects 
 | 4 | Uncommitted changes are discarded | Let me reopen the recovered database twice without applying the transfer again. | Reopen twice after the same simulated interruption. |
 | 5 | Repeated recovery gives the same balances | Check indexed and scanned balances after recovery. | Compare all accounts, the conserved total and committed transaction IDs. |
 
+### 34.6 Aggregation and grouping
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me summarize a long ledger inside the database. | Group a tiny ledger with duplicate keys. Totals match a handwritten result. |
+| 2 | Totals match a handwritten result | Add a filtered aggregate. | Apply a threshold. Only qualifying rows contribute. |
+| 2 | If nULL keys disappear | Show how rows form groups. | Compare NULL keys with a literal empty-string key. |
+| 3 | Only qualifying rows contribute | Order tied totals deterministically. | Add a secondary key. Repeated runs have the same order. |
+| 4 | Repeated runs have the same order | Spill a large grouping to disk. | Lower its memory budget. Results match the in-memory run. |
+| 5 | Results match the in-memory run | Compare grouped queries against a reference. | Check counts, sums and empty input cases. |
+
+### 34.7 Page storage and compaction
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me reclaim space from an aging database. | Delete most records from a large fixture. Live and reclaimable space are reported separately. |
+| 2 | Live and reclaimable space are reported separately | Reclaim overflow values. | Delete a large payload. Orphan pages become reusable. |
+| 2 | If compaction drops a retained row | Trace live page references. | Compare sorted surviving IDs before and after. |
+| 3 | Orphan pages become reusable | Compact while preserving indexes. | Rerun point lookups. Results match scans. |
+| 4 | Results match scans | Stop compaction midway. | Reopen a disposable copy. A complete valid version remains. |
+| 5 | A complete valid version remains | Measure storage after reuse. | Insert new rows and compare file growth with the initial unused space. |
+
+### 34.8 Savepoints
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Let an app undo one part of a larger transaction. | Roll back an inner edit. Earlier uncommitted changes remain visible to the writer. |
+| 2 | Earlier uncommitted changes remain visible to the writer | Release an inner savepoint. | Roll back its parent. The merged inner changes roll back too. |
+| 2 | If rolling back also removes the outer edit | Display nested savepoint boundaries. | Trace three labeled writes across two savepoints. |
+| 3 | The merged inner changes roll back too | Include index changes. | Undo a key update. Old and new index lookups match the table. |
+| 4 | Old and new index lookups match the table | Handle repeated savepoint names. | Use nested same-named marks. The documented target wins. |
+| 5 | The documented target wins | Recover after an outer rollback. | Reopen and compare table and index contents. |
+
+### 34.9 Backup and restore
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me take a usable copy while the application keeps working. | Back up amid two-row transfers. Restored account totals are consistent. |
+| 2 | Restored account totals are consistent | Restore into a different directory. | Start without the original files. The backup is self-contained. |
+| 2 | If the backup mixes two commits | Show the read snapshot used for copying. | Compare restored row pairs against committed transaction IDs. |
+| 3 | The backup is self-contained | Verify integrity before restore. | Damage a copied page. The diagnostic identifies corruption. |
+| 4 | The diagnostic identifies corruption | Keep a series of incremental copies. | Restore the last chain. Row counts match the selected commit. |
+| 5 | Row counts match the selected commit | Practice a full restore from scratch. | Compare schema, indexes and query answers. |
+
+### 34.10 Query execution diagnostics
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me find which part of a query consumed its time. | Run a known join. Measured versus estimated row counts appear per stage. |
+| 2 | Measured versus estimated row counts appear per stage | Show temporary storage use. | Force a sort spill. Its stage reports written bytes. |
+| 2 | If stage totals double-count work | Separate inclusive and self measurements. | Compare a two-stage plan with known input rows. |
+| 3 | Its stage reports written bytes | Identify expensive repeated scans. | Use a correlated query. Invocation counts are visible. |
+| 4 | Invocation counts are visible | Cancel one long report cleanly. | Interrupt execution. Subsequent queries still see intact data. |
+| 5 | Subsequent queries still see intact data | Save an explain comparison. | Match plan stages across a statistics change. |
+
 ## 35. Homebrew console emulator
 
 A game developer tests cartridges for a documented fictional console on a desktop.
 
 **Engineering depth.** CPU flags, memory mapping, interrupts, video scan timing, audio clocks, and save states all share one timeline.
 
-**Milestones** — [CPU and memory](#351-cpu-and-memory) · [Cartridge and memory mapping](#352-cartridge-and-memory-mapping) · [Video and input timing](#353-video-and-input-timing) · [Debugger for cartridge authors](#354-debugger-for-cartridge-authors) · [Save states and audio](#355-save-states-and-audio)
+**Milestones** — [CPU and memory](#351-cpu-and-memory) · [Cartridge and memory mapping](#352-cartridge-and-memory-mapping) · [Video and input timing](#353-video-and-input-timing) · [Debugger for cartridge authors](#354-debugger-for-cartridge-authors) · [Save states and audio](#355-save-states-and-audio) · [Timers and interrupts](#356-timers-and-interrupts) · [Tile and sprite rendering](#357-tile-and-sprite-rendering) · [Audio synthesis](#358-audio-synthesis) · [Controller peripherals](#359-controller-peripherals) · [Compatibility regression runner](#3510-compatibility-regression-runner)
 
 ### 35.1 CPU and memory
 
@@ -317,13 +537,68 @@ A game developer tests cartridges for a documented fictional console on a deskto
 | 4 | A different cartridge is identified | Include pending input events in the state. | Save before a button transition and compare replayed timing. |
 | 5 | Pending inputs survive restoration | Compare resumed and continuous execution over many frames. | Check guest memory, frame hashes and audio sample count. |
 
+### 35.6 Timers and interrupts
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help a cartridge author reason about events between CPU instructions. | Program a period-four timer. Interrupts appear at the documented guest cycles. |
+| 2 | Interrupts appear at the documented guest cycles | Mask one interrupt source. | Trigger two sources. The unmasked one remains serviceable. |
+| 2 | If the first tick is off by one | Trace reload and decrement order. | Inspect cycles around an explicit reload. |
+| 3 | The unmasked one remains serviceable | Resolve simultaneous requests. | Assert two pending flags. Priority matches the fictional spec. |
+| 4 | Priority matches the fictional spec | Read and clear timer state. | Repeat register reads. Side effects match the documented semantics. |
+| 5 | Side effects match the documented semantics | Save between ticks. | Compare the next interrupt sequence after restoration. |
+
+### 35.7 Tile and sprite rendering
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help bring a homebrew artist’s layered scene to the screen. | Overlap two colored sprites. The front sprite follows the declared priority. |
+| 2 | The front sprite follows the declared priority | Flip a sprite around its anchor. | Inspect corner markers. The anchor remains fixed. |
+| 2 | If transparent pixels hide the background | Show indexed color and transparency per pixel. | Compare a transparent and opaque cell in one sprite. |
+| 3 | The anchor remains fixed | Enforce a scan-line sprite limit. | Add one excess sprite. Overflow follows the documented order. |
+| 4 | Overflow follows the documented order | Scroll the background across a tile boundary. | Compare edge pixels. Adjacent tiles join correctly. |
+| 5 | Adjacent tiles join correctly | Export a reference frame. | Match its hash to a hand-constructed test scene. |
+
+### 35.8 Audio synthesis
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Let me hear the console’s sound channels independently. | Enable one square-wave channel. Measured pitch matches its guest registers. |
+| 2 | Measured pitch matches its guest registers | Mix a second voice. | Inspect the spectrum. Both tones are identifiable. |
+| 2 | If pitch changes with host output rate | Show guest ticks per waveform period. | Render at two host rates and compare frequency. |
+| 3 | Both tones are identifiable | Model envelope steps. | Record amplitude over time. Step positions follow the register settings. |
+| 4 | Step positions follow the register settings | Mute a channel for inspection. | Unmute later. Guest phase has continued as documented. |
+| 5 | Guest phase has continued as documented | Replay an audio test cartridge. | Compare deterministic guest samples before host conversion. |
+
+### 35.9 Controller peripherals
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me test a cartridge that uses more than a single basic controller. | Connect two simulated pads. Each port reports its own buttons. |
+| 2 | Each port reports its own buttons | Test simultaneous presses. | Record two buttons at one tick. Both bits reach the cartridge. |
+| 2 | If both ports mirror one pad | Trace the input device assigned to each port. | Send opposite directions and compare guest reads. |
+| 3 | Both bits reach the cartridge | Add a pointer fixture. | Aim at three screen landmarks. Coordinates follow the displayed orientation. |
+| 4 | Coordinates follow the displayed orientation | Disconnect during a read. | Inspect guest values. The documented unplug state appears. |
+| 5 | The documented unplug state appears | Save a controller recording. | Replay from reset and compare input latches. |
+
+### 35.10 Compatibility regression runner
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me tell which cartridges changed behavior after a core edit. | Run small self-authored test cartridges. Each has an individually attributable result. |
+| 2 | Each has an individually attributable result | Group tests by subsystem. | Select graphics only. Unrelated cartridges are excluded. |
+| 2 | If failures only show a final hash | Identify the first differing checkpoint. | Compare CPU, memory and frame samples at the earliest mismatch. |
+| 3 | Unrelated cartridges are excluded | Pin known spec variants. | Run both modes. Expected differences are recorded separately. |
+| 4 | Expected differences are recorded separately | Reproduce a slow failure. | Start at its last valid checkpoint. The mismatch recurs. |
+| 5 | The mismatch recurs | Publish a test report with the build. | Match fixture versions, guest cycles and outcome hashes. |
+
 ## 36. Syntax-aware merge workbench
 
 A maintainer merges two branches even when code moved, symbols changed name, and formatting obscures the diff.
 
 **Engineering depth.** Syntax matching, provenance, ambiguous moves, conflict resolution, and round-tripping demand language-aware behavior.
 
-**Milestones** — [Three-way review](#361-three-way-review) · [Comments and file representation](#362-comments-and-file-representation) · [Moves and renames](#363-moves-and-renames) · [Cross-file review](#364-cross-file-review) · [Reviewable output](#365-reviewable-output)
+**Milestones** — [Three-way review](#361-three-way-review) · [Comments and file representation](#362-comments-and-file-representation) · [Moves and renames](#363-moves-and-renames) · [Cross-file review](#364-cross-file-review) · [Reviewable output](#365-reviewable-output) · [Language adapters](#366-language-adapters) · [Directory-level conflicts](#367-directory-level-conflicts) · [Refactoring-aware review](#368-refactoring-aware-review) · [Merge policy profiles](#369-merge-policy-profiles) · [Conflict regression harness](#3610-conflict-regression-harness)
 
 ### 36.1 Three-way review
 
@@ -380,13 +655,68 @@ A maintainer merges two branches even when code moved, symbols changed name, and
 | 4 | Only accepted files are written | Compare the final merged file to both parents. | Inspect syntax, comments and intentional differences. |
 | 5 | The merged output reflects the intended changes from both parents | Repeat the review from its saved decisions. | Export to a new directory and compare file bytes. |
 
+### 36.6 Language adapters
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Let me add a second language without changing the merge decisions that already work. | Merge independent edits in a second grammar. Both intended changes survive. |
+| 2 | Both intended changes survive | Keep source trivia. | Move a commented declaration. Comments remain attributable. |
+| 2 | If different node kinds match by accident | Show adapter-specific node identities. | Compare similarly shaped declarations of different kinds. |
+| 3 | Comments remain attributable | Handle an unsupported language construct. | Inspect its fallback range. Untouched bytes survive. |
+| 4 | Untouched bytes survive | Compare adapters on malformed source. | Use one incomplete declaration. Valid neighboring declarations stay reviewable. |
+| 5 | Valid neighboring declarations stay reviewable | Run a compatibility suite. | Compare prior language results and round-tripped source bytes. |
+
+### 36.7 Directory-level conflicts
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me reconcile two branches that reorganized the same folders. | Move a directory on one side and edit its contents on the other. The edit appears at the resolved path. |
+| 2 | The edit appears at the resolved path | Handle a rename versus delete. | Inspect alternatives. Both branch intentions are visible. |
+| 2 | If both paths appear as unrelated new files | Show the candidate move relationship. | Compare source identity across the rename. |
+| 3 | Both branch intentions are visible | Keep two same-named files distinct. | Merge their parent directories. Contents remain recoverable. |
+| 4 | Contents remain recoverable | Preview the planned file operations. | Cancel the merge. The working copy remains untouched. |
+| 5 | The working copy remains untouched | Apply the reviewed operation set. | Compare final paths and file hashes with the preview. |
+
+### 36.8 Refactoring-aware review
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me keep a method extraction and a behavioral fix to the original code. | Extract a helper on one branch and edit its former body on the other. The competing intentions are reviewable. |
+| 2 | The competing intentions are reviewable | Preserve a changed call argument. | Inspect merged call sites. Arguments reflect the independent edit. |
+| 2 | If a fix lands in the wrong duplicate | Show the source span and both candidate helpers. | Compare two near-identical helper bodies. |
+| 3 | Arguments reflect the independent edit | Track a signature change across callers. | Run fixture type checks. Remaining inconsistencies are named. |
+| 4 | Remaining inconsistencies are named | Keep a rejected mapping rejected. | Reopen the review. The rejected candidate stays distinguishable. |
+| 5 | The rejected candidate stays distinguishable | Execute the merged behavior fixture. | Compare outputs for both intended changes. |
+
+### 36.9 Merge policy profiles
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | I want consistent treatment of generated files and human-edited source. | Apply local rules to a mixed tree. Every path shows its chosen strategy. |
+| 2 | Every path shows its chosen strategy | Keep generated-file rebuilds explicit. | Inspect a generated conflict. Its regeneration step is identified. |
+| 2 | If a broad rule wins unexpectedly | Explain rule precedence for this path. | Compare a directory pattern and a single-file override. |
+| 3 | Its regeneration step is identified | Preview policy changes without applying. | Switch profiles. Proposed resolutions differ predictably. |
+| 4 | Proposed resolutions differ predictably | Disable a rule for one merge. | Reopen the project. The global policy is intact. |
+| 5 | The global policy is intact | Export the active profile. | Repeat the fixture in a clean checkout and compare decisions. |
+
+### 36.10 Conflict regression harness
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me keep a difficult merge as a repeatable example. | Capture base, left and right inputs. Rerunning recreates the original dispute. |
+| 2 | Rerunning recreates the original dispute | Store allowed alternative resolutions. | Test two equivalent outputs. Each accepted variant is identified. |
+| 2 | If saved examples depend on local files | List every required fixture input. | Move the sample and rerun offline. |
+| 3 | Each accepted variant is identified | Reduce an oversized example. | Remove unrelated declarations. The same conflict remains. |
+| 4 | The same conflict remains | Measure false automatic resolutions. | Include a deliberately ambiguous case. It stays flagged for review. |
+| 5 | It stays flagged for review | Compare resolver versions. | Produce per-fixture changes with links to the differing spans. |
+
 ## 37. Terminal emulator and multiplexer
 
 A developer runs long terminal sessions and reattaches without losing layout or text semantics.
 
 **Engineering depth.** Escape-sequence parsing, Unicode graphemes, resize reflow, job control, and persistent sessions challenge simple terminal grids.
 
-**Milestones** — [Terminal grid](#371-terminal-grid) · [Keyboard and selection](#372-keyboard-and-selection) · [Resizing and scrollback](#373-resizing-and-scrollback) · [Panes and process lifecycle](#374-panes-and-process-lifecycle) · [Detach and reattach](#375-detach-and-reattach)
+**Milestones** — [Terminal grid](#371-terminal-grid) · [Keyboard and selection](#372-keyboard-and-selection) · [Resizing and scrollback](#373-resizing-and-scrollback) · [Panes and process lifecycle](#374-panes-and-process-lifecycle) · [Detach and reattach](#375-detach-and-reattach) · [Terminal graphics](#376-terminal-graphics) · [Searchable session history](#377-searchable-session-history) · [Accessible terminal navigation](#378-accessible-terminal-navigation) · [Session recording and playback](#379-session-recording-and-playback) · [Layout profiles](#3710-layout-profiles)
 
 ### 37.1 Terminal grid
 
@@ -443,13 +773,68 @@ A developer runs long terminal sessions and reattaches without losing layout or 
 | 4 | Identically named sessions are distinguishable | Resolve two clients asking for different sizes. | Observe the size policy and both visible grids. |
 | 5 | Competing client sizes have a clear policy | Exit the final process cleanly. | Inspect session listing and confirm no orphaned fixture remains. |
 
+### 37.6 Terminal graphics
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me display inline images alongside terminal text. | Render a small indexed checkerboard. Numbered corners appear in the expected cells. |
+| 2 | Numbered corners appear in the expected cells | Resize a pane under a picture. | Inspect its bounds. The selected scaling rule holds. |
+| 2 | If images move independently of their lines | Show the cell anchor for the image. | Scroll exactly one line and compare the anchor. |
+| 3 | The selected scaling rule holds | Cover part of an image with text. | Redraw those cells. The intended layering appears. |
+| 4 | The intended layering appears | Bound graphics memory. | Send repeated large fixtures. Eviction leaves the text grid usable. |
+| 5 | Eviction leaves the text grid usable | Replay a graphics transcript. | Compare final text cells and visible image placements. |
+
+### 37.7 Searchable session history
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me find a command’s output after it has scrolled away. | Search two occurrences of one phrase. Each opens its own logical line. |
+| 2 | Each opens its own logical line | Search backward from the cursor. | Advance through hits. Order follows the scrollback. |
+| 2 | If wraps produce duplicate search hits | Search the unwrapped logical line. | Compare hit counts at two pane widths. |
+| 3 | Order follows the scrollback | Include literal punctuation. | Search a regex-like string in literal mode. Only exact text matches. |
+| 4 | Only exact text matches | Bookmark a result. | Append more output. Its anchor survives within retention. |
+| 5 | Its anchor survives within retention | Export selected history. | Compare hard breaks and Unicode text against the original stream. |
+
+### 37.8 Accessible terminal navigation
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Let me navigate a busy terminal without losing track of the cursor. | Read a recorded prompt and output using keyboard navigation. Their order matches logical lines. |
+| 2 | Their order matches logical lines | Skip rapidly updating status lines. | Enable quiet review. The reading cursor stays put. |
+| 2 | If a screen reader repeats full refreshes | Expose meaningful changed regions. | Update one status cell and inspect announcements. |
+| 3 | The reading cursor stays put | Move to the last prompt. | Mark shell prompt boundaries. Navigation reaches each in sequence. |
+| 4 | Navigation reaches each in sequence | Announce pane focus changes. | Switch between labeled panes. The destination is clear. |
+| 5 | The destination is clear | Restore accessibility preferences. | Restart and verify focus, review mode and announcements. |
+
+### 37.9 Session recording and playback
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me explain a terminal interaction by replaying it later. | Record timed text and resize events. Replay reconstructs the final grid. |
+| 2 | Replay reconstructs the final grid | Scrub to a middle timestamp. | Resume playback. Cursor and attributes match real time. |
+| 2 | If a resize changes replayed text | Store dimensions at the event boundary. | Compare grids around one resize. |
+| 3 | Cursor and attributes match real time | Skip idle time. | Compare event order. Only wall-clock gaps shorten. |
+| 4 | Only wall-clock gaps shorten | Exclude a chosen private input interval. | Inspect the exported recording. The omitted payload is absent. |
+| 5 | The omitted payload is absent | Replay in a fresh installation. | Compare checkpoints, pane size and final visible state. |
+
+### 37.10 Layout profiles
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | I want a repeatable terminal workspace for different projects. | Apply a named layout. The pane arrangement matches the saved profile. |
+| 2 | The pane arrangement matches the saved profile | Set per-pane starting directories. | Open two projects. Each starts at the intended path. |
+| 2 | If opening a profile duplicates a task | Separate attaching from launching. | Reapply while a labeled process is alive. |
+| 3 | Each starts at the intended path | Handle a missing startup command. | Inspect the failed pane. Working siblings remain interactive. |
+| 4 | Working siblings remain interactive | Adapt the layout to a small display. | Reduce width. Each retained pane remains reachable. |
+| 5 | Each retained pane remains reachable | Export a portable profile. | Relocate the project and verify directory substitutions and focus order. |
+
 ## 38. Offline-first folder synchronization
 
 A small team edits local folders independently and reconciles them when devices reconnect.
 
 **Engineering depth.** Concurrent renames, deletions, conflict preservation, partial transfers, and cross-platform filesystem rules have surprising interactions.
 
-**Milestones** — [Two-device sync](#381-two-device-sync) · [Filters and filesystem differences](#382-filters-and-filesystem-differences) · [Disconnected edits](#383-disconnected-edits) · [History and restore](#384-history-and-restore) · [Interrupted transfer](#385-interrupted-transfer)
+**Milestones** — [Two-device sync](#381-two-device-sync) · [Filters and filesystem differences](#382-filters-and-filesystem-differences) · [Disconnected edits](#383-disconnected-edits) · [History and restore](#384-history-and-restore) · [Interrupted transfer](#385-interrupted-transfer) · [Selective synchronization](#386-selective-synchronization) · [Peer discovery and pairing](#387-peer-discovery-and-pairing) · [Bandwidth-aware transfers](#388-bandwidth-aware-transfers) · [Metadata fidelity](#389-metadata-fidelity) · [Status and repair console](#3810-status-and-repair-console)
 
 ### 38.1 Two-device sync
 
@@ -506,13 +891,68 @@ A small team edits local folders independently and reconciles them when devices 
 | 4 | Corruption is detected before replacement | Make out-of-space recovery understandable. | Use a small test quota and verify the last complete file remains readable. |
 | 5 | Space exhaustion leaves the last complete file readable | Retry both peers after reconnecting. | Compare final trees, hashes and a zero-change follow-up sync. |
 
+### 38.6 Selective synchronization
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me keep a small laptop useful without copying an entire archive. | Mark one subtree for local availability. Only selected contents are hydrated. |
+| 2 | Only selected contents are hydrated | Fetch one file on demand. | Open a placeholder. Its checksum matches the source. |
+| 2 | If an unselected file looks deleted | Distinguish remote-only state from removal. | Compare a remote placeholder with a deleted file. |
+| 3 | Its checksum matches the source | Evict a clean local copy. | Reopen the listing. Remote availability remains visible. |
+| 4 | Remote availability remains visible | Protect unsynced edits from eviction. | Attempt cleanup after an offline edit. The local change is retained. |
+| 5 | The local change is retained | Reconnect after policy changes. | Compare selected paths and unresolved local changes. |
+
+### 38.7 Peer discovery and pairing
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help my own devices recognize the same shared workspace on a local network. | Pair two test peers deliberately. Only the selected share is offered. |
+| 2 | Only the selected share is offered | Limit a share to one folder. | Advertise a sibling folder. The peer sees only the configured share. |
+| 2 | If the wrong same-named share appears | Show peer and workspace identities separately. | Create matching display names with distinct IDs. |
+| 3 | The peer sees only the configured share | Revoke an already paired peer. | Attempt a normal sync. The removed peer no longer participates. |
+| 4 | The removed peer no longer participates | Reconnect after an address change. | Confirm identity. Existing history remains associated with the same peer. |
+| 5 | Existing history remains associated with the same peer | Review the pairing history. | Match device IDs, share scope and revocation status. |
+
+### 38.8 Bandwidth-aware transfers
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | I want background sync to respect the link while foreground work stays usable. | Cap a transfer of a known file. Sustained rate follows the configured budget. |
+| 2 | Sustained rate follows the configured budget | Prioritize a small urgent file. | Queue it behind a large file. Completion order reflects priority. |
+| 2 | If bursts consume the whole link | Show the measured window behind the limiter. | Compare short and sustained throughput. |
+| 3 | Completion order reflects priority | Pause a metered connection. | Inspect transfers. Staged data remains reusable. |
+| 4 | Staged data remains reusable | Allocate bandwidth across two peers. | Measure each stream. The total stays within the shared budget. |
+| 5 | The total stays within the shared budget | Resume normal speed. | Verify file hashes and that no duplicate work remains. |
+
+### 38.9 Metadata fidelity
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me move creative project folders without losing meaningful file metadata. | Sync timestamps and selected attributes between two test trees. Supported fields match. |
+| 2 | Supported fields match | Handle an unsupported attribute. | Inspect the report. The mismatch is explicit. |
+| 2 | If a timestamp change never settles | Show timestamp precision on both filesystems. | Round-trip a subsecond value twice. |
+| 3 | The mismatch is explicit | Preserve an executable bit where supported. | Compare source and destination modes. Policy is consistent. |
+| 4 | Policy is consistent | Treat hard links deliberately. | Sync two names for one file. Their relationship follows the chosen rule. |
+| 5 | Their relationship follows the chosen rule | Audit a cross-platform copy. | Compare content hashes and a per-field metadata report. |
+
+### 38.10 Status and repair console
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me tell why two replicas say they are finished but still look different. | Compare two deliberately divergent trees. Discrepant paths have an attributable reason. |
+| 2 | Discrepant paths have an attributable reason | Separate pending from ignored files. | Apply a filter and pause transfers. Statuses differ. |
+| 2 | If counts match while bytes differ | Inspect verified content IDs. | Change a file without changing its length. |
+| 3 | Statuses differ | Retry only one failed item. | Introduce an unreadable test file. Successful items stay complete. |
+| 4 | Successful items stay complete | Rebuild the local catalog from the filesystem. | Compare proposed actions. Existing conflicts are retained. |
+| 5 | Existing conflicts are retained | Export a reconciliation report. | Verify every discrepancy has a path, state and latest decision. |
+
 ## 39. Heap profiler and memory explorer
 
 A developer wants to distinguish memory retained by a cache from objects accidentally kept alive.
 
 **Engineering depth.** Allocation lifetimes, stack aggregation, snapshot differencing, and shared references can distort attribution.
 
-**Milestones** — [Allocation timeline](#391-allocation-timeline) · [Capture overhead and sampling](#392-capture-overhead-and-sampling) · [Snapshot comparison](#393-snapshot-comparison) · [Flame graph navigation](#394-flame-graph-navigation) · [Object retention](#395-object-retention)
+**Milestones** — [Allocation timeline](#391-allocation-timeline) · [Capture overhead and sampling](#392-capture-overhead-and-sampling) · [Snapshot comparison](#393-snapshot-comparison) · [Flame graph navigation](#394-flame-graph-navigation) · [Object retention](#395-object-retention) · [Lifetime cohorts](#396-lifetime-cohorts) · [Allocator arenas](#397-allocator-arenas) · [Native symbol resolution](#398-native-symbol-resolution) · [Memory budgets](#399-memory-budgets) · [Remote capture handoff](#3910-remote-capture-handoff)
 
 ### 39.1 Allocation timeline
 
@@ -569,13 +1009,68 @@ A developer wants to distinguish memory retained by a cache from objects acciden
 | 4 | Removing the root changes reachability correctly | Keep shared subgraphs out of double-counted retained totals. | Compare the union of known object sizes with the report. |
 | 5 | Shared objects are counted once in the union | Save a minimal retention example for a teammate. | Open the graph separately and reproduce the root-to-object path. |
 
+### 39.6 Lifetime cohorts
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me distinguish expensive churn from objects that live too long. | Group a fixture into short and long lifetimes. Known objects land in their expected groups. |
+| 2 | Known objects land in their expected groups | Change cohort boundaries. | Rebucket the fixture. The total allocated bytes stays fixed. |
+| 2 | If reused addresses collapse separate allocations | Show allocation generation IDs. | Allocate and free two lifetimes at one address. |
+| 3 | The total allocated bytes stays fixed | Compare lifetimes by call site. | Inspect two allocators. Their survival curves differ. |
+| 4 | Their survival curves differ | Mark incomplete lifetimes at capture end. | Leave one object live. Its lifetime is shown as censored. |
+| 5 | Its lifetime is shown as censored | Export the cohort data. | Recompute one bucket from the recorded events. |
+
+### 39.7 Allocator arenas
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me understand why resident memory stays high after my app frees objects. | Model a fixture with retained allocator pages. Live objects and reserved pages are distinct. |
+| 2 | Live objects and reserved pages are distinct | Track fragmentation by size class. | Free alternating blocks. Internal free capacity is visible. |
+| 2 | If freed bytes still count as live | Separate free-list capacity from object allocations. | Release a known block and inspect both totals. |
+| 3 | Internal free capacity is visible | Compare two arena policies. | Run identical allocations. Peak reservation can be compared. |
+| 4 | Peak reservation can be compared | Show which thread owns an arena. | Allocate across workers. Per-arena totals reconcile. |
+| 5 | Per-arena totals reconcile | Save an allocator summary. | Cross-check reserved, used and free figures with fixture counters. |
+
+### 39.8 Native symbol resolution
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | I want useful allocation stacks from a stripped application I built. | Load a fixture with separate debug symbols. Known call sites resolve to their source functions. |
+| 2 | Known call sites resolve to their source functions | Represent inline frames. | Inspect a known inlined function. Logical call order is visible. |
+| 2 | If same-named builds resolve incorrectly | Match symbol files by build identity. | Swap symbol packs between two builds. |
+| 3 | Logical call order is visible | Leave unknown addresses searchable. | Omit one module’s symbols. Known frames still resolve. |
+| 4 | Known frames still resolve | Re-symbolize an existing capture. | Add the correct symbols. Allocation events remain unchanged. |
+| 5 | Allocation events remain unchanged | Package an offline symbol manifest. | Compare frame names and build IDs in a fresh profile. |
+
+### 39.9 Memory budgets
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me set useful limits for different phases of my application. | Mark startup and steady state. Each phase has an independent peak. |
+| 2 | Each phase has an independent peak | Set a budget per subsystem. | Allocate in two subsystems. Only the exceeding one is flagged. |
+| 2 | If a startup spike fails a steady-state rule | Show the exact measurement interval. | Move the boundary across a known allocation. |
+| 3 | Only the exceeding one is flagged | Add a tolerance for ordinary fluctuations. | Compare below and above threshold fixtures. Warnings follow the rule. |
+| 4 | Warnings follow the rule | Track a budget across releases. | Normalize by equal workload. The comparison identifies changed phases. |
+| 5 | The comparison identifies changed phases | Export the budget result. | Recompute peak and pass/fail from the recorded intervals. |
+
+### 39.10 Remote capture handoff
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | I want to collect a bounded profile on my own test machine and inspect it elsewhere. | Capture a fixed workload into a bundle. The viewer reproduces its peak and event count. |
+| 2 | The viewer reproduces its peak and event count | Set an event or size limit. | Exceed the limit. Collection stops with a clear boundary. |
+| 2 | If a partial bundle appears complete | Mark finished chunks and completeness. | Stop a disposable capture before the final chunk. |
+| 3 | Collection stops with a clear boundary | Tag the workload and build. | Open two captures. They can be identified independently. |
+| 4 | They can be identified independently | Omit local source path prefixes. | Inspect the shared bundle. Stack identities remain usable. |
+| 5 | Stack identities remain usable | Resume interrupted delivery. | Compare the received bundle checksum and capture summary. |
+
 ## 40. Package dependency resolver
 
 A language ecosystem maintainer resolves package versions, explains conflicts, and reproduces builds from lockfiles.
 
 **Engineering depth.** Transitive constraints, feature choices, platform conditions, and minimal-change upgrades make solving and explanations hard.
 
-**Milestones** — [Version selection](#401-version-selection) · [Platform-specific dependencies](#402-platform-specific-dependencies) · [Conflict explanation](#403-conflict-explanation) · [Workspace resolution](#404-workspace-resolution) · [Reproducible updates](#405-reproducible-updates)
+**Milestones** — [Version selection](#401-version-selection) · [Platform-specific dependencies](#402-platform-specific-dependencies) · [Conflict explanation](#403-conflict-explanation) · [Workspace resolution](#404-workspace-resolution) · [Reproducible updates](#405-reproducible-updates) · [Registry metadata indexing](#406-registry-metadata-indexing) · [Feature unification](#407-feature-unification) · [Virtual capabilities](#408-virtual-capabilities) · [Dependency policy audit](#409-dependency-policy-audit) · [Large-graph performance](#4010-large-graph-performance)
 
 ### 40.1 Version selection
 
@@ -631,3 +1126,58 @@ A language ecosystem maintainer resolves package versions, explains conflicts, a
 | 3 | Unrelated lock entries stay stable | Tell me why an extra transitive upgrade was necessary. | Inspect the incompatible old constraint and newly chosen range. |
 | 4 | Forced transitive updates are explainable | Verify a registry package whose bytes changed under the same version. | Alter a test artifact and inspect the checksum failure. |
 | 5 | An artifact checksum mismatch is detected | Rebuild the locked solution on a clean machine offline. | Compare the full version, source and content-hash list. |
+
+### 40.6 Registry metadata indexing
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me browse a large offline package catalog before solving anything. | Import two releases with distinct metadata. Both are queryable by exact identity. |
+| 2 | Both are queryable by exact identity | Handle withdrawn releases. | Mark one yanked. Its selection policy is visible. |
+| 2 | If one release shadows another | Show version and source keys. | Load identical names from two test registries. |
+| 3 | Its selection policy is visible | Refresh only changed records. | Add one release. Unchanged records retain identity. |
+| 4 | Unchanged records retain identity | Detect bad metadata early. | Remove a required field. The affected release has a useful diagnostic. |
+| 5 | The affected release has a useful diagnostic | Rebuild from snapshots. | Compare package counts and hashes with the incremental index. |
+
+### 40.7 Feature unification
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me see which optional features become active through multiple dependency paths. | Two parents request different features. The resulting feature set follows the declared policy. |
+| 2 | The resulting feature set follows the declared policy | Distinguish defaults from explicit requests. | Disable defaults on one edge. The activation explanation is clear. |
+| 2 | If a feature disappears on the second path | Trace each feature request to its parent. | Reverse manifest order and compare the union. |
+| 3 | The activation explanation is clear | Expand feature aliases. | Inspect transitive activation. Each source is traceable. |
+| 4 | Each source is traceable | Reject mutually exclusive features. | Enable the conflicting pair. Both originating paths are shown. |
+| 5 | Both originating paths are shown | Export the resolved feature graph. | Replay offline and compare activated sets. |
+
+### 40.8 Virtual capabilities
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | I want dependencies to request a capability supplied by interchangeable packages. | Declare two providers. The solver selects one compatible provider for a consumer. |
+| 2 | The solver selects one compatible provider for a consumer | Prefer a selected provider explicitly. | Pin the preference. The explanation links to the root request. |
+| 2 | If both providers appear where only one fits | Show the exclusivity rule. | Compare a single-provider fixture and its two-provider variant. |
+| 3 | The explanation links to the root request | Add a provider version constraint. | Tighten the bound. Incompatible candidates drop out. |
+| 4 | Incompatible candidates drop out | Resolve an unavailable preferred provider. | Remove its release. Fallback or failure is explicit. |
+| 5 | Fallback or failure is explicit | Lock the chosen provider. | Rebuild and compare the actual package and capability mapping. |
+
+### 40.9 Dependency policy audit
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me review a proposed dependency update against our project policies. | Apply a local allowlist to a fixture graph. Disallowed sources are identified by path. |
+| 2 | Disallowed sources are identified by path | Audit a transitive license declaration. | Inspect the dependency chain. The triggering package is identifiable. |
+| 2 | If an allowed exception covers too much | Show the exact policy match. | Compare two versions with only one approved exception. |
+| 3 | The triggering package is identifiable | Distinguish missing from prohibited metadata. | Compare two fixtures. Their findings differ. |
+| 4 | Their findings differ | Preview policy fixes. | Change one root constraint. Resolved findings update consistently. |
+| 5 | Resolved findings update consistently | Export a policy report. | Match every finding to the lockfile identity and policy version. |
+
+### 40.10 Large-graph performance
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | I want to know why some dependency graphs take much longer to resolve. | Solve a layered graph with a known solution. Time and decision counts are recorded together. |
+| 2 | Time and decision counts are recorded together | Reuse learned conflicts within a solve. | Reorder independent roots. The solution remains valid. |
+| 2 | If a small graph causes excessive retries | Identify the first repeatedly explored choice. | Compare a failing branch with and without the relevant constraint. |
+| 3 | The solution remains valid | Bound work on an unsatisfiable case. | Set a work budget. Exhaustion is distinguishable from proven failure. |
+| 4 | Exhaustion is distinguishable from proven failure | Compare solver revisions fairly. | Run a fixed seed corpus. Results include validity and search cost. |
+| 5 | Results include validity and search cost | Preserve the slow example. | Reduce it while keeping the decisive conflict and verify it in a clean run. |

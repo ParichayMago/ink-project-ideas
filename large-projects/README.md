@@ -1,6 +1,6 @@
 # 50 long-horizon software projects
 
-Each idea describes a mature non-web product of the kind a solo developer could spend months or years building without AI. Each project has five milestones on one evolving codebase. Each milestone is one Fable session with five proposed turns.
+Each idea describes a mature non-web product of the kind a solo developer could spend months or years building without AI. Each project has **10 milestones on one evolving codebase**. Each milestone is one Fable session with five proposed turns, for 50 turns per project. Open a project below to jump to any of its ten milestones.
 
 ## Using a milestone
 

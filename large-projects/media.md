@@ -8,7 +8,7 @@ A film archivist can watch restored footage, change soundtracks, and resume at t
 
 **Engineering depth.** Variable frame rates, competing playback clocks, track switching, damaged files, and device changes interact even when libraries do the decoding.
 
-**Milestones** — [Playback clock](#11-playback-clock) · [Soundtracks and captions](#12-soundtracks-and-captions) · [Frame review](#13-frame-review) · [Screening notes](#14-screening-notes) · [Interrupted viewing](#15-interrupted-viewing)
+**Milestones** — [Playback clock](#11-playback-clock) · [Soundtracks and captions](#12-soundtracks-and-captions) · [Frame review](#13-frame-review) · [Screening notes](#14-screening-notes) · [Interrupted viewing](#15-interrupted-viewing) · [Reel playlists](#16-reel-playlists) · [Damaged media recovery](#17-damaged-media-recovery) · [Projection and display calibration](#18-projection-and-display-calibration) · [Side-by-side restoration review](#19-side-by-side-restoration-review) · [Screening accessibility](#110-screening-accessibility)
 
 ### 1.1 Playback clock
 
@@ -65,13 +65,68 @@ A film archivist can watch restored footage, change soundtracks, and resume at t
 | 4 | You want a clean screening after testing resume | Let me choose whether to resume or start tonight’s screening fresh. | Start over once and verify the other edition’s position. |
 | 5 | Resume survives an ordinary close | Close during a seek and recover gracefully. | Reopen and find a confirmed playable frame within the reel bounds. |
 
+### 1.6 Reel playlists
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me run an evening of shorts without hunting for files between screenings. | Queue three labeled clips. The slates appear in queue order. |
+| 2 | The slates appear in queue order | Let me rearrange the remaining program live. | Move the last reel forward during playback. The current reel keeps playing. |
+| 2 | If a reel is skipped | Show which item advanced the queue. | Play two same-named clips from different folders and identify each slate. |
+| 3 | The current reel keeps playing | Give each reel its own start mark. | Trim just the second item. Its first visible frame matches the mark. |
+| 4 | Its first visible frame matches the mark | Pause for an intermission. | Leave the queue paused between reels. The next film waits for Go. |
+| 5 | The next film waits for Go | Reopen tomorrow’s program. | Compare order, trims and intermission markers. |
+
+### 1.7 Damaged media recovery
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me watch the usable parts of a damaged recording. | Use a copy with one missing packet. The player reports the affected time range. |
+| 2 | The player reports the affected time range | Let me jump past the damaged region. | Seek to a known good frame. Its number is readable. |
+| 2 | If playback hangs at the gap | Show the last decoded timestamp before the stall. | Compare the clean copy with the damaged one immediately around the gap. |
+| 3 | Its number is readable | Distinguish muted audio from missing audio. | Compare silence and a broken stream. Their statuses differ. |
+| 4 | Their statuses differ | Keep review notes usable after the gap. | Place markers on both sides. Each opens on its original timestamp. |
+| 5 | Each opens on its original timestamp | Share a short fault report. | Match its affected stream and interval to the fixture. |
+
+### 1.8 Projection and display calibration
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help a projectionist check the image before the audience arrives. | Display a labeled test frame. All four corners are visible in the chosen output. |
+| 2 | All four corners are visible in the chosen output | Let me set the right aspect for anamorphic footage. | Show a reference circle. The circle stays round. |
+| 2 | If the edges are cropped | Show the active image rectangle. | Compare the source grid with the projector preview. |
+| 3 | The circle stays round | Keep controls off the audience output. | Move the operator window. Only the operator sees its controls. |
+| 4 | Only the operator sees its controls | Check near-black detail. | Display a stepped ramp. Distinguishable steps match the selected range. |
+| 5 | Distinguishable steps match the selected range | Recall settings per screen. | Reconnect two outputs and compare their calibration profiles. |
+
+### 1.9 Side-by-side restoration review
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Let me judge two restorations of the same scene. | Load two numbered copies. Corresponding frames can be viewed together. |
+| 2 | Corresponding frames can be viewed together | Try a moving wipe. | Sweep across a marked object. Its outline stays registered. |
+| 2 | If versions start a frame apart | Let me align on a visible cut. | Compare counters at the alignment mark and later in the shot. |
+| 3 | Its outline stays registered | Let one version start with a longer leader. | Set a constant offset. The same scene stays aligned. |
+| 4 | The same scene stays aligned | Blink between versions without changing scale. | Toggle on a fine detail. Zoom and position hold. |
+| 5 | Zoom and position hold | Save the comparison for another archivist. | Reopen and verify both version IDs, offset and view. |
+
+### 1.10 Screening accessibility
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me run a screening from the keyboard with the picture filling the room. | Play and pause without a pointer. The film stays fullscreen. |
+| 2 | The film stays fullscreen | Make transport controls distinguishable by touch or sound. | Navigate forward without watching the UI. Each control announces its role. |
+| 2 | If focus disappears after fullscreen | Return keyboard control to playback. | Enter and exit fullscreen twice and activate Pause each time. |
+| 3 | Each control announces its role | Give captions a high-contrast style. | Try white and dark shots. Both remain readable. |
+| 4 | Both remain readable | Keep descriptions on a separate listening output. | Monitor two labeled tracks. The main mix stays intact. |
+| 5 | The main mix stays intact | Recall an accessible screening setup. | Restart and verify caption style, routing and focus. |
+
 ## 2. Nonlinear video editor
 
 A documentary editor cuts proxies on a laptop and finishes against camera originals.
 
 **Engineering depth.** Ripple edits, mixed time bases, proxy identity, overlapping effects, and render reproducibility make timeline correctness a lasting problem.
 
-**Milestones** — [Rough cut](#21-rough-cut) · [Bins and selects](#22-bins-and-selects) · [Timeline revision](#23-timeline-revision) · [Transitions and titles](#24-transitions-and-titles) · [Conform originals](#25-conform-originals)
+**Milestones** — [Rough cut](#21-rough-cut) · [Bins and selects](#22-bins-and-selects) · [Timeline revision](#23-timeline-revision) · [Transitions and titles](#24-transitions-and-titles) · [Conform originals](#25-conform-originals) · [Multicam editing](#26-multicam-editing) · [Speed ramps and freeze frames](#27-speed-ramps-and-freeze-frames) · [Color matching across shots](#28-color-matching-across-shots) · [Revision comparison](#29-revision-comparison) · [Project interchange](#210-project-interchange)
 
 ### 2.1 Rough cut
 
@@ -128,13 +183,68 @@ A documentary editor cuts proxies on a laptop and finishes against camera origin
 | 4 | Relinking works at native dimensions | Retain framing when a proxy has smaller dimensions. | Check the position of a corner landmark after conform. |
 | 5 | The conformed shots match in place | Can I rebuild the cut after moving the media folder? | Reopen in a fresh folder, relink, and compare the export frame sequence. |
 
+### 2.6 Multicam editing
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me cut between two recordings of one performance. | Align two camera slates. Their clap occurs on the same timeline frame. |
+| 2 | Their clap occurs on the same timeline frame | Switch angles during playback. | Record two switches. Cuts land at the chosen times. |
+| 2 | If the claps disagree | Show the source offset for each angle. | Compare waveforms before and after nudging one angle. |
+| 3 | Cuts land at the chosen times | Keep one continuous sound source. | Switch picture twice. The audio waveform stays continuous. |
+| 4 | The audio waveform stays continuous | Slip a late camera by one frame. | Inspect later switches. Only that angle’s source time changes. |
+| 5 | Only that angle’s source time changes | Deliver a flattened cut. | Compare exported frame labels at both switches. |
+
+### 2.7 Speed ramps and freeze frames
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Let a moment slow down naturally before returning to normal. | Retime a shot with burned-in frame numbers. Source frames remain in intended order. |
+| 2 | Source frames remain in intended order | Hold one frame on a gesture. | Count the held exposures. Only the selected picture repeats. |
+| 2 | If slow motion jumps backward | Plot timeline time against source time. | Check samples immediately before and after the jump. |
+| 3 | Only the selected picture repeats | Ease back to normal speed. | Inspect frame increments. The ramp ends at unit speed. |
+| 4 | The ramp ends at unit speed | Choose what happens to linked speech. | Compare pitch-preserving and muted options. Downstream sync marks stay fixed. |
+| 5 | Downstream sync marks stay fixed | Reopen and render the ramp. | Compare boundary frames and total duration. |
+
+### 2.8 Color matching across shots
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Make cuts between these cameras feel like one scene. | Match two chart shots. Neutral patches agree within a chosen tolerance. |
+| 2 | Neutral patches agree within a chosen tolerance | Match exposure before saturation. | Adjust a gray step. Its neighbors keep their order. |
+| 2 | If the match shifts skin tones | Show individual patch errors. | Compare gray and skin-reference patches independently. |
+| 3 | Its neighbors keep their order | Keep one shot deliberately warmer. | Override a group grade. Other shots keep their shared grade. |
+| 4 | Other shots keep their shared grade | Review matches at the cut. | Loop around the edit. Both scopes use the same scale. |
+| 5 | Both scopes use the same scale | Export with grading metadata captured. | Compare chart patches in preview and decoded output. |
+
+### 2.9 Revision comparison
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me explain the differences between yesterday’s cut and today’s. | Compare sequences differing by one trim. The changed interval is identified. |
+| 2 | The changed interval is identified | Distinguish a move from a deletion. | Move a whole shot. It is recognized at its new time. |
+| 2 | If a whole sequence looks changed | Match clips by source identity. | Insert one frame at the head and inspect subsequent matches. |
+| 3 | It is recognized at its new time | Review audio-only edits. | Change one gain key. The picture comparison remains clear. |
+| 4 | The picture comparison remains clear | Accept one change into a review copy. | Inspect sibling edits. Only the chosen change carries across. |
+| 5 | Only the chosen change carries across | Share a timecoded change list. | Jump to three listed edits in the revision. |
+
+### 2.10 Project interchange
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Let a sound editor pick up the exact cut I made. | Export linked clips and import into a clean project. Source ranges match the edit. |
+| 2 | Source ranges match the edit | Send extra audio handles. | Request one second at each end. Available media is included. |
+| 2 | If imported cuts slip | Show the time-base conversion for one cut. | Compare source and timeline endpoints on a non-integer-rate clip. |
+| 3 | Available media is included | Report effects the receiver cannot represent. | Add an unsupported transition. It is listed with its time range. |
+| 4 | It is listed with its time range | Relink media by stable identity. | Move same-named files. Imported edits use the right slates. |
+| 5 | Imported edits use the right slates | Compare a reference movie on return. | Check cuts, guide clicks and duration together. |
+
 ## 3. Digital audio workstation
 
 A musician records, edits, automates, and mixes a multitrack session.
 
 **Engineering depth.** Real-time scheduling, latency compensation, tempo maps, nondestructive edits, and offline bounce must agree.
 
-**Milestones** — [Multitrack take](#31-multitrack-take) · [Routing and buses](#32-routing-and-buses) · [Musical edits](#33-musical-edits) · [Automation lanes](#34-automation-lanes) · [Mixdown](#35-mixdown)
+**Milestones** — [Multitrack take](#31-multitrack-take) · [Routing and buses](#32-routing-and-buses) · [Musical edits](#33-musical-edits) · [Automation lanes](#34-automation-lanes) · [Mixdown](#35-mixdown) · [MIDI recording](#36-midi-recording) · [Latency compensation](#37-latency-compensation) · [Take comping](#38-take-comping) · [Tempo extraction](#39-tempo-extraction) · [Stems and delivery versions](#310-stems-and-delivery-versions)
 
 ### 3.1 Multitrack take
 
@@ -191,13 +301,68 @@ A musician records, edits, automates, and mixes a multitrack session.
 | 4 | The tail is audible in the export | Can I tell if the bounce clips? | Mix two known signals above the target peak and inspect flagged sample positions. |
 | 5 | The mix is ready to render away from the studio | Recreate the mix without my audio device plugged in. | Compare two offline renders with identical deterministic effects and settings. |
 
+### 3.6 MIDI recording
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Let me play a keyboard part and edit the performance afterward. | Record three known notes. Pitch and order match the performance. |
+| 2 | Pitch and order match the performance | Nudge one note late. | Move only its start. Adjacent notes stay fixed. |
+| 2 | If notes remain held | Show the note-off paired with each note-on. | Inspect overlapping repetitions of one pitch. |
+| 3 | Adjacent notes stay fixed | Quantize gently rather than rigidly. | Compare 0%, partial and full strength. Timing moves toward the grid. |
+| 4 | Timing moves toward the grid | Preserve pedal expression. | Record pedal-up mid-chord. Held notes release at the intended tick. |
+| 5 | Held notes release at the intended tick | Export the performance. | Reimport and compare pitches, durations and controllers. |
+
+### 3.7 Latency compensation
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help parallel tracks arrive together through different effect chains. | Mix duplicate impulses with a delayed effect path. Compensated attacks coincide. |
+| 2 | Compensated attacks coincide | Add another delayed bus. | Compare wet and dry peaks. Nested routing stays aligned. |
+| 2 | If the sum has two peaks | Separate reported delay from actual delay. | Measure a bypassed effect and a known fixed-delay fixture. |
+| 3 | Nested routing stays aligned | Change block size while stopped. | Replay at two sizes. Measured alignment holds. |
+| 4 | Measured alignment holds | Give a recording path low latency. | Arm one track. Monitoring delay is reported separately. |
+| 5 | Monitoring delay is reported separately | Compare bounce and live capture. | Measure sample alignment at three routing points. |
+
+### 3.8 Take comping
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me assemble a vocal performance from several takes. | Choose phrases from two labeled recordings. The chosen readings play in sequence. |
+| 2 | The chosen readings play in sequence | Move the comp boundary by ear. | Slide a join. Both underlying takes remain intact. |
+| 2 | If a phrase uses the wrong take | Show source identity under the comp lane. | Solo either side of its split. |
+| 3 | Both underlying takes remain intact | Smooth a breath at the join. | Compare two crossfade lengths. The syllable onset stays put. |
+| 4 | The syllable onset stays put | Audition an alternate phrase temporarily. | Release audition. The approved choice returns. |
+| 5 | The approved choice returns | Reopen the comp after relocating audio. | Check selected takes, cuts and crossfades. |
+
+### 3.9 Tempo extraction
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Let a freely played recording guide the session grid. | Mark four downbeats in an uneven take. Grid lines meet the chosen transients. |
+| 2 | Grid lines meet the chosen transients | Add a missed beat without doubling tempo. | Insert one marker. Neighboring bar numbers remain sensible. |
+| 2 | If the grid shifts existing audio | Keep the reference recording anchored. | Compare source sample positions before and after mapping. |
+| 3 | Neighboring bar numbers remain sensible | Refine a gradual accelerando. | Compare interior beats. Phase error falls between anchors. |
+| 4 | Phase error falls between anchors | Try another meter for the bridge. | Change the signature. Elapsed audio time is preserved. |
+| 5 | Elapsed audio time is preserved | Export the map to a new session. | Compare downbeat sample positions. |
+
+### 3.10 Stems and delivery versions
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me give a mixer separate stems that add back to my mix. | Export two linear buses. Their sum matches the reference within tolerance. |
+| 2 | Their sum matches the reference within tolerance | Include identical start times. | Place silence before one entrance. Stems align without manual nudging. |
+| 2 | If stems double a shared return | Trace which exports contain the return. | Solo the return and inspect every stem. |
+| 3 | Stems align without manual nudging | Handle a nonlinear master explicitly. | Enable a limiter. The delivery report identifies the affected comparison. |
+| 4 | The delivery report identifies the affected comparison | Print an instrumental version. | Mute the vocal group. Shared effects follow the chosen routing. |
+| 5 | Shared effects follow the chosen routing | Recreate the delivery from saved settings. | Compare stem count, names and alignment. |
+
 ## 4. Sample instrument builder
 
 A sound designer turns recorded notes into a playable instrument with expressive transitions.
 
 **Engineering depth.** Pitch mapping, loop seams, streaming, voice stealing, sustain pedals, and release samples all share note state.
 
-**Milestones** — [First instrument](#41-first-instrument) · [Loop and envelope editing](#42-loop-and-envelope-editing) · [Expressive playing](#43-expressive-playing) · [Streaming and voice limits](#44-streaming-and-voice-limits) · [Portable instrument](#45-portable-instrument)
+**Milestones** — [First instrument](#41-first-instrument) · [Loop and envelope editing](#42-loop-and-envelope-editing) · [Expressive playing](#43-expressive-playing) · [Streaming and voice limits](#44-streaming-and-voice-limits) · [Portable instrument](#45-portable-instrument) · [Articulation switching](#46-articulation-switching) · [Modulation matrix](#47-modulation-matrix) · [Mic positions and round robins](#48-mic-positions-and-round-robins) · [Tuning systems](#49-tuning-systems) · [Instrument maintenance](#410-instrument-maintenance)
 
 ### 4.1 First instrument
 
@@ -254,13 +419,68 @@ A sound designer turns recorded notes into a playable instrument with expressive
 | 4 | Same-named recordings resolve correctly | Help me repair a pack missing one sample. | Remove one asset, relink it, then replay affected and unaffected keys. |
 | 5 | A repaired pack plays locally | Move this pack to a clean profile. | Compare root mappings, loops and a fixed performance with the original. |
 
+### 4.6 Articulation switching
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help a performer move between different playing styles in one patch. | Map two labeled articulations. Each produces its own sample family. |
+| 2 | Each produces its own sample family | Keep the last style latched. | Play a short phrase. Each note uses the selected style. |
+| 2 | If switch notes sound as music | Separate control keys from playable keys. | Record a key switch followed by a held note. |
+| 3 | Each note uses the selected style | Try a momentary switch. | Release the modifier. The previous style returns. |
+| 4 | The previous style returns | Change style while a note sustains. | Inspect an active voice. Its release uses the declared policy. |
+| 5 | Its release uses the declared policy | Reopen the instrument and repeat the phrase. | Compare articulation sequence and note count. |
+
+### 4.7 Modulation matrix
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Let me make an instrument respond to a performer’s gestures. | Route a controller to a filter. A full sweep changes the measured cutoff. |
+| 2 | A full sweep changes the measured cutoff | Give velocity a second destination. | Compare soft and loud notes. Both destinations respond. |
+| 2 | If the sweep runs backward | Show polarity and destination range. | Check values at controller minimum, center and maximum. |
+| 3 | Both destinations respond | Combine two controllers predictably. | Sweep each alone and together. Combined values respect bounds. |
+| 4 | Combined values respect bounds | Smooth abrupt gestures. | Send a step. The destination approaches the target over the chosen interval. |
+| 5 | The destination approaches the target over the chosen interval | Save and replay the gesture. | Compare destination curves and audible transitions. |
+
+### 4.8 Mic positions and round robins
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Let a player blend close and room microphones without losing the performance. | Load paired mic recordings. The same strike sounds on both channels. |
+| 2 | The same strike sounds on both channels | Blend at intermediate levels. | Sweep the room mix. Close and room stay time-aligned. |
+| 2 | If mic takes mismatch | Show recording group and round-robin index. | Trigger repeated strikes and compare labels between microphones. |
+| 3 | Close and room stay time-aligned | Skip one missing alternate cleanly. | Remove a room variant. The fallback is visible. |
+| 4 | The fallback is visible | Reset alternation for repeatable demos. | Replay fixed notes. The mic-pair sequence repeats. |
+| 5 | The mic-pair sequence repeats | Export the blended demo. | Compare channel balance and attack positions. |
+
+### 4.9 Tuning systems
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me play a piece whose scale doesn’t fit standard equal temperament. | Load a small custom tuning. A reference interval has its intended frequency ratio. |
+| 2 | A reference interval has its intended frequency ratio | Map an irregular repeating scale. | Play across its boundary. Intervals follow the declared cycle. |
+| 2 | If notes shift by an octave | Show root note and reference frequency. | Measure two labeled roots an octave apart. |
+| 3 | Intervals follow the declared cycle | Leave percussion zones untuned. | Apply a tuning change. Percussion samples retain their pitch. |
+| 4 | Percussion samples retain their pitch | Compare concert-pitch references. | Change the reference frequency. All tuned zones scale consistently. |
+| 5 | All tuned zones scale consistently | Reopen a portable tuning preset. | Measure three notes against stored ratios. |
+
+### 4.10 Instrument maintenance
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me revise a released patch without ruining old sessions. | Load a saved performance against a revised instrument. Obsolete mappings are identifiable. |
+| 2 | Obsolete mappings are identifiable | Replace one recording intentionally. | Compare untouched zones. Only the selected source changes. |
+| 2 | If a zone silently points elsewhere | Trace the old and new asset identities. | Swap two same-named recordings and inspect the migration. |
+| 3 | Only the selected source changes | Keep old articulations callable. | Reopen a previous preset. Unmapped controls are explained. |
+| 4 | Unmapped controls are explained | Compare voice use between releases. | Play a dense passage. Per-release peaks are available. |
+| 5 | Per-release peaks are available | Package both revisions side by side. | Reopen the old performance with its original release. |
+
 ## 5. Music notation and engraving studio
 
 A composer edits a conductor’s score and produces readable individual parts.
 
 **Engineering depth.** Musical time differs from printed spacing, and layout decisions must survive transposition, tuplets, repeats, and page turns.
 
-**Milestones** — [Score entry](#51-score-entry) · [Articulation and dynamics](#52-articulation-and-dynamics) · [Parts and layout](#53-parts-and-layout) · [Rehearsal navigation](#54-rehearsal-navigation) · [Publication](#55-publication)
+**Milestones** — [Score entry](#51-score-entry) · [Articulation and dynamics](#52-articulation-and-dynamics) · [Parts and layout](#53-parts-and-layout) · [Rehearsal navigation](#54-rehearsal-navigation) · [Publication](#55-publication) · [Percussion notation](#56-percussion-notation) · [Guitar tablature](#57-guitar-tablature) · [Complex meters](#58-complex-meters) · [Lyrics and verses](#59-lyrics-and-verses) · [Score interchange](#510-score-interchange)
 
 ### 5.1 Score entry
 
@@ -317,13 +537,68 @@ A composer edits a conductor’s score and produces readable individual parts.
 | 4 | A page turn or repeat now lands awkwardly | Check a printed part against the score one last time. | Compare the rehearsal marks and measure counts on both PDFs. |
 | 5 | The score and part agree at rehearsal marks | Package a revised part without disturbing the others. | Compare page count and contents of an unaffected part across exports. |
 
+### 5.6 Percussion notation
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me write a drum part whose staff and playback agree. | Enter kick and snare on named staff positions. Each plays the intended instrument. |
+| 2 | Each plays the intended instrument | Add open and closed hi-hat. | Alternate noteheads. Their sounds remain distinct. |
+| 2 | If noteheads trigger the wrong drum | Show the staff-to-sound mapping. | Compare two lines with identical rhythmic values. |
+| 3 | Their sounds remain distinct | Use independent hands and feet. | Inspect stems and beams. Simultaneous voices stay legible. |
+| 4 | Simultaneous voices stay legible | Change kits for one section. | Play across the boundary. Mapping switches at the intended bar. |
+| 5 | Mapping switches at the intended bar | Export a percussion part. | Compare staff legend and sounded sequence. |
+
+### 5.7 Guitar tablature
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Let a guitarist read the same phrase as notes and fingering. | Enter one scale. Fret and string combinations produce the written pitches. |
+| 2 | Fret and string combinations produce the written pitches | Choose another fingering for one note. | Move to an equivalent string. Concert pitch stays fixed. |
+| 2 | If one fret sounds wrong | Show the tuning used for that string. | Check an open string and its twelfth fret. |
+| 3 | Concert pitch stays fixed | Add a capo. | Compare written position and sounding pitch. The interval matches the capo. |
+| 4 | The interval matches the capo | Keep a passage playable in one hand position. | Inspect a suggested fingering. Stretches outside the constraint are marked. |
+| 5 | Stretches outside the constraint are marked | Print synchronized staff and tab. | Check bar alignment and repeat signs. |
+
+### 5.8 Complex meters
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me notate a phrase whose pulse groups keep changing. | Alternate 5/8 and 7/8. Bar totals match both meters. |
+| 2 | Bar totals match both meters | Keep a pickup short. | Add an anacrusis. Following bar numbers stay correct. |
+| 2 | If the barline cuts through the pulse | Show how each beat group is counted. | Compare 2+3 and 3+2 groupings. |
+| 3 | Following bar numbers stay correct | Nest a tuplet in one group. | Compare exact durations. Its enclosing beat remains complete. |
+| 4 | Its enclosing beat remains complete | Beam according to the player’s grouping. | Swap group order. Note onsets stay unchanged. |
+| 5 | Note onsets stay unchanged | Export and reimport the phrase. | Compare meters, beam groups and playback length. |
+
+### 5.9 Lyrics and verses
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | I need singers to see how words fit the melody. | Enter two verses on a repeated tune. Syllables attach to the intended notes. |
+| 2 | Syllables attach to the intended notes | Extend one syllable over several notes. | Add a melisma. The next word stays on its onset. |
+| 2 | If lyrics shift after a rest | Keep syllable anchors on sounding notes. | Inspect the first word following the rest. |
+| 3 | The next word stays on its onset | Break the system mid-word. | Inspect joining hyphens. Reading continues naturally. |
+| 4 | Reading continues naturally | Change only verse two. | Compare verse one. Its text and alignment hold. |
+| 5 | Its text and alignment hold | Print a vocal part. | Check verse order, extenders and repeated endings. |
+
+### 5.10 Score interchange
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me exchange a score without losing what the musicians need. | Round-trip a short score. Pitches and measure durations agree. |
+| 2 | Pitches and measure durations agree | Carry transposing parts through exchange. | Inspect written and concert pitches. Both match the source. |
+| 2 | If notes move between voices | Show how the importer matched each event. | Check a two-voice bar before and after. |
+| 3 | Both match the source | Preserve repeats with alternate endings. | Follow playback order. Each ending occurs on its intended pass. |
+| 4 | Each ending occurs on its intended pass | Report unsupported engraving details. | Include one custom mark. Its loss is explicitly identified. |
+| 5 | Its loss is explicitly identified | Generate a side-by-side proof. | Compare page samples and a machine-readable list of musical differences. |
+
 ## 6. Node-based image compositor
 
 A compositor builds reusable shot graphs for keys, masks, color transforms, and animation.
 
 **Engineering depth.** Alpha conventions, color spaces, tiled execution, temporal dependencies, and cache invalidation affect the final pixels.
 
-**Milestones** — [Composite a shot](#61-composite-a-shot) · [Color workflow](#62-color-workflow) · [Reusable graph](#63-reusable-graph) · [Tracked motion](#64-tracked-motion) · [Render a sequence](#65-render-a-sequence)
+**Milestones** — [Composite a shot](#61-composite-a-shot) · [Color workflow](#62-color-workflow) · [Reusable graph](#63-reusable-graph) · [Tracked motion](#64-tracked-motion) · [Render a sequence](#65-render-a-sequence) · [Keying and spill removal](#66-keying-and-spill-removal) · [Rotoscoping](#67-rotoscoping) · [Deep compositing](#68-deep-compositing) · [Lens distortion workflow](#69-lens-distortion-workflow) · [Render diagnostics](#610-render-diagnostics)
 
 ### 6.1 Composite a shot
 
@@ -380,13 +655,68 @@ A compositor builds reusable shot graphs for keys, masks, color transforms, and 
 | 4 | Approved frames survive resume | Let me crop a render that crosses a tile edge. | Compare the crop with the matching pixels in a full-frame render. |
 | 5 | The crop agrees with the full-frame reference | Hand the job to another machine with relative assets. | Render boundary frames from a relocated bundle and compare pixels. |
 
+### 6.6 Keying and spill removal
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me separate a subject filmed against a colored screen. | Key a synthetic patch behind a soft edge. Background alpha falls while the edge remains graded. |
+| 2 | Background alpha falls while the edge remains graded | Remove spill from the retained foreground. | Compare neutral patches. Their color stays stable. |
+| 2 | If hair edges disappear | Show the matte before despill. | Inspect three transparency levels at the boundary. |
+| 3 | Their color stays stable | Protect a similarly colored prop. | Add a holdout mask. The prop remains opaque. |
+| 4 | The prop remains opaque | Follow the matte through motion. | Scrub a moving soft edge. Transparency stays attached. |
+| 5 | Transparency stays attached | Hand off foreground and matte separately. | Recombine externally and inspect the same edge pixels. |
+
+### 6.7 Rotoscoping
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Let me isolate a moving object where no clean key exists. | Outline a moving polygon at two times. The interpolated mask covers its midpoint. |
+| 2 | The interpolated mask covers its midpoint | Refine a corner on just one frame. | Inspect neighboring keys. Their shapes remain intact. |
+| 2 | If the shape twists | Show correspondence between contour points. | Compare point order at both keyframes. |
+| 3 | Their shapes remain intact | Add a hole for a moving handle. | Composite over a checkerboard. The handle opening stays transparent. |
+| 4 | The handle opening stays transparent | Give a fast edge directional softness. | Compare feather widths. Softness follows the selected edge. |
+| 5 | Softness follows the selected edge | Export the animated matte. | Compare mask area and centroid at three marked frames. |
+
+### 6.8 Deep compositing
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me combine image layers that pass in front of and behind one another. | Stack known depth samples. The nearest opaque sample wins. |
+| 2 | The nearest opaque sample wins | Handle partial transmission. | Combine two translucent samples. Accumulated alpha matches the reference. |
+| 2 | If depth order flips | Show the samples sorted at one pixel. | Reverse input order and compare the result. |
+| 3 | Accumulated alpha matches the reference | Insert an object between two depths. | Compare adjacent pixels. Only the occluded layers change. |
+| 4 | Only the occluded layers change | Explain the memory cost of dense pixels. | Increase sample count. The reported storage follows the actual records. |
+| 5 | The reported storage follows the actual records | Flatten the result for delivery. | Compare flattened colors against a direct reference sum. |
+
+### 6.9 Lens distortion workflow
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me composite into a plate shot through a visibly curved lens. | Use a marked distorted grid. A registered insert follows its landmarks. |
+| 2 | A registered insert follows its landmarks | Keep overscan available. | Undistort the grid. Edge content remains reachable. |
+| 2 | If the insert bows the wrong way | Show which transform removes and reapplies distortion. | Check corner displacements in each direction. |
+| 3 | Edge content remains reachable | Insert a straight graphic in working space. | Redistort the shot. It follows the plate’s curvature. |
+| 4 | It follows the plate’s curvature | Compare two lens profiles. | Switch profiles. Tracked reference points reveal the difference. |
+| 5 | Tracked reference points reveal the difference | Render with saved calibration. | Reopen and measure errors at center and corners. |
+
+### 6.10 Render diagnostics
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me find why one shot renders differently on another machine. | Compare two deterministic render runs. The first differing node or frame is identifiable. |
+| 2 | The first differing node or frame is identifiable | Record dependency versions. | Change a single asset. Its dependent nodes are identifiable. |
+| 2 | If everything is marked different | Normalize metadata separately from pixels. | Compare identical pixels with different output timestamps. |
+| 3 | Its dependent nodes are identifiable | Isolate a failing frame. | Render one frame with dependencies. It matches that frame in sequence. |
+| 4 | It matches that frame in sequence | Show cache savings per node. | Repeat with one key changed. Reuse counts follow dependency paths. |
+| 5 | Reuse counts follow dependency paths | Package a minimal diagnostic shot. | Reproduce the reported difference in a fresh directory. |
+
 ## 7. RAW photo developer
 
 A photographer develops camera negatives into consistent prints or digital exports.
 
 **Engineering depth.** Sensor mosaics, color calibration, highlight treatment, lens transforms, and reproducible edit recipes compound.
 
-**Milestones** — [First negative](#71-first-negative) · [Lens and perspective corrections](#72-lens-and-perspective-corrections) · [Local adjustments](#73-local-adjustments) · [Print proofing](#74-print-proofing) · [Repeatable batch](#75-repeatable-batch)
+**Milestones** — [First negative](#71-first-negative) · [Lens and perspective corrections](#72-lens-and-perspective-corrections) · [Local adjustments](#73-local-adjustments) · [Print proofing](#74-print-proofing) · [Repeatable batch](#75-repeatable-batch) · [Noise reduction](#76-noise-reduction) · [HDR exposure merge](#77-hdr-exposure-merge) · [Panorama stitching](#78-panorama-stitching) · [Camera profiling](#79-camera-profiling) · [Library and edit history](#710-library-and-edit-history)
 
 ### 7.1 First negative
 
@@ -443,13 +773,68 @@ A photographer develops camera negatives into consistent prints or digital expor
 | 4 | Mixed orientations look correct | Tell me which source failed without discarding the completed photos. | Include a missing RAW and count complete outputs and errors. |
 | 5 | A failed source leaves a readable batch report | Rerun the batch after moving its input directory. | Relink and compare a sample of decoded images and naming order. |
 
+### 7.6 Noise reduction
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | I want cleaner shadows without erasing real texture. | Process a noisy flat patch beside fine lines. Noise falls while the lines remain separable. |
+| 2 | Noise falls while the lines remain separable | Tune color noise separately. | Examine neutral shadows. Color speckles decrease without shifting neutral gray. |
+| 2 | If texture disappears | Let me compare isolated noise and detail patches. | Inspect variance and line contrast independently. |
+| 3 | Color speckles decrease without shifting neutral gray | Match noise strength to exposure. | Compare dark and bright patches. Adjustments differ where intended. |
+| 4 | Adjustments differ where intended | Keep an untouched reference visible. | Toggle at fixed zoom. The same pixels remain under the cursor. |
+| 5 | The same pixels remain under the cursor | Export a test crop. | Compare detail and noise statistics with the preview. |
+
+### 7.7 HDR exposure merge
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me combine bracketed negatives into one flexible image. | Merge three labeled exposures. Previously clipped detail becomes visible from an unsaturated source. |
+| 2 | Previously clipped detail becomes visible from an unsaturated source | Align slight camera movement. | Compare a marked corner. Stationary features coincide. |
+| 2 | If the merge shifts brightness | Show exposure normalization per input. | Compare a common unsaturated patch. |
+| 3 | Stationary features coincide | Handle a moving subject. | Choose one exposure for that region. Doubled edges disappear. |
+| 4 | Doubled edges disappear | Adjust the display mapping after merging. | Change the preview curve. Underlying scene values remain unchanged. |
+| 5 | Underlying scene values remain unchanged | Save the merged negative. | Reopen and inspect highlight values and source provenance. |
+
+### 7.8 Panorama stitching
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me assemble overlapping photos into a believable panorama. | Match two overlapping grid images. Shared landmarks coincide at the seam. |
+| 2 | Shared landmarks coincide at the seam | Add a third view. | Compare pairwise overlaps. The middle view stays aligned to both. |
+| 2 | If the seam doubles a landmark | Show matched correspondences. | Reject one bad pair and inspect alignment error. |
+| 3 | The middle view stays aligned to both | Choose a seam away from a moving person. | Inspect the overlap. Exactly one person remains visible. |
+| 4 | Exactly one person remains visible | Level the horizon after stitching. | Measure horizon height. The final crop contains continuous content. |
+| 5 | The final crop contains continuous content | Export a large panorama in tiles. | Compare neighboring tile edges to the full preview. |
+
+### 7.9 Camera profiling
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me match two cameras photographing the same target. | Develop a labeled chart from both cameras. Differences can be measured patch by patch. |
+| 2 | Differences can be measured patch by patch | Fit a profile from selected patches. | Hold back validation patches. Their errors are reported separately. |
+| 2 | If neutral patches diverge | Check white balance before fitting color. | Compare normalized grays at several brightnesses. |
+| 3 | Their errors are reported separately | Keep the profile tied to its illuminant. | Apply under a different light. The mismatch is visible. |
+| 4 | The mismatch is visible | Compare profiles at the same exposure. | Toggle without moving the crop. Chart measurements remain aligned. |
+| 5 | Chart measurements remain aligned | Share the profile with a second installation. | Compare resulting chart values under the same settings. |
+
+### 7.10 Library and edit history
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me find and revisit the exact version of a photograph I printed. | Make two edits of one RAW. Both versions remain independently reopenable. |
+| 2 | Both versions remain independently reopenable | Rate a shoot without duplicating sources. | Filter by rating. Results map back to original negatives. |
+| 2 | If a revision overwrites its sibling | Trace the recipe identity. | Change one crop and inspect both revisions. |
+| 3 | Results map back to original negatives | Search by capture date across timezones. | Compare boundary photos. The selected convention is explicit. |
+| 4 | The selected convention is explicit | Find missing originals after a drive move. | Relink by verified identity. Edits return to the correct images. |
+| 5 | Edits return to the correct images | Recreate a historical print recipe. | Compare crop, profile and decoded export with its saved proof. |
+
 ## 8. Hand-drawn animation studio
 
 An animator manages drawings, exposure sheets, camera moves, and sound in a single shot.
 
 **Engineering depth.** Held drawings share identity across frames while audio, keyframes, onion skins, and exports run on distinct timelines.
 
-**Milestones** — [Exposure sheet](#81-exposure-sheet) · [Layers and cels](#82-layers-and-cels) · [Timing pass](#83-timing-pass) · [Pencil test playback](#84-pencil-test-playback) · [Camera and delivery](#85-camera-and-delivery)
+**Milestones** — [Exposure sheet](#81-exposure-sheet) · [Layers and cels](#82-layers-and-cels) · [Timing pass](#83-timing-pass) · [Pencil test playback](#84-pencil-test-playback) · [Camera and delivery](#85-camera-and-delivery) · [Paint and fill](#86-paint-and-fill) · [Registration and cleanup](#87-registration-and-cleanup) · [Lip synchronization](#88-lip-synchronization) · [Cutout rigging](#89-cutout-rigging) · [Shot assembly](#810-shot-assembly)
 
 ### 8.1 Exposure sheet
 
@@ -506,13 +891,68 @@ An animator manages drawings, exposure sheets, camera moves, and sound in a sing
 | 4 | The framing guide exposes the edges | Render with a transparent background. | Check alpha on empty and painted pixels in one frame. |
 | 5 | The local render matches the intended layers | Export on another machine with the same camera move. | Compare first, middle and last frames and the clap timestamp. |
 
+### 8.6 Paint and fill
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me color hand-drawn frames quickly without losing pencil character. | Fill a closed shape beside a broken one. The closed shape fills to the intended boundary. |
+| 2 | The closed shape fills to the intended boundary | Keep color on a separate layer. | Hide the ink. The paint remains independently editable. |
+| 2 | If color leaks across a pencil gap | Show the gap that connected the regions. | Compare a closed outline and one with a single opening. |
+| 3 | The paint remains independently editable | Fill paired regions across several cels. | Inspect one intentionally changed outline. Ambiguous fills are surfaced. |
+| 4 | Ambiguous fills are surfaced | Recolor a recurring palette entry. | Change one swatch. Linked regions update consistently. |
+| 5 | Linked regions update consistently | Export a paint-only pass. | Compare alpha and region edges on three frames. |
+
+### 8.7 Registration and cleanup
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me steady scanned drawings while keeping the motion the artist intended. | Align frames using peg marks. Fixed marks coincide while the drawn subject moves. |
+| 2 | Fixed marks coincide while the drawn subject moves | Repair one misdetected peg. | Override its location. Neighboring frames retain their transforms. |
+| 2 | If alignment follows the character | Let me select registration marks explicitly. | Compare mark positions and subject motion separately. |
+| 3 | Neighboring frames retain their transforms | Remove scan borders. | Inspect the common crop. All useful drawing regions remain visible. |
+| 4 | All useful drawing regions remain visible | Compare raw and registered onions. | Toggle on a held pose. Registration jitter is distinguishable from a new stroke. |
+| 5 | Registration jitter is distinguishable from a new stroke | Save a cleanup pass. | Reopen and replay with untouched scans available. |
+
+### 8.8 Lip synchronization
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me fit mouth drawings to a recorded line. | Assign labeled mouth poses to three sounds. The first pose change lands near its marked onset. |
+| 2 | The first pose change lands near its marked onset | Hold a vowel without duplicating artwork. | Extend its exposure. Only the intended vowel length changes. |
+| 2 | If mouth cues slip | Show exposure time beside audio samples. | Compare a clap and a pose change at two frame rates. |
+| 3 | Only the intended vowel length changes | Move one consonant earlier. | Step around the edit. Neighboring words remain anchored. |
+| 4 | Neighboring words remain anchored | Reuse a mouth library on another character. | Inspect pose mapping. Missing drawings are identified. |
+| 5 | Missing drawings are identified | Render the spoken line. | Check three cue onsets against the independent audio track. |
+
+### 8.9 Cutout rigging
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Let me move a hinged character without redrawing every pose. | Rotate a forearm around an elbow. The hinge stays connected. |
+| 2 | The hinge stays connected | Mirror a limb pose. | Compare paired joints. Handedness follows the character’s centerline. |
+| 2 | If the hand slides away | Show parent and local pivots. | Rotate each joint independently and compare the shared anchor. |
+| 3 | Handedness follows the character’s centerline | Interpolate between two poses. | Inspect the middle frame. Connected lengths stay consistent. |
+| 4 | Connected lengths stay consistent | Break one cel free for an extreme pose. | Edit the detached frame. The rigged sequence around it remains intact. |
+| 5 | The rigged sequence around it remains intact | Reopen the posed shot. | Compare pivots, timing and selected frame silhouettes. |
+
+### 8.10 Shot assembly
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | I want to screen a sequence of animated shots as a whole. | Arrange three numbered shots. Playback follows the reel order. |
+| 2 | Playback follows the reel order | Replace one shot with a revision. | Inspect reel duration. Downstream cuts follow the chosen timing policy. |
+| 2 | If a shot gains a frame at the join | Show how its exposure count maps to reel time. | Count the final and initial frames across a cut. |
+| 3 | Downstream cuts follow the chosen timing policy | Keep a soundtrack across the edit. | Slip one shot. A fixed audio marker stays put. |
+| 4 | A fixed audio marker stays put | Export review notes by shot. | Mark both sides of a cut. Each note retains its local frame. |
+| 5 | Each note retains its local frame | Render the complete reel. | Compare shot order, duration and sound sync against the assembly. |
+
 ## 9. Subtitle and dubbing workstation
 
 A localization editor times dialogue, subtitles, and alternate voice takes against a locked picture.
 
 **Engineering depth.** Frame/timecode conversion, multilingual shaping, reading speed, overlapping speakers, and retiming interact.
 
-**Milestones** — [Spot dialogue](#91-spot-dialogue) · [Translation and line layout](#92-translation-and-line-layout) · [Picture revision](#93-picture-revision) · [Voice takes and comping](#94-voice-takes-and-comping) · [Deliver language versions](#95-deliver-language-versions)
+**Milestones** — [Spot dialogue](#91-spot-dialogue) · [Translation and line layout](#92-translation-and-line-layout) · [Picture revision](#93-picture-revision) · [Voice takes and comping](#94-voice-takes-and-comping) · [Deliver language versions](#95-deliver-language-versions) · [Caption positioning](#96-caption-positioning) · [Timed song lyrics](#97-timed-song-lyrics) · [Audio description](#98-audio-description) · [Reviewer handoff](#99-reviewer-handoff) · [Caption conformance](#910-caption-conformance)
 
 ### 9.1 Spot dialogue
 
@@ -569,13 +1009,68 @@ A localization editor times dialogue, subtitles, and alternate voice takes again
 | 4 | Timing survives conversion | Help me find a cue with no approved take. | Leave one unresolved and inspect the delivery report. |
 | 5 | The outstanding takes are identifiable | Rebuild a revised delivery without renumbering everything. | Edit one cue, export again and compare unaffected IDs and timecodes. |
 
+### 9.6 Caption positioning
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Let me keep dialogue readable around important on-screen text. | Place a subtitle over a labeled sign. Both can be read in the revised placement. |
+| 2 | Both can be read in the revised placement | Handle simultaneous speakers. | Position two cues. Both remain inside the chosen safe area. |
+| 2 | If moving one cue moves them all | Separate cue placement from track defaults. | Compare a positioned cue and its unpositioned neighbor. |
+| 3 | Both remain inside the chosen safe area | Adapt to a vertical crop. | Preview the same cues. Any collision is visible. |
+| 4 | Any collision is visible | Let me reuse a placement for a recurring speaker. | Change one exception. Other speakers retain their positions. |
+| 5 | Other speakers retain their positions | Export positioned subtitles. | Reopen in a compatible renderer and compare four marked frames. |
+
+### 9.7 Timed song lyrics
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me highlight the words of a song in time with the performance. | Mark three sung syllables. Highlights advance in vocal order. |
+| 2 | Highlights advance in vocal order | Stretch a held final syllable. | Adjust its end. Earlier syllables keep their starts. |
+| 2 | If the highlight starts early | Expose the cue and syllable time origins. | Step around the first syllable after a long lead-in. |
+| 3 | Earlier syllables keep their starts | Split a word across notes. | Inspect highlighting. The written word stays legible. |
+| 4 | The written word stays legible | Slow playback for spotting. | Return to normal speed. Stored source times remain constant. |
+| 5 | Stored source times remain constant | Export a karaoke preview. | Compare three highlight boundaries with the waveform. |
+
+### 9.8 Audio description
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me place spoken descriptions where they won’t cover the dialogue. | Place a description in a marked gap. Its start and end fit between speakers. |
+| 2 | Its start and end fit between speakers | Duck background sound under the description. | Compare levels. The main mix recovers afterward. |
+| 2 | If a line overlaps speech | Show the actual spoken duration against the gap. | Check both endpoints using the selected take. |
+| 3 | The main mix recovers afterward | Offer a shorter alternate reading. | Switch takes. Neighboring dialogue stays anchored. |
+| 4 | Neighboring dialogue stays anchored | Keep the descriptive mix separate. | Export main and described tracks. Only the latter contains the description. |
+| 5 | Only the latter contains the description | Review a whole reel for conflicts. | Compare flagged overlaps against deliberately crowded cues. |
+
+### 9.9 Reviewer handoff
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help a translator and a voice director discuss the same exact cue. | Attach two comments to a cue. Both reviewers reach the same text and picture time. |
+| 2 | Both reviewers reach the same text and picture time | Reply to one concern without resolving others. | Inspect open counts. The unrelated comment remains open. |
+| 2 | If feedback attaches to another cue | Show the stable cue identifier. | Insert a cue before the commented one and reopen feedback. |
+| 3 | The unrelated comment remains open | Mark a proposed translation change. | Compare text versions. Timing remains unchanged. |
+| 4 | Timing remains unchanged | Bring back reviews made offline. | Merge two comment sets. Independent replies survive. |
+| 5 | Independent replies survive | Send a clean sign-off report. | Compare open and resolved items with the approved version. |
+
+### 9.10 Caption conformance
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me find the few captions that will fail a delivery specification. | Apply a chosen profile to seeded cues. A known duration violation is located. |
+| 2 | A known duration violation is located | Check reading speed separately from length. | Use equal text at two durations. Only the faster cue crosses the chosen limit. |
+| 2 | If valid cues are rejected | Show the threshold and time units used. | Compare a cue exactly on the boundary and one frame below. |
+| 3 | Only the faster cue crosses the chosen limit | Handle overlapping captions by language. | Check two independent tracks. Overlaps are evaluated within the profile’s scope. |
+| 4 | Overlaps are evaluated within the profile’s scope | Waive one intentional exception. | Rerun validation. Other violations are still reported. |
+| 5 | Other violations are still reported | Deliver a machine-readable report. | Match every result to cue ID, language and checked version. |
+
 ## 10. Live video production switcher
 
 A small production crew previews sources, cuts a live program, and records it with synchronized audio.
 
 **Engineering depth.** Independent device clocks, live transitions, input loss, and simultaneous recording create hard real-time tradeoffs.
 
-**Milestones** — [Preview and program](#101-preview-and-program) · [Audio desk](#102-audio-desk) · [Timed transitions](#103-timed-transitions) · [Titles and overlays](#104-titles-and-overlays) · [Recover during a show](#105-recover-during-a-show)
+**Milestones** — [Preview and program](#101-preview-and-program) · [Audio desk](#102-audio-desk) · [Timed transitions](#103-timed-transitions) · [Titles and overlays](#104-titles-and-overlays) · [Recover during a show](#105-recover-during-a-show) · [Replay buffer](#106-replay-buffer) · [Remote guest feeds](#107-remote-guest-feeds) · [ISO camera recordings](#108-iso-camera-recordings) · [Scene macros](#109-scene-macros) · [Multi-format outputs](#1010-multi-format-outputs)
 
 ### 10.1 Preview and program
 
@@ -631,3 +1126,58 @@ A small production crew previews sources, cuts a live program, and records it wi
 | 3 | The failed input is identifiable | Let me choose a holding image while we reconnect. | Measure the fallback period and inspect recorded audio. |
 | 4 | The holding image keeps program stable | Bring the recovered input back in preview first. | Verify program stays on fallback until a deliberate take. |
 | 5 | The recovered feed is ready in preview | Close the recording after a second dropout. | Open it independently and check seekability, duration and end-of-show sound. |
+
+### 10.6 Replay buffer
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Let me replay a moment from just before I noticed it. | Capture a rolling feed with frame counters. A replay includes frames preceding the trigger. |
+| 2 | A replay includes frames preceding the trigger | Trim the replay while live stays visible. | Adjust the in-point. Program remains live until Take. |
+| 2 | If replay begins at the trigger | Show the oldest retained counter. | Trigger halfway through a known buffer and inspect its available range. |
+| 3 | Program remains live until Take | Slow the replay down. | Compare source counters. Their order remains continuous. |
+| 4 | Their order remains continuous | Return directly to the live camera. | Take live again. Replay cannot accidentally restart. |
+| 5 | Replay cannot accidentally restart | Save a highlight independently. | Reopen it and compare the first and last source counters. |
+
+### 10.7 Remote guest feeds
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me bring a guest on air when their connection is uneven. | Feed timestamped video with simulated jitter. The guest remains intelligible and timing is measurable. |
+| 2 | The guest remains intelligible and timing is measurable | Set the latency budget for a conversation. | Change the target. Measured delay changes in the declared direction. |
+| 2 | If audio drifts on recovery | Trace timestamps through the jitter buffer. | Compare a click and flash before and after an injected stall. |
+| 3 | Measured delay changes in the declared direction | Prepare a holding shot for long outages. | Stop the guest feed. The output switches according to the selected policy. |
+| 4 | The output switches according to the selected policy | Return the guest in preview. | Restore input. Program changes only on a deliberate take. |
+| 5 | Program changes only on a deliberate take | Review the guest segment afterward. | Compare dropped frames, concealed gaps and recorded duration. |
+
+### 10.8 ISO camera recordings
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Let me recut a live show using the original camera views. | Record two inputs plus program. All three files have identifiable sources. |
+| 2 | All three files have identifiable sources | Keep isolated audio with each camera. | Mute program audio. The isolated recordings keep their own tracks. |
+| 2 | If one camera starts late | Expose start offsets against the show clock. | Compare a common slate in all files. |
+| 3 | The isolated recordings keep their own tracks | Rotate a recording file mid-show. | Compare adjacent segments. Counters continue across the join. |
+| 4 | Counters continue across the join | Mark a take in every recording. | Inspect the event. Each timestamp maps to the same show instant. |
+| 5 | Each timestamp maps to the same show instant | Rebuild one cut from the isolated files. | Match the recorded program at its marked switch. |
+
+### 10.9 Scene macros
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help one operator run a repeatable show opening. | Save a camera, title and audio sequence. One rehearsal executes the intended order. |
+| 2 | One rehearsal executes the intended order | Pause for a manual cue. | Hold before the title. Later actions wait. |
+| 2 | If a macro skips a step | Show readiness and execution time per action. | Delay one source and inspect the first affected action. |
+| 3 | Later actions wait | Cancel a sequence already in progress. | Inspect program state. Queued actions stop consistently. |
+| 4 | Queued actions stop consistently | Run an alternate ending. | Compare the two paths. Their shared opening remains identical. |
+| 5 | Their shared opening remains identical | Reopen the show on a clean setup. | Rebind devices and replay the opening against its event log. |
+
+### 10.10 Multi-format outputs
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me send a stage screen and a recording different versions of the same show. | Route a clean feed and a titled feed. Only the chosen output carries graphics. |
+| 2 | Only the chosen output carries graphics | Give the stage screen its own crop. | Inspect a border chart. The archive retains its full frame. |
+| 2 | If titles leak to the clean feed | Trace the overlay branch for each destination. | Toggle one title while recording both outputs. |
+| 3 | The archive retains its full frame | Choose independent audio mixes. | Speak over the main feed. The clean recording follows its assigned mix. |
+| 4 | The clean recording follows its assigned mix | Disconnect one destination while recording. | Inspect the other output. Its timestamps continue. |
+| 5 | Its timestamps continue | Recall a complete routing preset. | Compare crops, title visibility and audio channels for both destinations. |

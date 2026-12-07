@@ -8,7 +8,7 @@ A designer edits dimensions and rebuilds a part with its feature history intact.
 
 **Engineering depth.** Sketch solving, geometric tolerances, topology changes, and downstream references must survive edits.
 
-**Milestones** — [Constrained sketch](#111-constrained-sketch) · [Profiles and extrusions](#112-profiles-and-extrusions) · [Feature history](#113-feature-history) · [Repeated components](#114-repeated-components) · [Interchange](#115-interchange)
+**Milestones** — [Constrained sketch](#111-constrained-sketch) · [Profiles and extrusions](#112-profiles-and-extrusions) · [Feature history](#113-feature-history) · [Repeated components](#114-repeated-components) · [Interchange](#115-interchange) · [Revolve and sweep](#116-revolve-and-sweep) · [Boolean features](#117-boolean-features) · [Assembly mates](#118-assembly-mates) · [Dimensioned drawings](#119-dimensioned-drawings) · [Configuration families](#1110-configuration-families)
 
 ### 11.1 Constrained sketch
 
@@ -65,13 +65,68 @@ A designer edits dimensions and rebuilds a part with its feature history intact.
 | 4 | The circular hole survives interchange | Let me export one instance from the assembly. | Verify its local or world transform under the chosen setting. |
 | 5 | The chosen instance exports in the intended frame | Compare the exported revision to yesterday’s. | Check volume and dimensions for the intended change only. |
 
+### 11.6 Revolve and sweep
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me model a turned handle and a bent tube. | Revolve a rectangular profile. Volume matches its annular cross-section times height. |
+| 2 | Volume matches its annular cross-section times height | Sweep along an elbow. | Measure end sections. Both retain the designed area. |
+| 2 | If the revolve fills the bore | Identify the profile side used as the axis. | Section the handle through its center. |
+| 3 | Both retain the designed area | Control twist along the bend. | Follow a marked profile corner. Orientation is continuous. |
+| 4 | Orientation is continuous | Flag an impossible bend. | Tighten its radius. The failing segment is identified. |
+| 5 | The failing segment is identified | Rebuild from altered dimensions. | Compare length, bore and end orientation. |
+
+### 11.7 Boolean features
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Let me combine reusable solids into a housing. | Subtract a central box. The calculated volume loses exactly the overlap. |
+| 2 | The calculated volume loses exactly the overlap | Intersect two offset blocks. | Measure the overlap. Its dimensions match the offsets. |
+| 2 | If a subtraction adds material | Inspect operand order. | Repeat with unequal box sizes. |
+| 3 | Its dimensions match the offsets | Move a cutter outside the part. | Rebuild. The remaining solid is unchanged. |
+| 4 | The remaining solid is unchanged | Diagnose coplanar faces. | Compare touching and overlapping blocks. The two cases are distinguishable. |
+| 5 | The two cases are distinguishable | Reorder two cuts. | Compare external surfaces and enclosed volume. |
+
+### 11.8 Assembly mates
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | I want a hinge to move while its mounting plate stays fixed. | Mate a shaft to a bore. Their axes coincide. |
+| 2 | Their axes coincide | Leave rotation free. | Drag the arm. Translation remains constrained. |
+| 2 | If the parts jump on mating | Show the chosen reference frames. | Compare both axes and their directions. |
+| 3 | Translation remains constrained | Limit angular travel. | Drag to both stops. Measured angles match the specified range. |
+| 4 | Measured angles match the specified range | Flag conflicting mates. | Fix both ends incompatibly. The conflicting relations are identified. |
+| 5 | The conflicting relations are identified | Restore the assembly position. | Reopen at a midrange pose and verify freedoms. |
+
+### 11.9 Dimensioned drawings
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me produce a drawing someone can measure from. | Project a known part. Front and top views share the correct scale. |
+| 2 | Front and top views share the correct scale | Add a section through the bore. | Inspect hatching. The hole remains empty. |
+| 2 | If a view is mirrored | Show the projection convention. | Compare an asymmetric hole pattern across both views. |
+| 3 | The hole remains empty | Dimension a feature by reference. | Resize the solid. The dimension updates. |
+| 4 | The dimension updates | Keep annotations readable after a scale change. | Inspect crowded leaders. Their targets remain unambiguous. |
+| 5 | Their targets remain unambiguous | Export a print proof. | Measure a scale bar and verify units and revision. |
+
+### 11.10 Configuration families
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | I want several sizes of the same bracket without forking the design. | Create two named width configurations. Each rebuilds to its specified dimension. |
+| 2 | Each rebuilds to its specified dimension | Suppress a hole in one variant. | Compare face sets. Only that variant loses the hole. |
+| 2 | If both sizes change together | Separate configuration values from shared expressions. | Change only the smaller width and measure both. |
+| 3 | Only that variant loses the hole | Reference a configuration in an assembly. | Switch the part default. The placed variant remains pinned. |
+| 4 | The placed variant remains pinned | Report an invalid parameter row. | Supply excessive thickness. The affected row is identified. |
+| 5 | The affected row is identified | Export the family. | Match filenames, dimensions and suppressed features to the configuration table. |
+
 ## 12. Filament 3D-print slicer
 
 A maker turns solid models into inspectable, layer-by-layer toolpaths.
 
 **Engineering depth.** Robust polygon operations, thin walls, variable layers, support generation, and motion planning interact.
 
-**Milestones** — [Layer geometry](#121-layer-geometry) · [Shells and bridges](#122-shells-and-bridges) · [Deposition paths](#123-deposition-paths) · [Layer inspection](#124-layer-inspection) · [Toolpath export](#125-toolpath-export)
+**Milestones** — [Layer geometry](#121-layer-geometry) · [Shells and bridges](#122-shells-and-bridges) · [Deposition paths](#123-deposition-paths) · [Layer inspection](#124-layer-inspection) · [Toolpath export](#125-toolpath-export) · [Adaptive layer heights](#126-adaptive-layer-heights) · [Support structures](#127-support-structures) · [Multi-material slicing](#128-multi-material-slicing) · [Seam placement](#129-seam-placement) · [Print-time estimation](#1210-print-time-estimation)
 
 ### 12.1 Layer geometry
 
@@ -128,13 +183,68 @@ A maker turns solid models into inspectable, layer-by-layer toolpaths.
 | 4 | Profile outputs are distinguishable | Tell me when generated moves exceed the chosen envelope. | Place a model partly outside and inspect the preflight. |
 | 5 | Preflight identifies out-of-bounds paths | Re-export the original profile after switching back. | Compare normalized moves and total extrusion. |
 
+### 12.6 Adaptive layer heights
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me spend fine layers on curves and coarse layers on flat walls. | Slice a dome over a straight base. The curved region uses the selected finer spacing. |
+| 2 | The curved region uses the selected finer spacing | Set a minimum layer height. | Inspect the smallest interval. The configured limit holds. |
+| 2 | If layers overlap or leave a gap | Show cumulative physical Z. | Compare adjacent layer bounds from bed to top. |
+| 3 | The configured limit holds | Smooth abrupt height changes. | Plot adjacent thicknesses. Jumps obey the transition rule. |
+| 4 | Jumps obey the transition rule | Keep a critical height exact. | Mark a shoulder. A boundary lands on it within tolerance. |
+| 5 | A boundary lands on it within tolerance | Export and reread the varying layers. | Compare layer count, heights and top surface. |
+
+### 12.7 Support structures
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | I want supports that hold an overhang and can actually be removed. | Slice a shelf above a base. Support reaches the designated contact region. |
+| 2 | Support reaches the designated contact region | Try support from the bed only. | Inspect isolated islands. The policy explains unsupported regions. |
+| 2 | If support misses the shelf | Compare classified overhang and contact area. | Inspect the first supported layer from below. |
+| 3 | The policy explains unsupported regions | Give support a separation gap. | Measure Z clearance. It matches the profile. |
+| 4 | It matches the profile | Paint a support blocker. | Reslice. Only the blocked footprint changes. |
+| 5 | Only the blocked footprint changes | Compare materials and removal access. | Inspect contact coverage and total support length in two profiles. |
+
+### 12.8 Multi-material slicing
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me print a part with two distinguishable materials. | Assign materials to two touching volumes. Paths carry the intended tool IDs. |
+| 2 | Paths carry the intended tool IDs | Limit tool changes within a layer. | Count changes. Geometry coverage remains intact. |
+| 2 | If a region uses the wrong tool | Trace mesh ownership at the boundary. | Compare tool IDs on either side of a known seam. |
+| 3 | Geometry coverage remains intact | Allocate purge material. | Inspect a transition. Purge is assigned before the next part segment. |
+| 4 | Purge is assigned before the next part segment | Keep registration between tools. | Apply a known offset. Alignment marks coincide. |
+| 5 | Alignment marks coincide | Export the tool sequence. | Compare external preview, switch count and material totals. |
+
+### 12.9 Seam placement
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me hide start marks on the back of a curved part. | Slice a marked cylinder. Perimeter starts can be located by angle. |
+| 2 | Perimeter starts can be located by angle | Paint a preferred seam region. | Inspect all layers. Starts concentrate in the selected region. |
+| 2 | If seams wander randomly | Show candidate starts and the active rule. | Repeat the same slice twice and compare layer start angles. |
+| 3 | Starts concentrate in the selected region | Handle a layer lacking that region. | Examine the fallback. The reason is visible. |
+| 4 | The reason is visible | Stagger seams on a second shell. | Compare inner and outer starts. Their relationship follows the profile. |
+| 5 | Their relationship follows the profile | Reopen the orientation and paint settings. | Compare exported start coordinates against the saved preview. |
+
+### 12.10 Print-time estimation
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | I want realistic comparisons of two jobs before occupying a printer. | Estimate a straight segment under known speed limits. Predicted time includes acceleration. |
+| 2 | Predicted time includes acceleration | Include travel time. | Compare separated objects. Non-extrusion moves contribute to the estimate. |
+| 2 | If short moves look impossibly fast | Expose the speed profile for one move. | Compare a long straight and equal-length short segments. |
+| 3 | Non-extrusion moves contribute to the estimate | Model corner slowdowns. | Compare a square with a straight line. Turn penalties are visible. |
+| 4 | Turn penalties are visible | Isolate warmup from motion. | Inspect the timeline. Fixed overhead is counted once. |
+| 5 | Fixed overhead is counted once | Compare to a supplied machine log. | Report per-phase error and units. |
+
 ## 13. PCB layout editor
 
 An electronics designer places parts, routes nets, and hands off manufacturing files.
 
 **Engineering depth.** Geometric clearance, connectivity, copper pours, layer changes, and manufacturing interchange must agree.
 
-**Milestones** — [Board and netlist](#131-board-and-netlist) · [Footprints and libraries](#132-footprints-and-libraries) · [Routing and rules](#133-routing-and-rules) · [Board outline and keepouts](#134-board-outline-and-keepouts) · [Fabrication output](#135-fabrication-output)
+**Milestones** — [Board and netlist](#131-board-and-netlist) · [Footprints and libraries](#132-footprints-and-libraries) · [Routing and rules](#133-routing-and-rules) · [Board outline and keepouts](#134-board-outline-and-keepouts) · [Fabrication output](#135-fabrication-output) · [Differential-pair routing](#136-differential-pair-routing) · [Copper zones](#137-copper-zones) · [Schematic reconciliation](#138-schematic-reconciliation) · [Panelization](#139-panelization) · [Assembly verification](#1310-assembly-verification)
 
 ### 13.1 Board and netlist
 
@@ -191,13 +301,68 @@ An electronics designer places parts, routes nets, and hands off manufacturing f
 | 4 | Both drill classes are present | Keep assembly coordinates tied to the chosen origin. | Check one off-center rotated part in the placement list. |
 | 5 | Placement coordinates agree with the drawing | Rebuild the fabrication bundle after one hole moves. | Diff drill coordinates and inspect unaffected copper. |
 
+### 13.6 Differential-pair routing
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me route a matched pair across this board. | Route two parallel tracks. Their measured gap matches the pair rule. |
+| 2 | Their measured gap matches the pair rule | Preserve spacing at a corner. | Inspect inside and outside corners. The minimum gap holds. |
+| 2 | If pair members cross unexpectedly | Show polarity along the route. | Trace each named pin end to end. |
+| 3 | The minimum gap holds | Match the pair lengths. | Add a tuning section. Skew decreases measurably. |
+| 4 | Skew decreases measurably | Transition through paired vias. | Inspect layer changes. Both nets remain continuous. |
+| 5 | Both nets remain continuous | Export and remeasure the pair. | Compare endpoints, minimum gap and lengths against the design. |
+
+### 13.7 Copper zones
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Let me give the board a ground plane I can inspect. | Fill around one ground pad and one signal pad. Only the ground pad connects. |
+| 2 | Only the ground pad connects | Set thermal relief geometry. | Count spokes. Widths and count match the setting. |
+| 2 | If a signal pad is swallowed | Trace the zone’s net and clearance rule. | Inspect copper around both labeled pads. |
+| 3 | Widths and count match the setting | Detect isolated copper islands. | Block a narrow neck. The disconnected region is identified. |
+| 4 | The disconnected region is identified | Set priority for overlapping zones. | Refill twice. Ownership at the overlap is stable. |
+| 5 | Ownership at the overlap is stable | Compare plot to preview. | Check spokes, voids and islands in an independent viewer. |
+
+### 13.8 Schematic reconciliation
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me carry a schematic revision into a partly routed board. | Rename a reference designator. The physical footprint keeps its nets and placement. |
+| 2 | The physical footprint keeps its nets and placement | Add one new part. | Inspect the change preview. The existing layout stays in place. |
+| 2 | If a rename creates a duplicate | Match symbols to footprints by identity. | Compare the instance count before and after reconciliation. |
+| 3 | The existing layout stays in place | Swap two schematic connections. | Recheck ratsnest. Both affected pads update. |
+| 4 | Both affected pads update | Keep a board-only mounting hole. | Apply the update. The mechanical item survives. |
+| 5 | The mechanical item survives | Reimport the same revision. | Verify the second change set is empty. |
+
+### 13.9 Panelization
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me lay out several copies for a production panel. | Repeat an asymmetric board in a grid. Copy origins and rotations match the layout. |
+| 2 | Copy origins and rotations match the layout | Add rails and tooling holes. | Measure their positions. Product copper stays intact. |
+| 2 | If a rotated copy is wrong | Inspect one corner landmark per instance. | Compare the panel transforms with the source board. |
+| 3 | Product copper stays intact | Distinguish repeated reference labels. | Inspect the assembly map. Each placed item is unambiguous. |
+| 4 | Each placed item is unambiguous | Preserve intentional cutouts. | Compare the repeated outlines. Each source slot appears once per copy. |
+| 5 | Each source slot appears once per copy | Hand off the panel files. | Reopen drill and outline exports and count copies and holes. |
+
+### 13.10 Assembly verification
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | I want a placement list and a visual way to catch wrong orientations. | Generate a top/bottom placement proof. Asymmetric pin-one marks match the board. |
+| 2 | Asymmetric pin-one marks match the board | Group equivalent BOM items. | Compare quantities. Each fitted component appears once. |
+| 2 | If bottom parts face the wrong way | Show the viewing convention. | Compare one labeled bottom footprint against its pads. |
+| 3 | Each fitted component appears once | Mark an optional part unfitted. | Inspect the chosen variant. It is omitted from the placement list. |
+| 4 | It is omitted from the placement list | Rotate a component in the design. | Update the proof. Only that instance’s pose changes. |
+| 5 | Only that instance’s pose changes | Deliver the assembly package. | Cross-check reference IDs across BOM, placement list and drawing. |
+
 ## 14. Analog circuit simulator
 
 A student draws low-voltage circuits and compares their behavior over time and frequency.
 
 **Engineering depth.** Matrix conditioning, nonlinear device models, adaptive stepping, and convergence diagnostics make numerical behavior visible.
 
-**Milestones** — [DC operating point](#141-dc-operating-point) · [Model library](#142-model-library) · [Transient solver](#143-transient-solver) · [Nonlinear operating points](#144-nonlinear-operating-points) · [AC analysis](#145-ac-analysis)
+**Milestones** — [DC operating point](#141-dc-operating-point) · [Model library](#142-model-library) · [Transient solver](#143-transient-solver) · [Nonlinear operating points](#144-nonlinear-operating-points) · [AC analysis](#145-ac-analysis) · [Parameter sweeps](#146-parameter-sweeps) · [Controlled sources](#147-controlled-sources) · [Frequency-domain noise](#148-frequency-domain-noise) · [Tolerance analysis](#149-tolerance-analysis) · [Subcircuits and hierarchy](#1410-subcircuits-and-hierarchy)
 
 ### 14.1 DC operating point
 
@@ -254,13 +419,68 @@ A student draws low-voltage circuits and compares their behavior over time and f
 | 4 | Doubling capacitance shifts cutoff as expected | Let me see linear and logarithmic frequency axes. | Switch axes and compare values at identical frequencies. |
 | 5 | The same frequency reads correctly on both axes | Export the sweep for independent plotting. | Parse frequency, magnitude, phase and units from the file. |
 
+### 14.6 Parameter sweeps
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me see which resistor matters most to this output. | Sweep one divider resistor. The voltage follows the analytic divider curve. |
+| 2 | The voltage follows the analytic divider curve | Sweep two parameters together. | Inspect table dimensions. Every requested combination occurs once. |
+| 2 | If the sweep appears flat | Show the resolved instance parameter per point. | Compare the first and last circuit values. |
+| 3 | Every requested combination occurs once | Select an operating constraint. | Filter by voltage. Boundary points follow the stated inequality. |
+| 4 | Boundary points follow the stated inequality | Reuse a sweep with another source. | Compare configurations. Component values stay fixed. |
+| 5 | Component values stay fixed | Export the sweep table. | Recalculate three points independently. |
+
+### 14.7 Controlled sources
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Let me model a small amplifier as a behavioral block. | Drive an ideal voltage-controlled source. Output equals gain times control voltage. |
+| 2 | Output equals gain times control voltage | Give the output finite resistance. | Add a load. The measured drop matches the equivalent circuit. |
+| 2 | If the gain sign reverses | Label the controlling and output polarities. | Reverse one probe and inspect the sign. |
+| 3 | The measured drop matches the equivalent circuit | Use a current-controlled source. | Compare branch currents. Gain uses the correct dimensions. |
+| 4 | Gain uses the correct dimensions | Diagnose an undefined control branch. | Remove its reference. The diagnostic names the affected source. |
+| 5 | The diagnostic names the affected source | Package the block for reuse. | Simulate two independent instances at different inputs. |
+
+### 14.8 Frequency-domain noise
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | I want to compare noise at two points in a quiet circuit. | Analyze a resistor at a stated temperature. Its reported voltage-noise density matches the reference model. |
+| 2 | Its reported voltage-noise density matches the reference model | Combine independent sources. | Double equal independent contributions. Powers add as expected. |
+| 2 | If density and integrated noise disagree | Show spectral units and bandwidth. | Integrate a flat reference spectrum over a known band. |
+| 3 | Powers add as expected | Inspect one source at a time. | Compare the listed contributions. Their sum recovers total noise power. |
+| 4 | Their sum recovers total noise power | Apply a low-pass filter. | Narrow bandwidth. Integrated output noise falls. |
+| 5 | Integrated output noise falls | Export a labeled spectrum. | Reintegrate the sampled curve under the stated convention. |
+
+### 14.9 Tolerance analysis
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me estimate how part tolerances affect a batch of circuits. | Vary two divider resistors over bounded ranges. Results stay inside analytic extremes. |
+| 2 | Results stay inside analytic extremes | Use a repeatable seed. | Repeat the experiment. Sampled values match. |
+| 2 | If samples exceed the bounds | Show sampled parameters for the extreme run. | Recalculate that divider point directly. |
+| 3 | Sampled values match | Compare random variation with worst corners. | Evaluate all corners. The reference extrema are visible. |
+| 4 | The reference extrema are visible | Relate drift to one component. | Plot output versus that value. Sensitivity direction matches a manual perturbation. |
+| 5 | Sensitivity direction matches a manual perturbation | Share the experiment. | Reopen with the distribution, seed, units and sample count intact. |
+
+### 14.10 Subcircuits and hierarchy
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | I want to probe a reusable amplifier inside a bigger schematic. | Instantiate two identical divider subcircuits. Internal nodes have independent values. |
+| 2 | Internal nodes have independent values | Expose a gain parameter. | Override one instance. The sibling remains at default. |
+| 2 | If instances share a hidden node | Show qualified node names. | Drive the instances with different sources and compare probes. |
+| 3 | The sibling remains at default | Nest one module inside another. | Probe its internal node. The complete path identifies the signal. |
+| 4 | The complete path identifies the signal | Catch recursive definitions. | Create a cycle. The module chain is reported. |
+| 5 | The module chain is reported | Flatten and compare. | Run flat and hierarchical versions and compare named boundary voltages. |
+
 ## 15. Digital logic simulator and waveform viewer
 
 A student builds clocked circuits and traces a wrong output back through logic.
 
 **Engineering depth.** Event scheduling, four-state values, simultaneous updates, and hierarchical tracing demand precise semantics.
 
-**Milestones** — [Combinational logic](#151-combinational-logic) · [Reusable circuit blocks](#152-reusable-circuit-blocks) · [Clocked logic](#153-clocked-logic) · [Testbench stimuli](#154-testbench-stimuli) · [Trace debugging](#155-trace-debugging)
+**Milestones** — [Combinational logic](#151-combinational-logic) · [Reusable circuit blocks](#152-reusable-circuit-blocks) · [Clocked logic](#153-clocked-logic) · [Testbench stimuli](#154-testbench-stimuli) · [Trace debugging](#155-trace-debugging) · [Propagation delays](#156-propagation-delays) · [Shared buses](#157-shared-buses) · [Memory components](#158-memory-components) · [Multiple clock domains](#159-multiple-clock-domains) · [Assertions and coverage](#1510-assertions-and-coverage)
 
 ### 15.1 Combinational logic
 
@@ -317,13 +537,68 @@ A student builds clocked circuits and traces a wrong output back through logic.
 | 4 | Bus expansion agrees with grouped values | Explain the previous driver of a bad signal. | Follow a register output back through one active edge. |
 | 5 | The driver can be traced across an edge | Share a portable waveform with a teammate. | Open externally and compare clock, hierarchy and first mismatch. |
 
+### 15.6 Propagation delays
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me see whether a short pulse actually reaches the output. | Drive a gate with a known delay. Output transitions appear at the specified times. |
+| 2 | Output transitions appear at the specified times | Compare inertial and transport behavior. | Inject a narrow pulse. Each mode follows its documented rule. |
+| 2 | If a pulse arrives immediately | Show scheduled and committed transitions. | Compare an isolated edge with the gate delay. |
+| 3 | Each mode follows its documented rule | Use different rise and fall delays. | Measure edge lags. Each has the configured value. |
+| 4 | Each has the configured value | Trace a glitch through a reconvergent path. | Inspect both path delays. The hazard duration is measurable. |
+| 5 | The hazard duration is measurable | Export a timing diagram. | Compare its timestamps to the simulator event list. |
+
+### 15.7 Shared buses
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help several simulated devices take turns on one bus. | Enable one tri-state driver. Its value appears on the wire. |
+| 2 | Its value appears on the wire | Drive the same value twice. | Enable equal drivers. The resolved bit remains known. |
+| 2 | If a released driver still dominates | Show each driver’s contribution. | Disable all drivers and inspect the high-impedance state. |
+| 3 | The resolved bit remains known | Create a contention deliberately. | Enable opposite drivers. The conflicted bit is marked unknown. |
+| 4 | The conflicted bit is marked unknown | Inspect a partly driven word. | Mix driven and floating bits. The display preserves each bit’s state. |
+| 5 | The display preserves each bit’s state | Save a bus handover test. | Replay driver-enable order and check the resolved waveform. |
+
+### 15.8 Memory components
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Let me build and inspect a tiny working memory. | Write two different addresses. Subsequent reads return their corresponding values. |
+| 2 | Subsequent reads return their corresponding values | Mask a byte on write. | Update half a word. Untouched bytes retain their values. |
+| 2 | If writes leak into adjacent cells | Trace decoded address and byte enables. | Write a single cell between two sentinels. |
+| 3 | Untouched bytes retain their values | Define same-edge read/write behavior. | Exercise one address. The observed value matches the declared policy. |
+| 4 | The observed value matches the declared policy | Initialize from a file. | Load a known pattern. Address order and width match. |
+| 5 | Address order and width match | Dump the final memory. | Reload and compare every cell and unknown bit. |
+
+### 15.9 Multiple clock domains
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me reason about a request crossing two simulated clock domains. | Run unrelated periodic clocks. Their edge times follow independent sequences. |
+| 2 | Their edge times follow independent sequences | Inspect a synchronizer model. | Toggle an input near an edge. The sampled sequence is visible. |
+| 2 | If edges slide onto the same tick | Show scheduling precision. | Compare repeated timestamps with exact rational periods. |
+| 3 | The sampled sequence is visible | Flag setup-window ambiguity. | Sweep transitions across the edge. The model flags only the configured interval. |
+| 4 | The model flags only the configured interval | Follow a request and acknowledgement. | Vary clock phase. Requests can be counted end to end. |
+| 5 | Requests can be counted end to end | Replay a phase-sensitive case. | Compare event order and sampling diagnostics under the same seed. |
+
+### 15.10 Assertions and coverage
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me see what my digital design’s tests have missed. | Assert that grants are mutually exclusive. A seeded double grant gives one counterexample. |
+| 2 | A seeded double grant gives one counterexample | Check a bounded response property. | Delay an acknowledgement. The exact missed deadline is reported. |
+| 2 | If a valid cycle trips the assertion | Show sampling edge and evaluated bits. | Compare just-before and just-after-edge states. |
+| 3 | The exact missed deadline is reported | Measure case coverage. | Omit one input combination. It appears as uncovered. |
+| 4 | It appears as uncovered | Minimize a failing sequence. | Remove irrelevant stimulus. The same assertion still fails. |
+| 5 | The same assertion still fails | Package a regression test. | Replay the minimal test against a corrected and original circuit. |
+
 ## 16. Digital sculpting studio
 
 A sculptor shapes dense meshes using pressure-sensitive brushes and local refinements.
 
 **Engineering depth.** Dynamic topology, surface sampling, symmetry, undo memory, and multiresolution detail can conflict.
 
-**Milestones** — [Brush a surface](#161-brush-a-surface) · [Brush behavior](#162-brush-behavior) · [Local detail](#163-local-detail) · [Masks and layers](#164-masks-and-layers) · [Multiresolution work](#165-multiresolution-work)
+**Milestones** — [Brush a surface](#161-brush-a-surface) · [Brush behavior](#162-brush-behavior) · [Local detail](#163-local-detail) · [Masks and layers](#164-masks-and-layers) · [Multiresolution work](#165-multiresolution-work) · [Retopology](#166-retopology) · [Surface detail baking](#167-surface-detail-baking) · [Surface painting](#168-surface-painting) · [Pose tools](#169-pose-tools) · [Scan cleanup](#1610-scan-cleanup)
 
 ### 16.1 Brush a surface
 
@@ -380,13 +655,68 @@ A sculptor shapes dense meshes using pressure-sensitive brushes and local refine
 | 4 | Each level’s contribution is visible | Warn before changing topology would orphan a detail level. | Try a local remesh on a copy and inspect the recovery choice. |
 | 5 | Topology changes are handled deliberately | Export the chosen subdivision level. | Compare face count, units and silhouette in a separate viewer. |
 
+### 16.6 Retopology
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me build a clean low-density surface over a detailed sculpt. | Draw a quad patch on a sphere. Its vertices stay on the reference surface. |
+| 2 | Its vertices stay on the reference surface | Guide loops around an opening. | Inspect neighboring quads. The loop follows its marked rim. |
+| 2 | If vertices jump to the far side | Show projection direction and hit distance. | Compare near and far surfaces on a thin shell. |
+| 3 | The loop follows its marked rim | Relax spacing without shrinking the outline. | Measure boundary vertices. The outline remains fixed. |
+| 4 | The outline remains fixed | Mirror and join the seam. | Count seam vertices. Duplicates are merged as intended. |
+| 5 | Duplicates are merged as intended | Export the base mesh. | Check normals, open boundaries and reference deviation. |
+
+### 16.7 Surface detail baking
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | I want a lighter model that still shows the fine sculpted detail. | Bake a marked bump onto a flat low-poly patch. Lighting reveals it at the expected UV position. |
+| 2 | Lighting reveals it at the expected UV position | Adjust the projection cage. | Inspect missed rays. The target region is covered. |
+| 2 | If the bump looks like a dent | Show the normal-map convention. | Compare lighting under two known light directions. |
+| 3 | The target region is covered | Control padding near UV borders. | Downsample the map. Neighboring islands do not bleed together. |
+| 4 | Neighboring islands do not bleed together | Compare tangent orientations. | Rotate one island. The world-space shading stays consistent. |
+| 5 | The world-space shading stays consistent | Reopen the baked asset externally. | Compare landmarks, shading and map orientation. |
+
+### 16.8 Surface painting
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Let me add color and roughness directly onto the sculpt. | Paint a colored stroke across a marked patch. Its color sticks to the surface while rotating. |
+| 2 | Its color sticks to the surface while rotating | Paint across a UV seam. | Inspect both islands. The visible stroke stays continuous. |
+| 2 | If paint slides with the camera | Show the stored surface coordinates. | Orbit and reselect the original painted point. |
+| 3 | The visible stroke stays continuous | Keep roughness separate from color. | Change one channel. The other map is numerically unchanged. |
+| 4 | The other map is numerically unchanged | Mask a material region. | Brush over its border. Protected texels retain their values. |
+| 5 | Protected texels retain their values | Export the material maps. | Reapply them to the same mesh in a clean scene. |
+
+### 16.9 Pose tools
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me try a new pose without losing this sculpture’s proportions. | Bend a marked limb. The intended joint moves and the torso stays fixed. |
+| 2 | The intended joint moves and the torso stays fixed | Taper influence near the joint. | Inspect a ring of vertices. The bend has no abrupt seam. |
+| 2 | If unrelated parts deform | Display the influence region. | Compare two nearby but disconnected surfaces. |
+| 3 | The bend has no abrupt seam | Pin a second landmark. | Drag the limb. The pin remains in place. |
+| 4 | The pin remains in place | Compare two pose variants. | Toggle variants. The neutral sculpt stays recoverable. |
+| 5 | The neutral sculpt stays recoverable | Restore the chosen pose later. | Compare joint angles and selected landmark distances. |
+
+### 16.10 Scan cleanup
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me turn a rough scan into a usable sculpt base. | Open a scan with a small hole and detached speck. Both can be located separately. |
+| 2 | Both can be located separately | Remove just the confirmed debris. | Count components. The intentional part remains. |
+| 2 | If a real component is flagged as debris | Show connected components by size. | Compare a loose speck and an intentional small part. |
+| 3 | The intentional part remains | Fill one selected hole. | Inspect the boundary. A neighboring opening stays open. |
+| 4 | A neighboring opening stays open | Smooth scan noise while retaining a sharp ridge. | Compare cross-sections. The ridge location is stable. |
+| 5 | The ridge location is stable | Produce a cleanup report. | Compare component count, open edges and size before and after. |
+
 ## 17. Garment pattern CAD
 
 A pattern maker drafts, grades, and tiles sewing patterns for different sizes.
 
 **Engineering depth.** Curve offsets, sewn-edge matching, grading rules, and physical print scale make edits interdependent.
 
-**Milestones** — [Draft a block](#171-draft-a-block) · [Darts and allowances](#172-darts-and-allowances) · [Grade and true](#173-grade-and-true) · [Fabric layout](#174-fabric-layout) · [Tile a pattern](#175-tile-a-pattern)
+**Milestones** — [Draft a block](#171-draft-a-block) · [Darts and allowances](#172-darts-and-allowances) · [Grade and true](#173-grade-and-true) · [Fabric layout](#174-fabric-layout) · [Tile a pattern](#175-tile-a-pattern) · [Measurement sets](#176-measurement-sets) · [Sleeves and armholes](#177-sleeves-and-armholes) · [Pleats and folds](#178-pleats-and-folds) · [Plaid matching](#179-plaid-matching) · [Pattern revision handoff](#1710-pattern-revision-handoff)
 
 ### 17.1 Draft a block
 
@@ -443,13 +773,68 @@ A pattern maker drafts, grades, and tiles sewing patterns for different sizes.
 | 4 | Adjacent sheets register | Keep size labels legible where outlines overlap. | Inspect a nested-size junction at print scale. |
 | 5 | Size labels remain readable at print scale | Reprint only one damaged sheet. | Compare its marks and geometry against the original sheet. |
 
+### 17.6 Measurement sets
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | I want to fit the same pattern to several people. | Apply two labeled measurement sets. Each drafted outline reflects its own measurements. |
+| 2 | Each drafted outline reflects its own measurements | Record units per import. | Import inch and centimeter equivalents. Resulting lengths agree. |
+| 2 | If one profile changes another | Show which values are shared. | Edit one waist measurement and reopen both profiles. |
+| 3 | Resulting lengths agree | Flag a missing required measurement. | Remove one value. The dependent pieces are identified. |
+| 4 | The dependent pieces are identified | Keep a deliberate ease override. | Update body dimensions. The override remains visible. |
+| 5 | The override remains visible | Compare the fitted sets. | Export a table of body, ease and finished dimensions. |
+
+### 17.7 Sleeves and armholes
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me fit a sleeve into an armhole without guessing where to ease it. | Pair a sleeve cap with an armhole. Measured lengths and ease difference are visible. |
+| 2 | Measured lengths and ease difference are visible | Divide ease between notches. | Measure each interval. Segment allowances add to the total. |
+| 2 | If the cap is measured along the cut edge | Highlight the sewing paths. | Compare both seam lines with offsets hidden. |
+| 3 | Segment allowances add to the total | Adjust cap height. | Recalculate. Cuff length stays fixed. |
+| 4 | Cuff length stays fixed | Distinguish front and back. | Mirror the piece. Notch identity remains clear. |
+| 5 | Notch identity remains clear | Print a matched proof. | Walk the printed seam between marked notches. |
+
+### 17.8 Pleats and folds
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me design a pleat and see the finished width before cutting. | Fold one marked pleat. Its modeled intake matches the reduction in width. |
+| 2 | Its modeled intake matches the reduction in width | Repeat the pleat across a panel. | Count repetitions. Finished width matches the sum of intakes. |
+| 2 | If the fold opens the wrong way | Show mountain and valley directions. | Check the visible face on a paper mock-up. |
+| 3 | Finished width matches the sum of intakes | Try an inverted pleat. | Compare edge positions. The center stays marked. |
+| 4 | The center stays marked | Add an allowance after folding. | Reopen the pattern. Fold lines and cut lines remain distinct. |
+| 5 | Fold lines and cut lines remain distinct | Export cutting and pressing marks. | Compare the two outputs against the unfolded piece. |
+
+### 17.9 Plaid matching
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | I want checks to meet across a seam when I lay pieces on patterned fabric. | Lay two pieces against a striped repeat. Marked seam points meet the same stripe. |
+| 2 | Marked seam points meet the same stripe | Set unequal horizontal and vertical repeats. | Inspect the layout. Each axis uses its own interval. |
+| 2 | If marks match at cut edges only | Align using the sewn seam. | Compare stripe phase at paired stitch notches. |
+| 3 | Each axis uses its own interval | Lock one visible seam match. | Nudge the second piece. The conflict is detectable. |
+| 4 | The conflict is detectable | Compare fabric usage with matches enabled. | Inspect two layouts. Length and unresolved matches are reported. |
+| 5 | Length and unresolved matches are reported | Make a cutter’s placement sheet. | Measure repeat offsets on both pieces. |
+
+### 17.10 Pattern revision handoff
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help a sample maker tell exactly what changed after a fitting. | Compare two revisions differing at one side seam. The altered outline is visible. |
+| 2 | The altered outline is visible | Explain which measurements changed. | Alter ease only. Body measurements remain distinct. |
+| 2 | If the whole pattern looks shifted | Align revisions by a fixed construction point. | Compare a translated but otherwise identical piece. |
+| 3 | Body measurements remain distinct | Carry feedback on a notch forward. | Move that notch. The note follows its identity. |
+| 4 | The note follows its identity | Mark a superseded piece. | Assemble a revision packet. The replacement is unambiguous. |
+| 5 | The replacement is unambiguous | Verify the packet in a fresh workspace. | Compare size, revision, seam lengths and included piece IDs. |
+
 ## 18. Linkage design simulator
 
 A mechanism designer explores how planar linkages move, lock, and trace paths.
 
 **Engineering depth.** Closed-chain constraints, multiple assembly configurations, singularities, and continuous motion resist simple animation.
 
-**Milestones** — [Assemble a linkage](#181-assemble-a-linkage) · [Assembly configurations](#182-assembly-configurations) · [Drive and trace](#183-drive-and-trace) · [Motion measurements](#184-motion-measurements) · [Explore near lockup](#185-explore-near-lockup)
+**Milestones** — [Assemble a linkage](#181-assemble-a-linkage) · [Assembly configurations](#182-assembly-configurations) · [Drive and trace](#183-drive-and-trace) · [Motion measurements](#184-motion-measurements) · [Explore near lockup](#185-explore-near-lockup) · [Cam and follower](#186-cam-and-follower) · [Gear trains](#187-gear-trains) · [Workspace envelopes](#188-workspace-envelopes) · [Force transmission](#189-force-transmission) · [Dimension fitting](#1810-dimension-fitting)
 
 ### 18.1 Assemble a linkage
 
@@ -506,13 +891,68 @@ A mechanism designer explores how planar linkages move, lock, and trace paths.
 | 4 | The branch orientation can be followed | Let me compare two neighboring dimensions. | Inspect reachable angle ranges for both variants. |
 | 5 | The two dimension variants can be distinguished | Replay the edited linkage after undo. | Compare continuity and link-length errors with the original run. |
 
+### 18.6 Cam and follower
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me design a cam that raises a follower through a given motion. | Turn a circular centered cam. Follower height stays constant. |
+| 2 | Follower height stays constant | Offset the rotating disk. | Measure follower travel. Displacement becomes periodic. |
+| 2 | If a concentric cam oscillates | Trace the contact point and axis. | Compare radius at four quarter turns. |
+| 3 | Displacement becomes periodic | Define a dwell interval. | Inspect the height curve. It stays flat over the chosen angles. |
+| 4 | It stays flat over the chosen angles | Flag loss of contact. | Create a steep profile. The questionable interval is marked. |
+| 5 | The questionable interval is marked | Export the motion table. | Compare angles, displacements and cycle closure. |
+
+### 18.7 Gear trains
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Let me explore how a train of gears changes speed and direction. | Mesh external gears of 20 and 40 teeth. The driven gear turns half as fast in reverse. |
+| 2 | The driven gear turns half as fast in reverse | Add an idler. | Compare final motion. Ratio magnitude stays fixed while direction reverses. |
+| 2 | If the ratio is inverted | Trace driver and driven tooth counts. | Mark one revolution on the smaller gear. |
+| 3 | Ratio magnitude stays fixed while direction reverses | Put two gears on one shaft. | Rotate either. Their angular increments agree. |
+| 4 | Their angular increments agree | Detect an impossible closed train. | Introduce inconsistent ratios. The responsible loop is shown. |
+| 5 | The responsible loop is shown | Save the train and replay. | Compare shaft angles after a whole number of input revolutions. |
+
+### 18.8 Workspace envelopes
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me find everywhere this mechanism can reach. | Sweep a marked tip through its allowed travel. Reachable points stay inside computed bounds. |
+| 2 | Reachable points stay inside computed bounds | Add an obstacle. | Sweep around it. Configurations in contact are distinguished. |
+| 2 | If valid positions are missing | Show the sampling intervals. | Compare a coarse sweep with a finer check. |
+| 3 | Configurations in contact are distinguished | Compare two linkage lengths. | Overlay envelopes. Regions gained and lost are visible. |
+| 4 | Regions gained and lost are visible | Inspect a point near the boundary. | Query attainable poses. Returned tips fall within tolerance. |
+| 5 | Returned tips fall within tolerance | Export the envelope with settings. | Reopen and compare units, bounds and sampling resolution. |
+
+### 18.9 Force transmission
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me understand where a quiet, slow linkage has poor mechanical advantage. | Apply a known static lever load. Predicted input/output force ratio matches lever arms. |
+| 2 | Predicted input/output force ratio matches lever arms | Vary input angle. | Plot required effort. Its extreme aligns with the unfavorable geometry. |
+| 2 | If effort grows on the wrong side | Show moment arms about the pivot. | Reverse the load direction and inspect signs. |
+| 3 | Its extreme aligns with the unfavorable geometry | Add a spring load. | Compare two extensions. Force follows the stated spring model. |
+| 4 | Force follows the stated spring model | Flag an undefined value at exact lockup. | Evaluate nearby poses. The singular case is identified. |
+| 5 | The singular case is identified | Export a quasistatic comparison. | Check assumptions, units and selected poses. |
+
+### 18.10 Dimension fitting
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | I want a linkage tip to pass close to a handful of design points. | Fit dimensions to a known curve sample. Fitting reduces error from a perturbed starting set. |
+| 2 | Fitting reduces error from a perturbed starting set | Weight one critical point. | Increase its weight. Its residual contribution changes visibly. |
+| 2 | If the fit improves by changing scale | Show target units and fixed pivots. | Refit with reference distances locked. |
+| 3 | Its residual contribution changes visibly | Put limits on link lengths. | Request an infeasible point. Bounds are respected. |
+| 4 | Bounds are respected | Compare two candidate mechanisms. | Overlay residuals. Branch changes remain apparent. |
+| 5 | Branch changes remain apparent | Reopen the chosen solution. | Recompute target distances from its saved dimensions. |
+
 ## 19. Offline GIS and map composer
 
 A cartographer combines local datasets into maps with defensible distances and print layouts.
 
 **Engineering depth.** Coordinate transforms, dateline crossings, spatial indexing, generalization, and labels introduce subtle errors.
 
-**Milestones** — [Layer alignment](#191-layer-alignment) · [Editing survey features](#192-editing-survey-features) · [Spatial queries](#193-spatial-queries) · [Labels and styling](#194-labels-and-styling) · [Print composition](#195-print-composition)
+**Milestones** — [Layer alignment](#191-layer-alignment) · [Editing survey features](#192-editing-survey-features) · [Spatial queries](#193-spatial-queries) · [Labels and styling](#194-labels-and-styling) · [Print composition](#195-print-composition) · [Raster terrain analysis](#196-raster-terrain-analysis) · [Network routing](#197-network-routing) · [Field data reconciliation](#198-field-data-reconciliation) · [Tile package generation](#199-tile-package-generation) · [Temporal mapping](#1910-temporal-mapping)
 
 ### 19.1 Layer alignment
 
@@ -569,13 +1009,68 @@ A cartographer combines local datasets into maps with defensible distances and p
 | 4 | The inset leaves the main map fixed | Help me catch clipped labels before printing. | Inspect labels crossing each page margin. |
 | 5 | Edge labels fit the sheet | Export a second page size with the same ground scale. | Measure a reference span in both proofs. |
 
+### 19.6 Raster terrain analysis
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me read terrain from a local elevation grid. | Load an inclined plane. The computed slope is spatially uniform away from edges. |
+| 2 | The computed slope is spatially uniform away from edges | Show aspect as well as slope. | Rotate the ramp. Downhill direction rotates correspondingly. |
+| 2 | If slopes vary with display zoom | Compute from physical grid spacing. | Compare two zoom levels over the same cells. |
+| 3 | Downhill direction rotates correspondingly | Keep missing elevations unknown. | Punch a hole. The void is distinguished from sea level. |
+| 4 | The void is distinguished from sea level | Derive contours at fixed intervals. | Intersect the plane. Contour spacing is uniform. |
+| 5 | Contour spacing is uniform | Export the analysis grid. | Compare georeferencing, units and sampled values. |
+
+### 19.7 Network routing
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me plan a path along a surveyed trail network. | Build a diamond with known edge lengths. The lower-cost route is selected. |
+| 2 | The lower-cost route is selected | Respect one-way sections. | Reverse the request. The return route follows valid directions. |
+| 2 | If the route jumps between nearby paths | Show actual connected nodes. | Cross two unsplit edges and test reachability. |
+| 3 | The return route follows valid directions | Close a trail temporarily. | Recalculate. The closed edge is excluded. |
+| 4 | The closed edge is excluded | Price steep climbs differently. | Raise uphill cost. The alternative route becomes competitive. |
+| 5 | The alternative route becomes competitive | Save the route sheet. | Sum segment distances and compare with the route total. |
+
+### 19.8 Field data reconciliation
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me bring two offline survey edits back to the master map. | Edit different features in two copies. Both changes appear on merge. |
+| 2 | Both changes appear on merge | Resolve a conflicting vertex move. | Compare both geometries. The selected one is explicit. |
+| 2 | If a feature gets duplicated | Show the source feature IDs. | Merge a geometry move against a name edit. |
+| 3 | The selected one is explicit | Keep survey accuracy per observation. | Combine two readings. Neither provenance record disappears. |
+| 4 | Neither provenance record disappears | Accept only reviewed edits. | Reject a change. The master remains as before for that feature. |
+| 5 | The master remains as before for that feature | Reimport the same field package. | Confirm idempotence and audit the decision log. |
+
+### 19.9 Tile package generation
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | I need a navigable offline map for an area with poor connectivity. | Package a small extent at two zooms. Both levels display without network access. |
+| 2 | Both levels display without network access | Control label density by zoom. | Inspect a town at both levels. The chosen classes change as specified. |
+| 2 | If a border tile is blank | Show its extent and row convention. | Compare adjacent tiles across the seam. |
+| 3 | The chosen classes change as specified | Limit the package footprint. | Apply a boundary polygon. Unnecessary tiles are identifiable. |
+| 4 | Unnecessary tiles are identifiable | Update a changed road. | Compare tile hashes. Affected tiles refresh. |
+| 5 | Affected tiles refresh | Open the bundle on a clean device. | Verify metadata, bounds and cross-tile navigation. |
+
+### 19.10 Temporal mapping
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me see how a district changed over time. | Load three dated boundaries. Moving the time cursor selects the intended version. |
+| 2 | Moving the time cursor selects the intended version | Animate observations with irregular dates. | Step between events. Order follows absolute time. |
+| 2 | If two revisions show at the handover | Show interval endpoint rules. | Test exactly before, at and after the transition. |
+| 3 | Order follows absolute time | Compare two dates side by side. | Lock extent. A landmark occupies matching screen positions. |
+| 4 | A landmark occupies matching screen positions | Include undated records deliberately. | Toggle their visibility. Dated counts stay stable. |
+| 5 | Dated counts stay stable | Export a time series of map sheets. | Compare labels, dates and extents on the first and final sheets. |
+
 ## 20. Building information modeler
 
 An architect maintains a small building model whose plans, sections, and schedules update together.
 
 **Engineering depth.** Parametric joins, level-relative objects, section geometry, and stable quantities must survive remodeling.
 
-**Milestones** — [Walls and openings](#201-walls-and-openings) · [Rooms and quantities](#202-rooms-and-quantities) · [Levels and sections](#203-levels-and-sections) · [Revisions and design options](#204-revisions-and-design-options) · [Schedules and exchange](#205-schedules-and-exchange)
+**Milestones** — [Walls and openings](#201-walls-and-openings) · [Rooms and quantities](#202-rooms-and-quantities) · [Levels and sections](#203-levels-and-sections) · [Revisions and design options](#204-revisions-and-design-options) · [Schedules and exchange](#205-schedules-and-exchange) · [Stairs and ramps](#206-stairs-and-ramps) · [Structural grids](#207-structural-grids) · [Linked models and clashes](#208-linked-models-and-clashes) · [Construction phases](#209-construction-phases) · [Model issue exchange](#2010-model-issue-exchange)
 
 ### 20.1 Walls and openings
 
@@ -631,3 +1126,58 @@ An architect maintains a small building model whose plans, sections, and schedul
 | 3 | Each physical door appears once | Change units for the handoff. | Compare a known opening across metric and imperial exports. |
 | 4 | Unit conversion is correct | Flag a scheduled item missing from its plan view. | Hide one instance and inspect the discrepancy explanation. |
 | 5 | Plan and schedule discrepancies can be inspected | Deliver a revised sheet and schedule together. | Match revision IDs, door counts and opening dimensions. |
+
+### 20.6 Stairs and ramps
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me connect two floors with a stair that fits its opening. | Span a known floor height. The sum of risers reaches the landing. |
+| 2 | The sum of risers reaches the landing | Try an intermediate landing. | Measure both flights. Their rises add to the level difference. |
+| 2 | If the final riser is different unexpectedly | Show rounding across the full flight. | Compare every riser and total rise. |
+| 3 | Their rises add to the level difference | Move the upper floor. | Rebuild the stair. The top remains attached. |
+| 4 | The top remains attached | Inspect head clearance in section. | Lower an obstacle. The reduced clearance is visible. |
+| 5 | The reduced clearance is visible | Print plan and section together. | Match tread count, direction arrow and top elevation. |
+
+### 20.7 Structural grids
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help me coordinate columns on a shared set of building axes. | Place a column at a grid crossing. Its location follows both axes. |
+| 2 | Its location follows both axes | Create a nonuniform bay. | Measure adjacent grid spacings. Only the intended bay changes. |
+| 2 | If columns move with only one axis | Show the two grid references. | Shift each axis independently. |
+| 3 | Only the intended bay changes | Repeat a column between levels. | Inspect references. Each instance has an identifiable level. |
+| 4 | Each instance has an identifiable level | Rename a grid globally. | Compare plan and section tags. They show the same new label. |
+| 5 | They show the same new label | Export the grid schedule. | Check axis locations and column IDs against the model. |
+
+### 20.8 Linked models and clashes
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help an architect review a services model against the building. | Link a marked duct through a wall. The crossing is located in model space. |
+| 2 | The crossing is located in model space | Distinguish touching from penetration. | Offset the duct slightly. Clash status follows tolerance. |
+| 2 | If everything clashes after linking | Show the coordination transform. | Align three shared reference points before testing. |
+| 3 | Clash status follows tolerance | Group repeated instances of one issue. | Inspect grouped reports. No physical intersection is lost. |
+| 4 | No physical intersection is lost | Track an issue after the link is revised. | Move the duct clear. Its old issue becomes resolved. |
+| 5 | Its old issue becomes resolved | Send a viewpoint for review. | Reopen it and locate the same geometry and model revisions. |
+
+### 20.9 Construction phases
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | I want demolition and new work to read clearly on drawings. | Mark one wall existing and one demolished. Their visibility follows the selected phase. |
+| 2 | Their visibility follows the selected phase | Add a replacement opening. | Inspect both phases. The new cut begins at its assigned phase. |
+| 2 | If demolition removes the wall from all drawings | Preserve its earlier lifecycle state. | Compare before and after phases. |
+| 3 | The new cut begins at its assigned phase | Schedule work by phase. | Compare totals. Objects count once under the chosen rule. |
+| 4 | Objects count once under the chosen rule | Show temporary construction. | Set start and end phases. It appears only during that interval. |
+| 5 | It appears only during that interval | Export phased sheets. | Compare line styles, legend and quantities against the model. |
+
+### 20.10 Model issue exchange
+
+| Turn | When to use it | Proposed prompt | What to check afterward |
+| --- | --- | --- | --- |
+| 1 | Start here | Help two reviewers discuss changes at the same location in a building. | Attach an issue to a door and camera view. Reopening points to the right door. |
+| 2 | Reopening points to the right door | Assign and resolve an issue. | Inspect history. Author and decision are preserved. |
+| 2 | If an issue follows the wrong door | Show instance and model revision IDs. | Swap identical-looking instances and revisit both. |
+| 3 | Author and decision are preserved | Carry an issue through a model move. | Reopen the viewpoint. Its referenced element is identifiable. |
+| 4 | Its referenced element is identifiable | Merge independent review notes. | Import both packets. Neither note overwrites its sibling. |
+| 5 | Neither note overwrites its sibling | Deliver a revision register. | Compare issue state, linked objects and referenced drawing revisions. |
