@@ -1,9 +1,10 @@
 # Ink project ideas
 
-Choose from two collections of non-web software projects. The language, libraries, and target platform are open.
+Browse the Ink project plans and the Greenfield collection. For the Ink plans, the language, libraries, and target platform are open.
 
 - [50 long-horizon project ideas](large-projects/README.md) — media-player-scale products with **10 milestones per project and 10 proposed turns per milestone**. Each milestone opens with a user need. Every proposed turn includes a hands-on check, and turns two and seven offer repair branches.
 - [10 four-turn project plans](#choose-a-project) — smaller projects with an open-ended starter, three possible follow-ups, and a hands-on check after every prompt.
+- [50 Greenfield project ideas](greenfield-ideas/README.md) — offline software project plans from KothiyalAkshat99.
 
 ## Choose a project
 
