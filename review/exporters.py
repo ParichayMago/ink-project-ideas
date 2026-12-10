@@ -4,7 +4,7 @@ import json
 import tempfile
 from pathlib import Path, PurePosixPath
 
-from .catalog import require_text
+from .catalog import card_paths, read_card, require_text
 
 
 def json_text(value):
@@ -190,8 +190,23 @@ def write_export(output, files):
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".idea-export-", dir=output.parent) as temp:
         staged = Path(temp) / "export"
+        staged.mkdir()
         for relative, text in files.items():
             path = staged / relative
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(text, encoding="utf-8")
         staged.rename(output)
+
+
+def accepted_inputs(catalog):
+    """Render the published input layout for accepted plans."""
+    files = {}
+    for status, path in card_paths(catalog).values():
+        if status != "accept":
+            continue
+        card = read_card(path)
+        for target in ("ink", "greenfield"):
+            for relative, content in render_export(card, target, None).items():
+                output = relative if relative.startswith("validation/") else f"{target}/{relative}"
+                files[output] = content
+    return files

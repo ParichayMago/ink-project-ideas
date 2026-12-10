@@ -1,0 +1,1805 @@
+{
+  "idea_count": 200,
+  "ideas": [
+    {
+      "rank": 1,
+      "title": "Cross-dock transfer rehearsal",
+      "platform": "Web",
+      "area": "Operations and records",
+      "id": "ranked-cross-dock-transfer-rehearsal",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 2,
+      "title": "Linkage design simulator",
+      "platform": "Desktop",
+      "area": "Design and making",
+      "id": "linkage-design-simulator",
+      "marker": "CMakeLists.txt",
+      "source": "Long-horizon plan"
+    },
+    {
+      "rank": 3,
+      "title": "Node-based image compositor",
+      "platform": "Desktop",
+      "area": "Creative tools",
+      "id": "node-based-image-compositor",
+      "marker": "CMakeLists.txt",
+      "source": "Long-horizon plan"
+    },
+    {
+      "rank": 4,
+      "title": "Parallel-language spread editor",
+      "platform": "Desktop",
+      "area": "Creative tools",
+      "id": "ranked-parallel-language-spread-editor",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 5,
+      "title": "Provenance-preserving row editor",
+      "platform": "Desktop",
+      "area": "Developer systems",
+      "id": "ranked-provenance-preserving-row-editor",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 6,
+      "title": "Robot simulation and replay workbench",
+      "platform": "Desktop",
+      "area": "Design and making",
+      "id": "robot-simulation-and-replay-workbench",
+      "marker": "pyproject.toml",
+      "source": "Long-horizon plan"
+    },
+    {
+      "rank": 7,
+      "title": "Scientific volume viewer",
+      "platform": "Desktop",
+      "area": "Data, science, and maps",
+      "id": "scientific-volume-viewer",
+      "marker": "CMakeLists.txt",
+      "source": "Long-horizon plan"
+    },
+    {
+      "rank": 8,
+      "title": "Syntax-aware merge workbench",
+      "platform": "Desktop",
+      "area": "Developer systems",
+      "id": "syntax-aware-merge-workbench",
+      "marker": "Cargo.toml",
+      "source": "Long-horizon plan"
+    },
+    {
+      "rank": 9,
+      "title": "Time-travel debugger for a toy runtime",
+      "platform": "Desktop",
+      "area": "Developer systems",
+      "id": "time-travel-debugger-for-a-toy-runtime",
+      "marker": "Cargo.toml",
+      "source": "Long-horizon plan"
+    },
+    {
+      "rank": 10,
+      "title": "Variable typeface editor",
+      "platform": "Desktop",
+      "area": "Creative tools",
+      "id": "variable-typeface-editor",
+      "marker": "CMakeLists.txt",
+      "source": "Long-horizon plan"
+    },
+    {
+      "rank": 11,
+      "title": "Assembly clearance inspector",
+      "platform": "Desktop",
+      "area": "Design and making",
+      "id": "ranked-assembly-clearance-inspector",
+      "marker": "CMakeLists.txt",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 12,
+      "title": "Garment pattern CAD",
+      "platform": "Desktop",
+      "area": "Design and making",
+      "id": "garment-pattern-cad",
+      "marker": "pyproject.toml",
+      "source": "Long-horizon plan"
+    },
+    {
+      "rank": 13,
+      "title": "Pinball table construction kit",
+      "platform": "Desktop",
+      "area": "Interactive products and field workflows",
+      "id": "pinball-table-construction-kit",
+      "marker": "CMakeLists.txt",
+      "source": "Long-horizon plan"
+    },
+    {
+      "rank": 14,
+      "title": "Sample instrument builder",
+      "platform": "Desktop",
+      "area": "Creative tools",
+      "id": "sample-instrument-builder",
+      "marker": "CMakeLists.txt",
+      "source": "Long-horizon plan"
+    },
+    {
+      "rank": 15,
+      "title": "Watershed landscape simulator",
+      "platform": "Desktop",
+      "area": "Data, science, and maps",
+      "id": "watershed-landscape-simulator",
+      "marker": "pyproject.toml",
+      "source": "Long-horizon plan"
+    },
+    {
+      "rank": 16,
+      "title": "Analog circuit simulator",
+      "platform": "Desktop",
+      "area": "Design and making",
+      "id": "analog-circuit-simulator",
+      "marker": "CMakeLists.txt",
+      "source": "Long-horizon plan"
+    },
+    {
+      "rank": 17,
+      "title": "Archival media player",
+      "platform": "Desktop",
+      "area": "Creative tools",
+      "id": "archival-media-player",
+      "marker": "CMakeLists.txt",
+      "source": "Long-horizon plan"
+    },
+    {
+      "rank": 18,
+      "title": "Bakery batch costing",
+      "platform": "Web",
+      "area": "Operations and records",
+      "id": "batchcost",
+      "marker": "batchcost.csproj",
+      "source": "Greenfield plan"
+    },
+    {
+      "rank": 19,
+      "title": "Bank and card reconciliation",
+      "platform": "Desktop",
+      "area": "Operations and records",
+      "id": "recon",
+      "marker": "recon.csproj",
+      "source": "Greenfield plan"
+    },
+    {
+      "rank": 20,
+      "title": "Chess engine and analysis board",
+      "platform": "Desktop",
+      "area": "Interactive products and field workflows",
+      "id": "chess-engine-and-analysis-board",
+      "marker": "Cargo.toml",
+      "source": "Long-horizon plan"
+    },
+    {
+      "rank": 21,
+      "title": "Construction schedule comparison",
+      "platform": "Desktop",
+      "area": "Operations and records",
+      "id": "sitecpm",
+      "marker": "sitecpm.csproj",
+      "source": "Greenfield plan"
+    },
+    {
+      "rank": 22,
+      "title": "Desktop planetarium",
+      "platform": "Desktop",
+      "area": "Data, science, and maps",
+      "id": "desktop-planetarium",
+      "marker": "CMakeLists.txt",
+      "source": "Long-horizon plan"
+    },
+    {
+      "rank": 23,
+      "title": "Desktop publishing suite",
+      "platform": "Desktop",
+      "area": "Creative tools",
+      "id": "desktop-publishing-suite",
+      "marker": "CMakeLists.txt",
+      "source": "Long-horizon plan"
+    },
+    {
+      "rank": 24,
+      "title": "Digital audio workstation",
+      "platform": "Desktop",
+      "area": "Creative tools",
+      "id": "digital-audio-workstation",
+      "marker": "CMakeLists.txt",
+      "source": "Long-horizon plan"
+    },
+    {
+      "rank": 25,
+      "title": "Digital logic simulator and waveform viewer",
+      "platform": "Desktop",
+      "area": "Design and making",
+      "id": "digital-logic-simulator-and-waveform-viewer",
+      "marker": "Cargo.toml",
+      "source": "Long-horizon plan"
+    },
+    {
+      "rank": 26,
+      "title": "Digital sculpting studio",
+      "platform": "Desktop",
+      "area": "Design and making",
+      "id": "digital-sculpting-studio",
+      "marker": "CMakeLists.txt",
+      "source": "Long-horizon plan"
+    },
+    {
+      "rank": 27,
+      "title": "Factory automation sandbox",
+      "platform": "Desktop",
+      "area": "Design and making",
+      "id": "factory-automation-sandbox",
+      "marker": "Cargo.toml",
+      "source": "Long-horizon plan"
+    },
+    {
+      "rank": 28,
+      "title": "Family photo organizer",
+      "platform": "Desktop",
+      "area": "Operations and records",
+      "id": "shoebox",
+      "marker": "go.mod",
+      "source": "Greenfield plan"
+    },
+    {
+      "rank": 29,
+      "title": "Filament 3D-print slicer",
+      "platform": "Desktop",
+      "area": "Design and making",
+      "id": "filament-3d-print-slicer",
+      "marker": "Cargo.toml",
+      "source": "Long-horizon plan"
+    },
+    {
+      "rank": 30,
+      "title": "Finite-element heat solver",
+      "platform": "Desktop",
+      "area": "Design and making",
+      "id": "finite-element-heat-solver",
+      "marker": "CMakeLists.txt",
+      "source": "Long-horizon plan"
+    },
+    {
+      "rank": 31,
+      "title": "Genealogy research database",
+      "platform": "Desktop",
+      "area": "Operations and records",
+      "id": "genealogy-research-database",
+      "marker": "pyproject.toml",
+      "source": "Long-horizon plan"
+    },
+    {
+      "rank": 32,
+      "title": "Hand-drawn animation studio",
+      "platform": "Desktop",
+      "area": "Creative tools",
+      "id": "hand-drawn-animation-studio",
+      "marker": "CMakeLists.txt",
+      "source": "Long-horizon plan"
+    },
+    {
+      "rank": 33,
+      "title": "Heap profiler and memory explorer",
+      "platform": "Desktop",
+      "area": "Developer systems",
+      "id": "heap-profiler-and-memory-explorer",
+      "marker": "Cargo.toml",
+      "source": "Long-horizon plan"
+    },
+    {
+      "rank": 34,
+      "title": "Home solar and storage simulator",
+      "platform": "Desktop",
+      "area": "Design and making",
+      "id": "sunsim",
+      "marker": "go.mod",
+      "source": "Greenfield plan"
+    },
+    {
+      "rank": 35,
+      "title": "Homebrew console emulator",
+      "platform": "Desktop",
+      "area": "Interactive products and field workflows",
+      "id": "homebrew-console-emulator",
+      "marker": "CMakeLists.txt",
+      "source": "Long-horizon plan"
+    },
+    {
+      "rank": 36,
+      "title": "Incremental build system",
+      "platform": "Terminal",
+      "area": "Developer systems",
+      "id": "incremental-build-system",
+      "marker": "Cargo.toml",
+      "source": "Long-horizon plan"
+    },
+    {
+      "rank": 37,
+      "title": "Interactive fiction classroom engine",
+      "platform": "Desktop",
+      "area": "Education, access, and civic work",
+      "id": "parlour",
+      "marker": "pyproject.toml",
+      "source": "Greenfield plan"
+    },
+    {
+      "rank": 38,
+      "title": "Music notation and engraving studio",
+      "platform": "Desktop",
+      "area": "Creative tools",
+      "id": "music-notation-and-engraving-studio",
+      "marker": "CMakeLists.txt",
+      "source": "Long-horizon plan"
+    },
+    {
+      "rank": 39,
+      "title": "Nonlinear video editor",
+      "platform": "Desktop",
+      "area": "Creative tools",
+      "id": "nonlinear-video-editor",
+      "marker": "CMakeLists.txt",
+      "source": "Long-horizon plan"
+    },
+    {
+      "rank": 40,
+      "title": "Offline-first folder synchronization",
+      "platform": "Desktop",
+      "area": "Developer systems",
+      "id": "offline-first-folder-synchronization",
+      "marker": "go.mod",
+      "source": "Long-horizon plan"
+    },
+    {
+      "rank": 41,
+      "title": "Optical answer-sheet grading",
+      "platform": "Desktop",
+      "area": "Education, access, and civic work",
+      "id": "markscan",
+      "marker": "pyproject.toml",
+      "source": "Greenfield plan"
+    },
+    {
+      "rank": 42,
+      "title": "Package dependency resolver",
+      "platform": "Terminal",
+      "area": "Developer systems",
+      "id": "package-dependency-resolver",
+      "marker": "Cargo.toml",
+      "source": "Long-horizon plan"
+    },
+    {
+      "rank": 43,
+      "title": "Parametric solid modeler",
+      "platform": "Desktop",
+      "area": "Design and making",
+      "id": "parametric-solid-modeler",
+      "marker": "CMakeLists.txt",
+      "source": "Long-horizon plan"
+    },
+    {
+      "rank": 44,
+      "title": "PCB layout editor",
+      "platform": "Desktop",
+      "area": "Design and making",
+      "id": "pcb-layout-editor",
+      "marker": "CMakeLists.txt",
+      "source": "Long-horizon plan"
+    },
+    {
+      "rank": 45,
+      "title": "PDF renderer and annotation editor",
+      "platform": "Desktop",
+      "area": "Creative tools",
+      "id": "pdf-renderer-and-annotation-editor",
+      "marker": "Cargo.toml",
+      "source": "Long-horizon plan"
+    },
+    {
+      "rank": 46,
+      "title": "Planar frame analysis",
+      "platform": "Desktop",
+      "area": "Design and making",
+      "id": "framecalc",
+      "marker": "framecalc.csproj",
+      "source": "Greenfield plan"
+    },
+    {
+      "rank": 47,
+      "title": "Public transit feed planner",
+      "platform": "Web",
+      "area": "Operations and records",
+      "id": "gtfskit",
+      "marker": "go.mod",
+      "source": "Greenfield plan"
+    },
+    {
+      "rank": 48,
+      "title": "Race timing results",
+      "platform": "Desktop",
+      "area": "Operations and records",
+      "id": "chiptime",
+      "marker": "chiptime.csproj",
+      "source": "Greenfield plan"
+    },
+    {
+      "rank": 49,
+      "title": "Railway timetable simulator",
+      "platform": "Desktop",
+      "area": "Operations and records",
+      "id": "railway-timetable-simulator",
+      "marker": "Cargo.toml",
+      "source": "Long-horizon plan"
+    },
+    {
+      "rank": 50,
+      "title": "Recurring calendar comparison",
+      "platform": "Desktop",
+      "area": "Operations and records",
+      "id": "icsdiff",
+      "marker": "go.mod",
+      "source": "Greenfield plan"
+    },
+    {
+      "rank": 51,
+      "title": "Reflowable ebook reader",
+      "platform": "Desktop",
+      "area": "Education, access, and civic work",
+      "id": "reflowable-ebook-reader",
+      "marker": "Cargo.toml",
+      "source": "Long-horizon plan"
+    },
+    {
+      "rank": 52,
+      "title": "Repair parts donor matching",
+      "platform": "Web",
+      "area": "Operations and records",
+      "id": "ranked-repair-parts-donor-matching",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 53,
+      "title": "Reverse logistics condition router",
+      "platform": "Web",
+      "area": "Operations and records",
+      "id": "ranked-reverse-logistics-condition-router",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 54,
+      "title": "School timetable planner",
+      "platform": "Web",
+      "area": "Operations and records",
+      "id": "timetabler",
+      "marker": "Cargo.toml",
+      "source": "Greenfield plan"
+    },
+    {
+      "rank": 55,
+      "title": "Streamed voxel world engine",
+      "platform": "Desktop",
+      "area": "Interactive products and field workflows",
+      "id": "streamed-voxel-world-engine",
+      "marker": "CMakeLists.txt",
+      "source": "Long-horizon plan"
+    },
+    {
+      "rank": 56,
+      "title": "Subtitle and dubbing workstation",
+      "platform": "Desktop",
+      "area": "Creative tools",
+      "id": "subtitle-and-dubbing-workstation",
+      "marker": "pyproject.toml",
+      "source": "Long-horizon plan"
+    },
+    {
+      "rank": 57,
+      "title": "Terminal emulator and multiplexer",
+      "platform": "Desktop",
+      "area": "Developer systems",
+      "id": "terminal-emulator-and-multiplexer",
+      "marker": "Cargo.toml",
+      "source": "Long-horizon plan"
+    },
+    {
+      "rank": 58,
+      "title": "Tidal Post",
+      "platform": "Desktop",
+      "area": "Interactive products and field workflows",
+      "id": "tidal-post",
+      "marker": "Cargo.toml",
+      "source": "Short plan"
+    },
+    {
+      "rank": 59,
+      "title": "Translation workbench",
+      "platform": "Desktop",
+      "area": "Creative tools",
+      "id": "translation-workbench",
+      "marker": "pyproject.toml",
+      "source": "Long-horizon plan"
+    },
+    {
+      "rank": 60,
+      "title": "Print viewing conditions lab",
+      "platform": "Desktop",
+      "area": "Creative tools",
+      "id": "ranked-print-viewing-conditions-lab",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 61,
+      "title": "Local full-text search engine",
+      "platform": "Desktop",
+      "area": "Developer systems",
+      "id": "local-full-text-search-engine",
+      "marker": "Cargo.toml",
+      "source": "Long-horizon plan"
+    },
+    {
+      "rank": 62,
+      "title": "Offline GIS and map composer",
+      "platform": "Desktop",
+      "area": "Data, science, and maps",
+      "id": "offline-gis-and-map-composer",
+      "marker": "Cargo.toml",
+      "source": "Long-horizon plan"
+    },
+    {
+      "rank": 63,
+      "title": "Accessible room orientation guide",
+      "platform": "Web",
+      "area": "Education, access, and civic work",
+      "id": "ranked-accessible-room-orientation-guide",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 64,
+      "title": "ADC code histogram lab",
+      "platform": "Desktop",
+      "area": "Design and making",
+      "id": "ranked-adc-code-histogram-lab",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 65,
+      "title": "Alternate input mapping planner",
+      "platform": "Desktop",
+      "area": "Education, access, and civic work",
+      "id": "ranked-alternate-input-mapping-planner",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 66,
+      "title": "Alternate take timing concordance",
+      "platform": "Desktop",
+      "area": "Creative tools",
+      "id": "ranked-alternate-take-timing-concordance",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 67,
+      "title": "Architectural boundary cartographer",
+      "platform": "Desktop",
+      "area": "Developer systems",
+      "id": "ranked-architectural-boundary-cartographer",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 68,
+      "title": "Archival collection reordering lab",
+      "platform": "Desktop",
+      "area": "Operations and records",
+      "id": "ranked-archival-collection-reordering-lab",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 69,
+      "title": "Archives with compound calendars",
+      "platform": "Desktop",
+      "area": "Interactive products and field workflows",
+      "id": "ranked-archives-with-compound-calendars",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 70,
+      "title": "Async stack story",
+      "platform": "Desktop",
+      "area": "Developer systems",
+      "id": "ranked-async-stack-story",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 71,
+      "title": "Backup coverage probe",
+      "platform": "Terminal",
+      "area": "Developer systems",
+      "id": "ranked-backup-coverage-probe",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 72,
+      "title": "Batch-test sharding planner",
+      "platform": "Web",
+      "area": "Developer systems",
+      "id": "ranked-batch-test-sharding-planner",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 73,
+      "title": "Benchfold",
+      "platform": "Desktop",
+      "area": "Operations and records",
+      "id": "benchfold",
+      "marker": "pyproject.toml",
+      "source": "Short plan"
+    },
+    {
+      "rank": 74,
+      "title": "Bin count discrepancy walk",
+      "platform": "Mobile",
+      "area": "Operations and records",
+      "id": "ranked-bin-count-discrepancy-walk",
+      "marker": "package.json",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 75,
+      "title": "Braille and visual label co-layout",
+      "platform": "Desktop",
+      "area": "Education, access, and civic work",
+      "id": "ranked-braille-and-visual-label-co-layout",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 76,
+      "title": "Building lift allocation simulator",
+      "platform": "Desktop",
+      "area": "Interactive products and field workflows",
+      "id": "ranked-building-lift-allocation-simulator",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 77,
+      "title": "Camera projection matching overlay",
+      "platform": "Desktop",
+      "area": "Creative tools",
+      "id": "ranked-camera-projection-matching-overlay",
+      "marker": "CMakeLists.txt",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 78,
+      "title": "Classroom causality simulator",
+      "platform": "Desktop",
+      "area": "Education, access, and civic work",
+      "id": "ranked-classroom-causality-simulator",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 79,
+      "title": "District energy peak coincidence",
+      "platform": "Desktop",
+      "area": "Design and making",
+      "id": "ranked-district-energy-peak-coincidence",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 80,
+      "title": "Experiment exclusion multiverse",
+      "platform": "Desktop",
+      "area": "Data, science, and maps",
+      "id": "ranked-experiment-exclusion-multiverse",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 81,
+      "title": "Field sampling accessibility planner",
+      "platform": "Desktop",
+      "area": "Interactive products and field workflows",
+      "id": "ranked-field-sampling-accessibility-planner",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 82,
+      "title": "Green roof runoff counter",
+      "platform": "Embedded / edge",
+      "area": "Design and making",
+      "id": "ranked-green-roof-runoff-counter",
+      "marker": "CMakeLists.txt",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 83,
+      "title": "Historical map georeferencing lab",
+      "platform": "Desktop",
+      "area": "Data, science, and maps",
+      "id": "ranked-historical-map-georeferencing-lab",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 84,
+      "title": "Home item fit capture",
+      "platform": "Mobile",
+      "area": "Operations and records",
+      "id": "ranked-home-item-fit-capture",
+      "marker": "package.json",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 85,
+      "title": "Hospitality service queue twin",
+      "platform": "Desktop",
+      "area": "Interactive products and field workflows",
+      "id": "ranked-hospitality-service-queue-twin",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 86,
+      "title": "Keyboard focus path diff",
+      "platform": "Extension / plugin",
+      "area": "Education, access, and civic work",
+      "id": "ranked-keyboard-focus-path-diff",
+      "marker": "package.json",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 87,
+      "title": "Material grain nesting assistant",
+      "platform": "Desktop",
+      "area": "Design and making",
+      "id": "ranked-material-grain-nesting-assistant",
+      "marker": "CMakeLists.txt",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 88,
+      "title": "Misconception example chooser",
+      "platform": "Web",
+      "area": "Education, access, and civic work",
+      "id": "ranked-misconception-example-chooser",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 89,
+      "title": "Missingness mechanism sandbox",
+      "platform": "Desktop",
+      "area": "Data, science, and maps",
+      "id": "ranked-missingness-mechanism-sandbox",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 90,
+      "title": "Nonviolent NPC memory inspector",
+      "platform": "Desktop",
+      "area": "Interactive products and field workflows",
+      "id": "ranked-nonviolent-npc-memory-inspector",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 91,
+      "title": "Offline co-edit merge preview",
+      "platform": "Mobile",
+      "area": "Interactive products and field workflows",
+      "id": "ranked-offline-co-edit-merge-preview",
+      "marker": "package.json",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 92,
+      "title": "One-way van availability exchange",
+      "platform": "Web",
+      "area": "Operations and records",
+      "id": "ranked-one-way-van-availability-exchange",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 93,
+      "title": "Pad Scope",
+      "platform": "Desktop",
+      "area": "Interactive products and field workflows",
+      "id": "pad-scope",
+      "marker": "Cargo.toml",
+      "source": "Short plan"
+    },
+    {
+      "rank": 94,
+      "title": "Participatory budget scenario viewer",
+      "platform": "Web",
+      "area": "Education, access, and civic work",
+      "id": "ranked-participatory-budget-scenario-viewer",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 95,
+      "title": "Physical tolerance stack explorer",
+      "platform": "Desktop",
+      "area": "Design and making",
+      "id": "ranked-physical-tolerance-stack-explorer",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 96,
+      "title": "Pilot stopping-rule simulator",
+      "platform": "Web",
+      "area": "Data, science, and maps",
+      "id": "ranked-pilot-stopping-rule-simulator",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 97,
+      "title": "Public consultation claim tracker",
+      "platform": "Web",
+      "area": "Education, access, and civic work",
+      "id": "ranked-public-consultation-claim-tracker",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 98,
+      "title": "Puzzle answer ambiguity detector",
+      "platform": "Desktop",
+      "area": "Interactive products and field workflows",
+      "id": "ranked-puzzle-answer-ambiguity-detector",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 99,
+      "title": "Record correction arbitration board",
+      "platform": "Web",
+      "area": "Operations and records",
+      "id": "ranked-record-correction-arbitration-board",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 100,
+      "title": "Refrigerator temperature recovery log",
+      "platform": "Embedded / edge",
+      "area": "Design and making",
+      "id": "ranked-refrigerator-temperature-recovery-log",
+      "marker": "CMakeLists.txt",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 101,
+      "title": "Rig constraint causality mapper",
+      "platform": "Desktop",
+      "area": "Creative tools",
+      "id": "ranked-rig-constraint-causality-mapper",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 102,
+      "title": "Robot gripper test scene",
+      "platform": "Desktop",
+      "area": "Design and making",
+      "id": "ranked-robot-gripper-test-scene",
+      "marker": "CMakeLists.txt",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 103,
+      "title": "Scene order consequence mapper",
+      "platform": "Desktop",
+      "area": "Creative tools",
+      "id": "ranked-scene-order-consequence-mapper",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 104,
+      "title": "Screenplay formatting workbench",
+      "platform": "Desktop",
+      "area": "Creative tools",
+      "id": "slugline",
+      "marker": "Cargo.toml",
+      "source": "Greenfield plan"
+    },
+    {
+      "rank": 105,
+      "title": "Segmentation disagreement navigator",
+      "platform": "Desktop",
+      "area": "Data, science, and maps",
+      "id": "ranked-segmentation-disagreement-navigator",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 106,
+      "title": "Sensor channel crosswalk calibrator",
+      "platform": "Embedded / edge",
+      "area": "Design and making",
+      "id": "ranked-sensor-channel-crosswalk-calibrator",
+      "marker": "CMakeLists.txt",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 107,
+      "title": "Settlement duration waterfall",
+      "platform": "Desktop",
+      "area": "Operations and records",
+      "id": "ranked-settlement-duration-waterfall",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 108,
+      "title": "Shared rehearsal space broker",
+      "platform": "Web",
+      "area": "Operations and records",
+      "id": "ranked-shared-rehearsal-space-broker",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 109,
+      "title": "Shoreline position register",
+      "platform": "Desktop",
+      "area": "Data, science, and maps",
+      "id": "ranked-shoreline-position-register",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 110,
+      "title": "Smart-plug standby diary",
+      "platform": "Embedded / edge",
+      "area": "Design and making",
+      "id": "ranked-smart-plug-standby-diary",
+      "marker": "CMakeLists.txt",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 111,
+      "title": "Stained-glass piece planner",
+      "platform": "Desktop",
+      "area": "Design and making",
+      "id": "ranked-stained-glass-piece-planner",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 112,
+      "title": "Store aisle layout tradeoff",
+      "platform": "Desktop",
+      "area": "Operations and records",
+      "id": "ranked-store-aisle-layout-tradeoff",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 113,
+      "title": "Structured document migration rehearsal",
+      "platform": "Desktop",
+      "area": "Developer systems",
+      "id": "ranked-structured-document-migration-rehearsal",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 114,
+      "title": "Student proof branch explorer",
+      "platform": "Desktop",
+      "area": "Education, access, and civic work",
+      "id": "ranked-student-proof-branch-explorer",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 115,
+      "title": "Transfer buffer sensitivity lab",
+      "platform": "Desktop",
+      "area": "Operations and records",
+      "id": "ranked-transfer-buffer-sensitivity-lab",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 116,
+      "title": "UI interaction trace scrubber",
+      "platform": "Desktop",
+      "area": "Developer systems",
+      "id": "ranked-ui-interaction-trace-scrubber",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 117,
+      "title": "Uncertainty-aware volume landmarks",
+      "platform": "Desktop",
+      "area": "Data, science, and maps",
+      "id": "ranked-uncertainty-aware-volume-landmarks",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 118,
+      "title": "Version evidence archive",
+      "platform": "Desktop",
+      "area": "Operations and records",
+      "id": "ranked-version-evidence-archive",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 119,
+      "title": "Visual inspection alignment notebook",
+      "platform": "Mobile",
+      "area": "Interactive products and field workflows",
+      "id": "ranked-visual-inspection-alignment-notebook",
+      "marker": "package.json",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 120,
+      "title": "Warp Draft",
+      "platform": "Desktop",
+      "area": "Interactive products and field workflows",
+      "id": "warp-draft",
+      "marker": "pyproject.toml",
+      "source": "Short plan"
+    },
+    {
+      "rank": 121,
+      "title": "Hermeticity trace report",
+      "platform": "Terminal",
+      "area": "Developer systems",
+      "id": "ranked-hermeticity-trace-report",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 122,
+      "title": "Microcontroller wake-up budget tracer",
+      "platform": "Embedded / edge",
+      "area": "Design and making",
+      "id": "ranked-microcontroller-wake-up-budget-tracer",
+      "marker": "CMakeLists.txt",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 123,
+      "title": "Exhibition humidity exposure replay",
+      "platform": "Desktop",
+      "area": "Education, access, and civic work",
+      "id": "ranked-exhibition-humidity-exposure-replay",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 124,
+      "title": "Freight clocks that disagree",
+      "platform": "Desktop",
+      "area": "Interactive products and field workflows",
+      "id": "ranked-freight-clocks-that-disagree",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 125,
+      "title": "Glacier stake uncertainty mapper",
+      "platform": "Desktop",
+      "area": "Data, science, and maps",
+      "id": "ranked-glacier-stake-uncertainty-mapper",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 126,
+      "title": "Read-only disk image recovery",
+      "platform": "Desktop",
+      "area": "Operations and records",
+      "id": "fatrescue",
+      "marker": "CMakeLists.txt",
+      "source": "Greenfield plan"
+    },
+    {
+      "rank": 127,
+      "title": "Sunroom geometry puzzle",
+      "platform": "Desktop",
+      "area": "Interactive products and field workflows",
+      "id": "ranked-sunroom-geometry-puzzle",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 128,
+      "title": "Surface articulation planner",
+      "platform": "Desktop",
+      "area": "Design and making",
+      "id": "ranked-surface-articulation-planner",
+      "marker": "CMakeLists.txt",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 129,
+      "title": "Wave solver boundary lab",
+      "platform": "Desktop",
+      "area": "Data, science, and maps",
+      "id": "ranked-wave-solver-boundary-lab",
+      "marker": "CMakeLists.txt",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 130,
+      "title": "Code-review experiment attachment",
+      "platform": "Extension / plugin",
+      "area": "Developer systems",
+      "id": "ranked-code-review-experiment-attachment",
+      "marker": "package.json",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 131,
+      "title": "Git history rehearsal",
+      "platform": "Terminal",
+      "area": "Developer systems",
+      "id": "ranked-git-history-rehearsal",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 132,
+      "title": "Neighborhood event rain relocation",
+      "platform": "Web",
+      "area": "Interactive products and field workflows",
+      "id": "ranked-neighborhood-event-rain-relocation",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 133,
+      "title": "Accessible kerb survey",
+      "platform": "Mobile",
+      "area": "Data, science, and maps",
+      "id": "ranked-accessible-kerb-survey",
+      "marker": "package.json",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 134,
+      "title": "Actuator backlash visualization",
+      "platform": "Desktop",
+      "area": "Design and making",
+      "id": "ranked-actuator-backlash-visualization",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 135,
+      "title": "Astronomical image stacker",
+      "platform": "Desktop",
+      "area": "Data, science, and maps",
+      "id": "stackr",
+      "marker": "Cargo.toml",
+      "source": "Greenfield plan"
+    },
+    {
+      "rank": 136,
+      "title": "Barcode label generator",
+      "platform": "Desktop",
+      "area": "Operations and records",
+      "id": "labelforge",
+      "marker": "go.mod",
+      "source": "Greenfield plan"
+    },
+    {
+      "rank": 137,
+      "title": "Boundary negotiation layer",
+      "platform": "Desktop",
+      "area": "Data, science, and maps",
+      "id": "ranked-boundary-negotiation-layer",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 138,
+      "title": "Civic works project evidence register",
+      "platform": "Web",
+      "area": "Education, access, and civic work",
+      "id": "ranked-civic-works-project-evidence-register",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 139,
+      "title": "Community monitoring coverage",
+      "platform": "Web",
+      "area": "Interactive products and field workflows",
+      "id": "ranked-community-monitoring-coverage",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 140,
+      "title": "Daylight retrofit scenario lab",
+      "platform": "Desktop",
+      "area": "Design and making",
+      "id": "ranked-daylight-retrofit-scenario-lab",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 141,
+      "title": "Document revision comparison",
+      "platform": "Desktop",
+      "area": "Creative tools",
+      "id": "redline",
+      "marker": "pyproject.toml",
+      "source": "Greenfield plan"
+    },
+    {
+      "rank": 142,
+      "title": "Editorial revision restoration lab",
+      "platform": "Desktop",
+      "area": "Creative tools",
+      "id": "ranked-editorial-revision-restoration-lab",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 143,
+      "title": "Evidence-first outline editor",
+      "platform": "Web",
+      "area": "Creative tools",
+      "id": "ranked-evidence-first-outline-editor",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 144,
+      "title": "Exhibit opening crowd model",
+      "platform": "Desktop",
+      "area": "Interactive products and field workflows",
+      "id": "ranked-exhibit-opening-crowd-model",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 145,
+      "title": "Facility maintenance window planner",
+      "platform": "Web",
+      "area": "Design and making",
+      "id": "ranked-facility-maintenance-window-planner",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 146,
+      "title": "Grant restriction cost planner",
+      "platform": "Web",
+      "area": "Operations and records",
+      "id": "ranked-grant-restriction-cost-planner",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 147,
+      "title": "Inclusive chart description builder",
+      "platform": "Web",
+      "area": "Education, access, and civic work",
+      "id": "ranked-inclusive-chart-description-builder",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 148,
+      "title": "Invoicing and payment ledger",
+      "platform": "Web",
+      "area": "Operations and records",
+      "id": "invoicer",
+      "marker": "invoicer.csproj",
+      "source": "Greenfield plan"
+    },
+    {
+      "rank": 149,
+      "title": "Microscope tile seam inspector",
+      "platform": "Desktop",
+      "area": "Data, science, and maps",
+      "id": "ranked-microscope-tile-seam-inspector",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 150,
+      "title": "Multi-team handoff change map",
+      "platform": "Web",
+      "area": "Interactive products and field workflows",
+      "id": "ranked-multi-team-handoff-change-map",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 151,
+      "title": "Museum object handling calendar",
+      "platform": "Web",
+      "area": "Education, access, and civic work",
+      "id": "ranked-museum-object-handling-calendar",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 152,
+      "title": "Neighborhood walk catchment",
+      "platform": "Web",
+      "area": "Data, science, and maps",
+      "id": "ranked-neighborhood-walk-catchment",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 153,
+      "title": "Offline mail archive organizer",
+      "platform": "Desktop",
+      "area": "Operations and records",
+      "id": "mboxer",
+      "marker": "go.mod",
+      "source": "Greenfield plan"
+    },
+    {
+      "rank": 154,
+      "title": "Pitch bend channel allocator",
+      "platform": "Extension / plugin",
+      "area": "Creative tools",
+      "id": "ranked-pitch-bend-channel-allocator",
+      "marker": "package.json",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 155,
+      "title": "Queue delay decomposition",
+      "platform": "Web",
+      "area": "Developer systems",
+      "id": "ranked-queue-delay-decomposition",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 156,
+      "title": "Release dependency simulator",
+      "platform": "Web",
+      "area": "Developer systems",
+      "id": "ranked-release-dependency-simulator",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 157,
+      "title": "Repeat transect deviation guide",
+      "platform": "Mobile",
+      "area": "Interactive products and field workflows",
+      "id": "ranked-repeat-transect-deviation-guide",
+      "marker": "package.json",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 158,
+      "title": "Repository time capsule",
+      "platform": "Desktop",
+      "area": "Developer systems",
+      "id": "ranked-repository-time-capsule",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 159,
+      "title": "Shared stage accessibility scenarios",
+      "platform": "Web",
+      "area": "Education, access, and civic work",
+      "id": "ranked-shared-stage-accessibility-scenarios",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 160,
+      "title": "Simulation instruction playback",
+      "platform": "Web",
+      "area": "Education, access, and civic work",
+      "id": "ranked-simulation-instruction-playback",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 161,
+      "title": "Small library catalog and circulation",
+      "platform": "Web",
+      "area": "Education, access, and civic work",
+      "id": "shelfmark",
+      "marker": "go.mod",
+      "source": "Greenfield plan"
+    },
+    {
+      "rank": 162,
+      "title": "Statistical recipe diff",
+      "platform": "Desktop",
+      "area": "Data, science, and maps",
+      "id": "ranked-statistical-recipe-diff",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 163,
+      "title": "Survey calculation workbench",
+      "platform": "Desktop",
+      "area": "Data, science, and maps",
+      "id": "traverse",
+      "marker": "pyproject.toml",
+      "source": "Greenfield plan"
+    },
+    {
+      "rank": 164,
+      "title": "Trail Stitch",
+      "platform": "Desktop",
+      "area": "Interactive products and field workflows",
+      "id": "trail-stitch",
+      "marker": "pyproject.toml",
+      "source": "Short plan"
+    },
+    {
+      "rank": 165,
+      "title": "Volunteer pickup dependency planner",
+      "platform": "Web",
+      "area": "Operations and records",
+      "id": "ranked-volunteer-pickup-dependency-planner",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 166,
+      "title": "Wetland hydroperiod explorer",
+      "platform": "Desktop",
+      "area": "Data, science, and maps",
+      "id": "ranked-wetland-hydroperiod-explorer",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 167,
+      "title": "Embedded relational database",
+      "platform": "SDK / library",
+      "area": "Developer systems",
+      "id": "embedded-relational-database",
+      "marker": "Cargo.toml",
+      "source": "Long-horizon plan"
+    },
+    {
+      "rank": 168,
+      "title": "Bicycle workshop kinetic puzzle",
+      "platform": "Desktop",
+      "area": "Interactive products and field workflows",
+      "id": "ranked-bicycle-workshop-kinetic-puzzle",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 169,
+      "title": "Modular digital twin reconciliation",
+      "platform": "Desktop",
+      "area": "Interactive products and field workflows",
+      "id": "ranked-modular-digital-twin-reconciliation",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 170,
+      "title": "One-room museum storybox",
+      "platform": "Desktop",
+      "area": "Interactive products and field workflows",
+      "id": "ranked-one-room-museum-storybox",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 171,
+      "title": "Orbit greenhouse builder",
+      "platform": "Desktop",
+      "area": "Interactive products and field workflows",
+      "id": "ranked-orbit-greenhouse-builder",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 172,
+      "title": "Audio DSP language and compiler",
+      "platform": "Desktop",
+      "area": "Developer systems",
+      "id": "audio-dsp-language-and-compiler",
+      "marker": "CMakeLists.txt",
+      "source": "Long-horizon plan"
+    },
+    {
+      "rank": 173,
+      "title": "Constraint failure minimizer",
+      "platform": "Desktop",
+      "area": "Design and making",
+      "id": "ranked-constraint-failure-minimizer",
+      "marker": "CMakeLists.txt",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 174,
+      "title": "Phylogenetic tree workbench",
+      "platform": "Desktop",
+      "area": "Data, science, and maps",
+      "id": "treebuild",
+      "marker": "Cargo.toml",
+      "source": "Greenfield plan"
+    },
+    {
+      "rank": 175,
+      "title": "Damaged parcel photo sequence",
+      "platform": "Mobile",
+      "area": "Operations and records",
+      "id": "ranked-damaged-parcel-photo-sequence",
+      "marker": "package.json",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 176,
+      "title": "Exhibit label distance audit",
+      "platform": "Mobile",
+      "area": "Education, access, and civic work",
+      "id": "ranked-exhibit-label-distance-audit",
+      "marker": "package.json",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 177,
+      "title": "Firmware image inspection tool",
+      "platform": "Terminal",
+      "area": "Design and making",
+      "id": "fwpack",
+      "marker": "Cargo.toml",
+      "source": "Greenfield plan"
+    },
+    {
+      "rank": 178,
+      "title": "Listening panel double-blind tool",
+      "platform": "Web",
+      "area": "Creative tools",
+      "id": "ranked-listening-panel-double-blind-tool",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 179,
+      "title": "Notebook-to-sample link verifier",
+      "platform": "Mobile",
+      "area": "Interactive products and field workflows",
+      "id": "ranked-notebook-to-sample-link-verifier",
+      "marker": "package.json",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 180,
+      "title": "Publication errata dependency map",
+      "platform": "Web",
+      "area": "Creative tools",
+      "id": "ranked-publication-errata-dependency-map",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 181,
+      "title": "Incremental build drift watcher",
+      "platform": "Background service",
+      "area": "Developer systems",
+      "id": "ranked-incremental-build-drift-watcher",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 182,
+      "title": "Amplification curve analysis",
+      "platform": "Desktop",
+      "area": "Data, science, and maps",
+      "id": "qpcr",
+      "marker": "pyproject.toml",
+      "source": "Greenfield plan"
+    },
+    {
+      "rank": 183,
+      "title": "Generated-file forensic diff",
+      "platform": "Terminal",
+      "area": "Developer systems",
+      "id": "ranked-generated-file-forensic-diff",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 184,
+      "title": "Halftone alignment simulator",
+      "platform": "Desktop",
+      "area": "Creative tools",
+      "id": "ranked-halftone-alignment-simulator",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 185,
+      "title": "Heat recovery design comparer",
+      "platform": "Desktop",
+      "area": "Design and making",
+      "id": "ranked-heat-recovery-design-comparer",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 186,
+      "title": "Occultation clock reconciliation",
+      "platform": "Desktop",
+      "area": "Data, science, and maps",
+      "id": "ranked-occultation-clock-reconciliation",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 187,
+      "title": "Paper folding clearance simulator",
+      "platform": "Desktop",
+      "area": "Design and making",
+      "id": "ranked-paper-folding-clearance-simulator",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 188,
+      "title": "Visual field occlusion experiment",
+      "platform": "Desktop",
+      "area": "Education, access, and civic work",
+      "id": "ranked-visual-field-occlusion-experiment",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 189,
+      "title": "Deterministic embedded concurrency harness",
+      "platform": "SDK / library",
+      "area": "Design and making",
+      "id": "ranked-deterministic-embedded-concurrency-harness",
+      "marker": "CMakeLists.txt",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 190,
+      "title": "Deterministic fault scheduler",
+      "platform": "SDK / library",
+      "area": "Developer systems",
+      "id": "ranked-deterministic-fault-scheduler",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 191,
+      "title": "Stock reservation simulator",
+      "platform": "SDK / library",
+      "area": "Operations and records",
+      "id": "ranked-stock-reservation-simulator",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 192,
+      "title": "Technical decision timeline diff",
+      "platform": "Desktop",
+      "area": "Developer systems",
+      "id": "ranked-technical-decision-timeline-diff",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 193,
+      "title": "Image derivative pipeline",
+      "platform": "Terminal",
+      "area": "Creative tools",
+      "id": "pixmill",
+      "marker": "pixmill.csproj",
+      "source": "Greenfield plan"
+    },
+    {
+      "rank": 194,
+      "title": "Review-code-change alignment",
+      "platform": "Web",
+      "area": "Developer systems",
+      "id": "ranked-review-code-change-alignment",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 195,
+      "title": "Interchange pallet fit viewer",
+      "platform": "Desktop",
+      "area": "Operations and records",
+      "id": "ranked-interchange-pallet-fit-viewer",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 196,
+      "title": "Large-file removal simulator",
+      "platform": "Desktop",
+      "area": "Developer systems",
+      "id": "ranked-large-file-removal-simulator",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 197,
+      "title": "Map datum change preview",
+      "platform": "Desktop",
+      "area": "Data, science, and maps",
+      "id": "ranked-map-datum-change-preview",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 198,
+      "title": "Reproducible archive lab",
+      "platform": "Terminal",
+      "area": "Developer systems",
+      "id": "ranked-reproducible-archive-lab",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 199,
+      "title": "Visual motion aliasing lab",
+      "platform": "Desktop",
+      "area": "Creative tools",
+      "id": "ranked-visual-motion-aliasing-lab",
+      "marker": "pyproject.toml",
+      "source": "One-line catalog"
+    },
+    {
+      "rank": 200,
+      "title": "Accessibility reading-order editor",
+      "platform": "Extension / plugin",
+      "area": "Creative tools",
+      "id": "ranked-accessibility-reading-order-editor",
+      "marker": "package.json",
+      "source": "One-line catalog"
+    }
+  ]
+}

@@ -6,7 +6,7 @@ Browse the Ink project plans and the Greenfield collection. For the Ink plans, t
 - [10 four-turn project plans](#choose-a-project) — smaller projects with an open-ended starter, three possible follow-ups, and a hands-on check after every prompt.
 - [50 Greenfield project ideas](greenfield-ideas/README.md) — offline software project plans from KothiyalAkshat99.
 
-All 110 projects have ten-session cards in the [pipeline catalog](catalog/README.md), with a local viewer for accepting or rejecting ideas.
+The [accepted pipeline shortlist](catalog/accept/README.md) contains 200 ten-session projects with inputs for both runners. The [catalog](catalog/README.md) also includes a local viewer for reviewing ideas.
 
 ## Choose a project
 
