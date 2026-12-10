@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Idea review</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="top"><h1>Idea review</h1><span id="progress"></span></header>
+  <main>
+    <aside aria-label="Idea list">
+      <label for="search">Find an idea</label>
+      <input type="search" id="search" placeholder="Search by title or collection">
+      <div id="filters" class="filters" aria-label="Review status">
+        <button data-status="pending" aria-pressed="true">Pending</button>
+        <button data-status="accept" aria-pressed="false">Accepted</button>
+        <button data-status="reject" aria-pressed="false">Rejected</button>
+        <button data-status="all" aria-pressed="false">All</button>
+      </div>
+      <nav id="ideas" aria-label="Projects"></nav>
+    </aside>
+    <article id="card" aria-label="Selected idea"></article>
+  </main>
+  <p id="message" role="status" aria-live="polite"></p>
+</body>
+</html>
